@@ -827,6 +827,9 @@
       // dado de quem enviou.
       var PRAYER_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfBKocIhSRgzK6SDk8uUwNpZth_JWQYAASgDHngTcNVOK9S6A/formResponse";
       var PUBLISHED_PRAYERS_CSV_URL = "https://docs.google.com/spreadsheets/d/1oCsr5R3lgtgsIGLxhOjp9InZnZvXk_R7v92It2fqjhM/gviz/tq?tqx=out:csv&sheet=Publicados";
+      // Pedido já aprovado pelo Ronaldo, fixo no site: aparece sempre na
+      // lista, mesmo que a planilha esteja vazia ou não carregue.
+      var FIXED_PUBLISHED_PRAYERS = ["Peço oração pela minha família e amigos"];
       // Analisador de CSV simples: respeita aspas, vírgulas e quebras de
       // linha dentro de campos entre aspas.
       function parseCsv(text) {
@@ -955,16 +958,38 @@
         card.appendChild(formBox);
         root.appendChild(card);
 
-        // Lista de pedidos da congregação: lê a aba "Publicados" da
-        // planilha (só a coluna do pedido, sem nome). Se a lista estiver
-        // vazia ou não carregar, fica a mensagem de lista vazia.
+        // Lista de pedidos da congregação: junta os pedidos fixos já
+        // aprovados (FIXED_PUBLISHED_PRAYERS) com os que vêm da aba
+        // "Publicados" da planilha (só a coluna do pedido, sem nome),
+        // sem duplicar. A mensagem de lista vazia só aparece se não
+        // houver nenhum pedido aprovado, nem fixo nem do CSV.
         root.appendChild(el("h3", "prayer-list-title", "Pedidos da congregação"));
         var intro = el("p", "small dim", "Os pedidos de oração da congregação aparecem aqui, para orarmos uns pelos outros.");
         intro.style.cssText = "margin:-0.5rem 0 0;line-height:1.6";
         root.appendChild(intro);
         var listBox = el("div");
-        listBox.appendChild(emptyState("Nenhum pedido por aqui ainda."));
         root.appendChild(listBox);
+        function showPedidos(csvPedidos) {
+          var pedidos = [];
+          var seen = {};
+          FIXED_PUBLISHED_PRAYERS.concat(csvPedidos || []).forEach(function (pedido) {
+            var key = normalizeSearch(pedido);
+            if (!key || seen[key]) return;
+            seen[key] = true;
+            pedidos.push(pedido);
+          });
+          listBox.innerHTML = "";
+          if (!pedidos.length) {
+            listBox.appendChild(emptyState("Nenhum pedido por aqui ainda."));
+            return;
+          }
+          var list = el("ul", "prayer-published-list");
+          pedidos.forEach(function (pedido) {
+            list.appendChild(el("li", "prayer-published-item", pedido));
+          });
+          listBox.appendChild(list);
+        }
+        showPedidos([]);
         app.appendChild(root);
         fetch(PUBLISHED_PRAYERS_CSV_URL).then(function (res) {
           if (!res.ok) throw new Error("pedidos-indisponiveis");
@@ -983,16 +1008,10 @@
             if (r === 0 && normalizeSearch(cell) === normalizeSearch("Pedido de oração")) continue;
             pedidos.push(cell);
           }
-          if (!pedidos.length) return;
           if (!listBox.isConnected) return;
-          listBox.innerHTML = "";
-          var list = el("ul", "prayer-published-list");
-          pedidos.forEach(function (pedido) {
-            list.appendChild(el("li", "prayer-published-item", pedido));
-          });
-          listBox.appendChild(list);
+          showPedidos(pedidos);
         }).catch(function () {
-          // Sem rede ou planilha indisponível: mantém "Nenhum pedido por aqui ainda."
+          // Sem rede ou planilha indisponível: mantém os pedidos fixos já exibidos.
         });
       }
 
