@@ -220,12 +220,52 @@
       }
       .shortcut span { font-size: 13px; font-weight: 500; line-height: 1.25; color: var(--text); text-align: center; }
 
-      /* Instagram */
-      .insta-card { display: flex; align-items: center; gap: 1rem; padding: 1rem; text-decoration: none; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 8px 24px rgba(16, 42, 77, 0.06); }
-      .insta-card img { height: 3.5rem; width: 3.5rem; flex-shrink: 0; border-radius: 9999px; object-fit: cover; box-shadow: 0 0 0 2px var(--border); }
-      .insta-handle { font-family: Georgia, serif; display: block; font-size: 1.125rem; font-weight: 600; color: var(--heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .insta-card .dim { color: var(--dim); }
-      .insta-cta { display: block; margin-top: 0.125rem; font-size: 0.875rem; font-weight: 600; color: var(--accent-ink); }
+      /* Instagram — fundo nas cores do Instagram, como Ronaldo pediu:
+         degradê amarelo → laranja → rosa → roxo → azul, texto branco,
+         logo com anel degradê (separado do fundo por um fio branco) e
+         ícone branco em círculo translúcido. O amarelo fica só no
+         canto inferior esquerdo, para o texto branco ler bem sobre o
+         rosa/roxo do meio do cartão. */
+      .insta-card {
+        display: flex; align-items: center; gap: 1rem; padding: 1.25rem;
+        text-decoration: none; color: #ffffff; border: none; border-radius: 1.125rem;
+        background:
+          radial-gradient(85% 160% at 0% 115%, rgba(254, 218, 117, 0.95) 0%, rgba(254, 218, 117, 0) 48%),
+          linear-gradient(115deg, #fa7e1e 0%, #d62976 40%, #962fbf 72%, #4f5bd5 100%);
+        box-shadow: 0 12px 28px rgba(214, 41, 118, 0.30);
+      }
+      .insta-card:active { filter: brightness(1.06); }
+      .insta-card:focus-visible { outline: 3px solid #962fbf; outline-offset: 3px; }
+      .insta-card img {
+        height: 3.75rem; width: 3.75rem; flex-shrink: 0; border-radius: 9999px; object-fit: cover;
+        padding: 3px;
+        background: linear-gradient(45deg, #feda75, #fa7e1e 30%, #d62976 58%, #962fbf 82%, #4f5bd5);
+        box-shadow: 0 0 0 3px #ffffff, 0 6px 16px rgba(90, 0, 60, 0.35);
+      }
+      .insta-handle {
+        display: block; font-size: 1.125rem; font-weight: 800; letter-spacing: -0.015em;
+        color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        text-shadow: 0 1px 8px rgba(90, 0, 60, 0.35);
+      }
+      .insta-badge {
+        flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+        height: 2.75rem; width: 2.75rem; border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.55);
+        color: #ffffff;
+      }
+      .insta-card .dim { color: rgba(255, 255, 255, 0.94); text-shadow: 0 1px 8px rgba(90, 0, 60, 0.35); }
+      .insta-cta {
+        display: inline-block; margin-top: 0.5rem; padding: 0.375rem 0.8125rem;
+        border-radius: 9999px; background: #ffffff; color: #b51f6e;
+        font-size: 0.8125rem; font-weight: 800; line-height: 1.35;
+        box-shadow: 0 4px 12px rgba(90, 0, 60, 0.28);
+      }
+      @media (max-width: 420px) {
+        .insta-card { gap: 0.625rem; padding: 1.125rem 1rem; }
+        .insta-card img { height: 3rem; width: 3rem; }
+        .insta-handle { font-size: 0.9375rem; }
+        .insta-badge { height: 2.375rem; width: 2.375rem; }
+      }
 
       /* Listas (livros, hinos) */
       .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
@@ -1920,7 +1960,7 @@
         var slogan = instaMid.children[1]; slogan.style.display = "block";
         instaMid.appendChild(el("span", "insta-cta", "Siga a congregação e acompanhe os cultos"));
         insta.appendChild(instaMid);
-        var igIcon = el("span"); igIcon.style.cssText = "flex-shrink:0;color:var(--cyan-bright)";
+        var igIcon = el("span", "insta-badge");
         igIcon.appendChild(svgIcon('<rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>', 26));
         insta.appendChild(igIcon);
         var instaBox = el("div", "mt"); instaBox.appendChild(insta);
