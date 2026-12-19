@@ -1090,19 +1090,20 @@
         visitCta.addEventListener("click", function () { go("visitar"); });
         root.appendChild(visitCta);
 
-        // Convite para divulgar: WhatsApp, compartilhamento do celular
-        // (Instagram etc.) e copiar o link da página "Quero visitar".
-        root.appendChild(buildShareSection(
-          "Convide alguém",
-          "Compartilhe o site com um amigo ou familiar e convide para conhecer a congregação."
-        ));
-
         var avisos = el("section"); avisos.setAttribute("aria-label", "Avisos");
         avisos.appendChild(sectionTitle("Avisos"));
         var carouselBox = el("div", "mt");
         carouselBox.appendChild(buildCarousel());
         avisos.appendChild(carouselBox);
         root.appendChild(avisos);
+
+        // Convite para divulgar, logo abaixo do carrossel de banners:
+        // WhatsApp, compartilhamento do celular (Instagram etc.) e copiar
+        // o link da página "Quero visitar".
+        root.appendChild(buildShareSection(
+          "Convide alguém",
+          "Compartilhe o site com um amigo ou familiar e convide para conhecer a congregação."
+        ));
 
         // Versículo do dia
         var verseSection = el("section", "card verse-card");
