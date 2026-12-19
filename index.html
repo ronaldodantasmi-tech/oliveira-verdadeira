@@ -75,6 +75,8 @@
         --on-navy: #ffffff;
         --on-navy-dim: #eaf6ff;
         --gold: #8a6108;
+        --poll-fill: rgba(0, 102, 224, 0.16);
+        --poll-fill-leading: rgba(25, 181, 254, 0.42);
         --radius: 14px;
       }
       @media (prefers-color-scheme: dark) {
@@ -96,6 +98,8 @@
           --cyan: #38c6ff;
           --cyan-icon: #38c6ff;
           --gold: #eec27a;
+          --poll-fill: rgba(56, 198, 255, 0.22);
+          --poll-fill-leading: rgba(56, 198, 255, 0.48);
         }
       }
       * { box-sizing: border-box; }
@@ -512,22 +516,50 @@
       .question-card { padding: 1.25rem; }
       .question-card h3 { font-family: Georgia, serif; font-size: 1.375rem; font-weight: 700; line-height: 1.3; margin: 0.375rem 0 0; color: var(--heading); }
       .question-card > p.intro { margin: 0.5rem 0 0; font-size: 0.9375rem; line-height: 1.6; color: var(--dim); }
-      .question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.625rem; margin-top: 1rem; }
-      @media (max-width: 340px) { .question-options { grid-template-columns: 1fr; } }
+      /* Enquete pública estilo Instagram: cada opção é uma barrinha que
+         enche conforme a porcentagem dos votos de todos os visitantes. */
+      .question-options { display: flex; flex-direction: column; gap: 0.625rem; margin-top: 1rem; }
       .question-option {
-        display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
-        min-height: 3.5rem; border-radius: 0.75rem; border: 2px solid var(--border);
+        position: relative; overflow: hidden; isolation: isolate;
+        display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+        width: 100%; min-height: 3.75rem; border-radius: 0.75rem; border: 2px solid var(--border);
         background: var(--surface); color: var(--text); padding: 0.75rem 0.875rem;
         font-size: 1rem; font-weight: 700; line-height: 1.25; text-align: left;
       }
+      .question-option .q-fill {
+        position: absolute; inset: 0 auto 0 0; z-index: -1; width: 0;
+        background: var(--poll-fill); border-radius: 0 0.5rem 0.5rem 0;
+        transition: width 0.7s ease;
+      }
+      @media (prefers-reduced-motion: reduce) { .question-option .q-fill { transition: none; } }
+      .question-option.is-leading { border-color: var(--cyan); }
+      .question-option.is-leading .q-fill { background: var(--poll-fill-leading); }
+      .question-option .q-label { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4375rem; min-width: 0; }
+      .question-option .q-leading {
+        display: none; border-radius: 9999px; background: var(--accent); color: var(--on-accent);
+        padding: 0.125rem 0.5rem; font-size: 0.6875rem; font-weight: 800;
+        text-transform: uppercase; letter-spacing: 0.06em; line-height: 1.4;
+      }
+      .question-option.is-leading .q-leading { display: inline-block; }
+      .question-option .q-meta { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+      .question-option .q-percent {
+        display: none; font-size: 1.0625rem; font-weight: 800; color: var(--accent-ink);
+        font-variant-numeric: tabular-nums;
+      }
+      .question-options.has-results .q-percent { display: inline; }
       .question-option .check {
         display: none; height: 1.5rem; width: 1.5rem; flex-shrink: 0; align-items: center; justify-content: center;
         border-radius: 9999px; background: var(--cyan-bright); color: var(--royal-deep);
       }
-      .question-option[aria-pressed="true"] { border-color: var(--cyan); background: var(--accent-soft); }
+      .question-option[aria-pressed="true"] { border-color: var(--cyan); }
       .question-option[aria-pressed="true"] .check { display: flex; }
+      .question-option:disabled { cursor: default; opacity: 1; }
+      .question-option:not(:disabled):active { filter: brightness(0.97); }
       .question-status { margin: 1rem 0 0; min-height: 1.5rem; font-size: 0.9375rem; font-weight: 600; line-height: 1.55; color: var(--cyan); }
+      .question-total { margin: 0.25rem 0 0; font-size: 0.875rem; font-weight: 700; color: var(--dim); font-variant-numeric: tabular-nums; }
       .question-note { margin: 0.25rem 0 0; font-size: 0.8125rem; line-height: 1.5; color: var(--dim); }
+      .question-error { margin: 0.5rem 0 0; font-size: 0.875rem; line-height: 1.5; color: var(--dim); }
+      .question-status:empty, .question-total:empty, .question-error:empty { display: none; }
       .youth-meet { padding: 1.25rem; }
       .youth-meet .when { display: flex; align-items: center; gap: 0.75rem; }
       .youth-meet .when-icon {
@@ -1565,19 +1597,43 @@
       /* ============ Juventude ============ */
       // Página dos jovens, aberta pelo cartão de destaque no Início ou
       // pelo link direto #juventude. Dentro dela fica a Pergunta da
-      // semana: a escolha é guardada só neste aparelho, sem porcentagens
-      // nem resultados de outros votantes.
+      // semana: enquete pública estilo Instagram, contada no servidor
+      // (Cloudflare Worker + KV) — todo visitante vê as barrinhas com a
+      // porcentagem de cada tema, mesmo antes de votar. Um voto por
+      // aparelho: a opção escolhida fica guardada no localStorage e a
+      // enquete trava para novo voto naquele aparelho.
+      var YOUTH_POLL_URL = "https://enquete-oliveira.ronaldodantasmi.workers.dev";
       var YOUTH_QUESTION = {
-        id: "proximo-tema-v1",
+        id: "juventude-tema-2026-12-18",
         question: "Qual tema você gostaria de conversar no próximo encontro?",
-        options: ["Ansiedade", "Família", "Amizades", "Fé e dúvidas"]
+        options: [
+          { id: "ansiedade", label: "Ansiedade" },
+          { id: "familia", label: "Família" },
+          { id: "amizades", label: "Amizades" },
+          { id: "fe-e-duvidas", label: "Fé e dúvidas" }
+        ]
       };
-      function youthAnswerKey() { return "oliveira-juventude-pergunta-" + YOUTH_QUESTION.id; }
-      function readYouthAnswer() {
-        try { return window.localStorage.getItem(youthAnswerKey()); } catch (e) { return null; }
+      function youthAnswerKey(pollId) {
+        return "oliveira-juventude-pergunta-" + (pollId || YOUTH_QUESTION.id);
       }
-      function saveYouthAnswer(value) {
-        try { window.localStorage.setItem(youthAnswerKey(), value); } catch (e) { /* aparelho sem armazenamento */ }
+      function readYouthAnswer(pollId) {
+        try { return window.localStorage.getItem(youthAnswerKey(pollId)); } catch (e) { return null; }
+      }
+      function saveYouthAnswer(pollId, value) {
+        try { window.localStorage.setItem(youthAnswerKey(pollId), value); } catch (e) { /* aparelho sem armazenamento */ }
+      }
+      function formatPercent(value) {
+        var n = Math.max(0, Math.min(100, Number(value) || 0));
+        var text = (Math.round(n * 10) / 10).toString().replace(".", ",");
+        if (text.slice(-2) === ",0") text = text.slice(0, -2);
+        return text + "%";
+      }
+      function validPollData(data) {
+        return !!data && Array.isArray(data.options) && data.options.length > 0 &&
+          data.options.every(function (o) {
+            return o && typeof o.id === "string" && typeof o.label === "string" &&
+              isFinite(Number(o.votes)) && isFinite(Number(o.percent));
+          }) && isFinite(Number(data.total_votes));
       }
       function renderJuventude() {
         var root = el("div", "tab-panel gap-lg");
@@ -1614,50 +1670,172 @@
         hero.appendChild(verse);
         root.appendChild(hero);
 
-        // Pergunta da semana
+        // Pergunta da semana — enquete pública com porcentagens
         var qSec = el("section"); qSec.setAttribute("aria-label", "Pergunta da semana");
         qSec.appendChild(sectionTitle("Pergunta da semana"));
         var qCard = el("div", "card question-card mt");
         qCard.appendChild(el("p", "gold-kicker", "Sua voz conta"));
-        qCard.appendChild(el("h3", null, YOUTH_QUESTION.question));
-        qCard.appendChild(el("p", "intro", "Toca numa opção. É rapidinho — e ajuda a gente a preparar a conversa que você realmente quer ter."));
+        var questionTitle = el("h3", null, YOUTH_QUESTION.question);
+        qCard.appendChild(questionTitle);
+        qCard.appendChild(el("p", "intro",
+          "Toca numa opção pra votar. A barrinha mostra, em porcentagem, qual tema está na frente."));
         var optionsBox = el("div", "question-options");
         optionsBox.setAttribute("role", "group");
         optionsBox.setAttribute("aria-label", YOUTH_QUESTION.question);
         var status = el("p", "question-status");
         status.setAttribute("aria-live", "polite");
-        var chosen = readYouthAnswer();
-        if (YOUTH_QUESTION.options.indexOf(chosen) === -1) chosen = null;
-        var optionBtns = [];
+        var totalEl = el("p", "question-total");
+        var errorEl = el("p", "question-error");
+        errorEl.setAttribute("aria-live", "polite");
+
+        var chosenId = readYouthAnswer();
+        if (!YOUTH_QUESTION.options.some(function (o) { return o.id === chosenId; })) chosenId = null;
+        var results = null;   // último resultado vindo do contador público
+        var voting = false;
+        var loadFailed = false;
+        var optionItems = [];
+
+        function labelFor(id) {
+          var found = null;
+          optionItems.forEach(function (item) { if (item.id === id) found = item.label; });
+          return found || id;
+        }
+        function resultFor(id) {
+          if (!results) return null;
+          var found = null;
+          results.options.forEach(function (o) { if (o.id === id) found = o; });
+          return found;
+        }
         function paintQuestion() {
-          optionBtns.forEach(function (b) {
-            b.setAttribute("aria-pressed", b.dataset.value === chosen ? "true" : "false");
+          var total = results ? Number(results.total_votes) : 0;
+          var maxVotes = 0;
+          if (results) results.options.forEach(function (o) {
+            if (Number(o.votes) > maxVotes) maxVotes = Number(o.votes);
           });
-          status.textContent = chosen
-            ? "Valeu! Sua resposta ajuda a escolher o próximo tema. Você escolheu: " + chosen + "."
+          optionsBox.classList.toggle("has-results", !!results);
+          optionItems.forEach(function (item) {
+            var r = resultFor(item.id);
+            var percent = r ? Math.max(0, Math.min(100, Number(r.percent) || 0)) : 0;
+            var leading = !!results && total > 0 && maxVotes > 0 && r && Number(r.votes) === maxVotes;
+            item.fill.style.width = results ? percent + "%" : "0%";
+            item.percentEl.textContent = results ? formatPercent(percent) : "";
+            item.btn.classList.toggle("is-leading", !!leading);
+            item.btn.setAttribute("aria-pressed", item.id === chosenId ? "true" : "false");
+            item.btn.disabled = !!chosenId || voting;
+            var aria = item.label;
+            if (results) aria += ", " + formatPercent(percent) + " dos votos";
+            if (leading) aria += ", mais votado";
+            if (item.id === chosenId) aria += ", sua escolha";
+            item.btn.setAttribute("aria-label", aria);
+          });
+          if (voting) {
+            status.textContent = "Registrando seu voto…";
+          } else if (chosenId) {
+            status.textContent = "Valeu! Você votou em " + labelFor(chosenId) +
+              ". Sua resposta ajuda a escolher o próximo tema.";
+          } else if (results && total === 0) {
+            status.textContent = "Ainda nenhum voto — toca numa opção e seja o primeiro a votar!";
+          } else if (results) {
+            status.textContent = "Toca numa opção pra votar e ajudar a escolher o próximo tema.";
+          } else if (loadFailed) {
+            status.textContent = "";
+          } else {
+            status.textContent = "Carregando o resultado da enquete…";
+          }
+          totalEl.textContent = results
+            ? (total === 1 ? "1 voto até agora" : total + " votos até agora")
             : "";
+        }
+        function applyResults(data, votedId) {
+          if (!validPollData(data)) throw new Error("resposta inválida do contador");
+          results = data;
+          loadFailed = false;
+          if (typeof data.question === "string" && data.question) {
+            questionTitle.textContent = data.question;
+            optionsBox.setAttribute("aria-label", data.question);
+          }
+          // Se a pergunta do servidor mudou, respeita o voto já guardado nela.
+          if (!chosenId && data.poll_id) {
+            var stored = readYouthAnswer(data.poll_id);
+            if (optionItems.some(function (item) { return item.id === stored; })) chosenId = stored;
+          }
+          optionItems.forEach(function (item) {
+            var r = resultFor(item.id);
+            if (r && r.label) { item.label = r.label; item.labelText.textContent = r.label; }
+          });
+          if (votedId) {
+            chosenId = votedId;
+            saveYouthAnswer(data.poll_id, votedId);
+          }
+          errorEl.textContent = "";
+          paintQuestion();
+        }
+        function vote(opt) {
+          if (chosenId || voting) return;
+          voting = true;
+          errorEl.textContent = "";
+          paintQuestion();
+          fetch(YOUTH_POLL_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({ option_id: opt.id }),
+            cache: "no-store"
+          }).then(function (res) {
+            if (!res.ok) throw new Error("contador respondeu " + res.status);
+            return res.json();
+          }).then(function (data) {
+            voting = false;
+            applyResults(data, data.voted_option || opt.id);
+          }).catch(function () {
+            voting = false;
+            errorEl.textContent = "Não deu pra registrar seu voto agora. Confere a internet e toca de novo.";
+            paintQuestion();
+          });
         }
         YOUTH_QUESTION.options.forEach(function (opt) {
           var b = el("button", "question-option"); b.type = "button";
-          b.dataset.value = opt;
-          b.appendChild(el("span", null, opt));
+          var fill = el("span", "q-fill"); fill.setAttribute("aria-hidden", "true");
+          b.appendChild(fill);
+          var label = el("span", "q-label");
+          var labelText = el("span", null, opt.label);
+          label.appendChild(labelText);
+          label.appendChild(el("span", "q-leading", "Mais votado"));
+          b.appendChild(label);
+          var meta = el("span", "q-meta");
+          var percentEl = el("span", "q-percent");
+          meta.appendChild(percentEl);
           var check = el("span", "check"); check.appendChild(icon("check", 15));
-          b.appendChild(check);
-          b.addEventListener("click", function () {
-            chosen = opt;
-            saveYouthAnswer(opt);
-            paintQuestion();
-          });
-          optionBtns.push(b);
+          meta.appendChild(check);
+          b.appendChild(meta);
+          b.addEventListener("click", function () { vote(opt); });
+          optionItems.push({ id: opt.id, label: opt.label, btn: b, fill: fill, percentEl: percentEl, labelText: labelText });
           optionsBox.appendChild(b);
         });
         qCard.appendChild(optionsBox);
         qCard.appendChild(status);
+        qCard.appendChild(totalEl);
+        qCard.appendChild(errorEl);
         qCard.appendChild(el("p", "question-note",
-          "Sua escolha fica salva neste aparelho — ao voltar aqui, ela já aparece marcada. Mudou de ideia? É só tocar em outra opção."));
+          "Um voto por aparelho. As porcentagens ficam visíveis aqui pra todo visitante."));
         paintQuestion();
         qSec.appendChild(qCard);
         root.appendChild(qSec);
+
+        // Busca o resultado público ao abrir a página: as porcentagens
+        // aparecem para qualquer visitante, mesmo antes de votar.
+        fetch(YOUTH_POLL_URL, { headers: { "Accept": "application/json" }, cache: "no-store" })
+          .then(function (res) {
+            if (!res.ok) throw new Error("contador respondeu " + res.status);
+            return res.json();
+          })
+          .then(function (data) { applyResults(data, null); })
+          .catch(function () {
+            if (results) return; // já votou e tem resultado na tela
+            loadFailed = true;
+            errorEl.textContent = "Não deu pra carregar o resultado da enquete agora. " +
+              (chosenId ? "Tenta de novo daqui a pouco." : "Você ainda pode tentar votar tocando numa opção.");
+            paintQuestion();
+          });
 
         // Encontro de sábado
         var meetSec = el("section"); meetSec.setAttribute("aria-label", "Encontro de sábado");
