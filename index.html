@@ -799,25 +799,126 @@
         .tl-time { font-size: 0.75rem; padding: 0.25rem 0.5625rem; }
       }
 
+      /* Notícias da igreja — blog de notícias cristãs automáticas, em
+         seção branca com respiro: cartões brancos com foto (ou faixa
+         azul com jornal quando a fonte não manda imagem), selo da
+         fonte, data, título, resumo e "Ler na fonte". */
+      .news-head { display: flex; align-items: flex-start; gap: 0.875rem; margin-bottom: 1.25rem; }
+      .news-head-icon {
+        display: flex; height: 3rem; width: 3rem; flex-shrink: 0;
+        align-items: center; justify-content: center; border-radius: 9999px;
+        background: var(--accent-grad); color: #ffffff;
+        box-shadow: 0 6px 16px rgba(0, 87, 255, 0.32);
+      }
+      .news-head h2 {
+        font-family: Georgia, "Times New Roman", Times, serif;
+        font-size: 1.375rem; font-weight: 700; line-height: 1.25;
+        color: var(--heading); margin: 0;
+      }
+      .news-subtitle { margin: 0.25rem 0 0; font-size: 0.875rem; line-height: 1.5; color: var(--dim); }
+      .news-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+      @media (min-width: 560px) { .news-grid { grid-template-columns: 1fr 1fr; } }
+      .news-card {
+        position: relative; display: flex; flex-direction: column; overflow: hidden;
+        background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); box-shadow: 0 8px 24px rgba(16, 42, 77, 0.06);
+      }
+      .news-media { aspect-ratio: 16 / 8; width: 100%; overflow: hidden; background: var(--accent-soft); }
+      .news-media img { width: 100%; height: 100%; object-fit: cover; }
+      .news-media-placeholder {
+        display: flex; height: 100%; width: 100%;
+        align-items: center; justify-content: center;
+        background: var(--royal-grad); color: rgba(255, 255, 255, 0.92);
+      }
+      .news-body { display: flex; flex: 1 1 auto; flex-direction: column; padding: 1rem; }
+      .news-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+      .news-badge {
+        border-radius: 9999px; background: var(--accent-soft); color: var(--accent-ink);
+        padding: 0.1875rem 0.625rem; font-size: 0.6875rem; font-weight: 800;
+        text-transform: uppercase; letter-spacing: 0.06em; line-height: 1.4;
+      }
+      .news-date { font-size: 0.75rem; font-weight: 600; color: var(--dim); }
+      .news-title {
+        font-family: Georgia, "Times New Roman", Times, serif;
+        font-size: 1.0625rem; font-weight: 700; line-height: 1.35;
+        color: var(--heading); margin: 0.625rem 0 0;
+        display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+      }
+      .news-summary {
+        margin: 0.4375rem 0 0; font-size: 0.875rem; line-height: 1.55; color: var(--dim);
+        display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+      }
+      .news-link {
+        display: inline-flex; align-items: center; gap: 0.375rem;
+        margin-top: auto; padding-top: 0.875rem;
+        font-size: 0.875rem; font-weight: 800; color: var(--accent-ink);
+        text-decoration: none;
+      }
+      .news-link::after { content: ""; position: absolute; inset: 0; }
+      .news-card:focus-within { outline: 3px solid var(--cyan-bright); outline-offset: 2px; }
+      .news-card:active { filter: brightness(0.985); }
+      .news-status { margin: 0 0 1rem; font-size: 0.875rem; color: var(--dim); }
+      .news-empty {
+        border: 1px dashed var(--border); border-radius: var(--radius);
+        padding: 1.5rem 1rem; text-align: center; font-size: 0.875rem;
+        line-height: 1.6; color: var(--dim);
+      }
+      .news-empty .pill-btn { margin-top: 0.875rem; }
+      .news-skeleton { pointer-events: none; }
+      .news-skeleton .sk-media { aspect-ratio: 16 / 8; background: var(--accent-soft); }
+      .news-skeleton .sk-line {
+        height: 0.875rem; border-radius: 9999px; background: var(--accent-soft);
+        margin-top: 0.625rem;
+      }
+      .news-skeleton .sk-line.short { width: 45%; }
+      .news-skeleton .sk-line.mid { width: 75%; }
+      @media (prefers-reduced-motion: no-preference) {
+        .news-skeleton { animation: news-pulse 1.4s ease-in-out infinite; }
+        @keyframes news-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+      }
+      .news-more { display: flex; justify-content: center; margin-top: 1.25rem; }
+      .news-more button {
+        display: inline-flex; align-items: center; gap: 0.4375rem;
+        min-height: 2.875rem; border-radius: 9999px; padding: 0.625rem 1.25rem;
+        background: var(--accent-grad); color: #ffffff;
+        font-size: 0.9375rem; font-weight: 700; line-height: 1.2;
+        box-shadow: 0 6px 18px rgba(0, 87, 255, 0.30);
+      }
+      .news-more button:active { filter: brightness(1.06); }
+      .news-more button:focus-visible { outline: 3px solid var(--cyan-bright); outline-offset: 2px; }
+
       /* Navegação inferior: barra branca, mas nada apagadinho — ícones e
          rótulos em azul vivo saturado, traço grosso; aba ativa com
-         pílula azul cheia, ícone branco e rótulo em negrito azul forte. */
+         pílula azul cheia, ícone branco e rótulo em negrito azul forte.
+         São 8 abas (entrou Notícias): ícone e rótulo um pouco menores
+         para caber no celular sem apertar. Notícias tem leve destaque
+         permanente: fundo azul clarinho atrás do jornal, rótulo em
+         negrito e pontinho ciano de "novo". */
       nav.bottom {
         position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
         border-top: 1px solid #c9dcf7; background: rgba(255, 255, 255, 0.98);
         box-shadow: 0 -8px 24px rgba(0, 66, 200, 0.16);
         padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
       }
-      nav.bottom .grid { margin: 0 auto; display: grid; width: 100%; max-width: 42rem; grid-template-columns: repeat(7, 1fr); }
+      nav.bottom .grid { margin: 0 auto; display: grid; width: 100%; max-width: 42rem; grid-template-columns: repeat(8, 1fr); }
       nav.bottom button {
+        position: relative;
         display: flex; flex-direction: column; align-items: center; gap: 0.1875rem;
-        padding: 0.5rem 0.125rem; color: #1663d9; min-height: 3.375rem;
+        padding: 0.5rem 0.0625rem; color: #1663d9; min-height: 3.375rem;
       }
       nav.bottom button svg {
-        box-sizing: content-box; padding: 0.1875rem 0.75rem; border-radius: 9999px;
+        box-sizing: content-box; padding: 0.1875rem 0.4375rem; border-radius: 9999px;
         stroke-width: 2.4;
       }
-      nav.bottom button span { font-size: 11px; font-weight: 600; }
+      nav.bottom button span { font-size: 10.5px; font-weight: 600; white-space: nowrap; }
+      nav.bottom button[data-tab="noticias"] { color: var(--accent-ink); }
+      nav.bottom button[data-tab="noticias"] svg { background: var(--accent-soft); }
+      nav.bottom button[data-tab="noticias"] span { font-weight: 800; }
+      nav.bottom button[data-tab="noticias"]::after {
+        content: ""; position: absolute; top: 0.375rem; right: calc(50% - 1.125rem);
+        height: 0.5rem; width: 0.5rem; border-radius: 9999px;
+        background: var(--cyan-bright); box-shadow: 0 0 0 2px #ffffff;
+      }
       nav.bottom button[aria-current="page"] { color: var(--accent-ink); }
       nav.bottom button[aria-current="page"] svg {
         background: var(--accent-grad); color: #ffffff; stroke-width: 2.6;
@@ -825,8 +926,9 @@
       }
       nav.bottom button[aria-current="page"] span { font-weight: 800; }
       @media (max-width: 380px) {
-        nav.bottom button svg { padding: 0.1875rem 0.5rem; }
-        nav.bottom button span { font-size: 10.5px; }
+        nav.bottom button svg { padding: 0.1875rem 0.3125rem; }
+        nav.bottom button span { font-size: 10px; }
+        nav.bottom button[data-tab="noticias"]::after { right: calc(50% - 1rem); }
       }
 
       /* Rodapé: fechamento visual da página, azul forte em degradê com
@@ -1021,6 +1123,8 @@
         messageCircle: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
         users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
         flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+        newspaper: '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/>',
+        external: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
         check: '<path d="M20 6 9 17l-5-5"/>'
       };
       function icon(name, size) { return svgIcon(ICONS[name], size); }
@@ -1460,6 +1564,7 @@
         { id: "palavra", label: "Palavra", icon: "bookOpen" },
         { id: "biblia", label: "Bíblia", icon: "bookMarked" },
         { id: "hinos", label: "Hinos", icon: "music" },
+        { id: "noticias", label: "Notícias", icon: "newspaper" },
         { id: "agenda", label: "Agenda", icon: "calendar" },
         { id: "oracoes", label: "Orações", icon: "handHeart" },
         { id: "doar", label: "Doar", icon: "handCoins" }
@@ -1469,7 +1574,7 @@
         var b = el("button"); b.type = "button";
         b.setAttribute("aria-label", t.label);
         b.dataset.tab = t.id;
-        var ic = icon(t.icon, 25);
+        var ic = icon(t.icon, 23);
         b.appendChild(ic);
         b.appendChild(el("span", null, t.label));
         b.addEventListener("click", function () { go(t.id); });
@@ -1511,6 +1616,7 @@
         else if (currentTab === "palavra") renderPalavra();
         else if (currentTab === "biblia") renderBiblia();
         else if (currentTab === "hinos") renderHinos();
+        else if (currentTab === "noticias") renderNoticias();
         else if (currentTab === "agenda") renderAgenda();
         else if (currentTab === "oracoes") renderOracoes();
         else if (currentTab === "doar") renderDoar();
@@ -1797,6 +1903,227 @@
         return wrap;
       }
 
+      /* ============ Notícias da igreja ============ */
+      // Blog de notícias cristãs automáticas: busca no Worker (CPAD News,
+      // COMADESMA, AD Imperatriz, mundo cristão e Gospel+), que atualiza
+      // sozinho todo dia. O site só mostra foto, selo da fonte, data,
+      // título, resumo e o link "Ler na fonte" — notícia nenhuma é
+      // inventada aqui; se a busca falhar, aparece um aviso discreto.
+      var NEWS_URL = "https://noticias-oliveira.ronaldodantasmi.workers.dev/";
+      var newsCache = null;   // itens já buscados nesta visita
+      var newsPromise = null; // busca em andamento (Início e página dividem)
+
+      function cleanNewsText(value) {
+        var text = String(value == null ? "" : value)
+          .replace(/<[^>]*>/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+        if (text.indexOf("&") !== -1) {
+          var ta = document.createElement("textarea");
+          ta.innerHTML = text;
+          text = ta.value.replace(/\s+/g, " ").trim();
+        }
+        return text;
+      }
+      function newsSummary(item) {
+        var summary = cleanNewsText(item.summary);
+        var title = cleanNewsText(item.title);
+        // Resumos vindos de agregadores costumam repetir o título e o
+        // nome do veículo; tira a repetição para sobrar o resumo mesmo.
+        if (title && summary.toLowerCase().indexOf(title.toLowerCase()) === 0) {
+          summary = summary.slice(title.length).replace(/^[\s\-–—·:]+/, "").trim();
+        }
+        if (summary.length > 220) summary = summary.slice(0, 217).replace(/\s+\S*$/, "") + "…";
+        return summary;
+      }
+      function formatNewsDate(value) {
+        var d = new Date(value);
+        if (isNaN(d.getTime())) return "";
+        try {
+          return new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short", year: "numeric" }).format(d);
+        } catch (e) {
+          return d.toLocaleDateString("pt-BR");
+        }
+      }
+      function validNewsItems(data) {
+        var items = (data && Array.isArray(data.items)) ? data.items : [];
+        return items.filter(function (item) {
+          return item && cleanNewsText(item.title) &&
+            /^https?:\/\//i.test(String(item.link || ""));
+        });
+      }
+      function fetchNewsOnce() {
+        var ctrl = ("AbortController" in window) ? new AbortController() : null;
+        var timer = ctrl ? window.setTimeout(function () { ctrl.abort(); }, 12000) : null;
+        return fetch(NEWS_URL, { headers: { Accept: "application/json" }, signal: ctrl ? ctrl.signal : undefined })
+          .then(function (r) {
+            if (timer) window.clearTimeout(timer);
+            if (!r.ok) throw new Error("http " + r.status);
+            return r.json();
+          })
+          .then(validNewsItems);
+      }
+      function fetchNews() {
+        if (newsCache) return Promise.resolve(newsCache);
+        if (newsPromise) return newsPromise;
+        // O Worker às vezes responde vazio enquanto junta as fontes;
+        // tenta de novo algumas vezes antes de desistir.
+        var attempt = function (left) {
+          return fetchNewsOnce().then(function (items) {
+            if (items.length || left <= 1) return items;
+            return new Promise(function (resolve) { window.setTimeout(resolve, 900); })
+              .then(function () { return attempt(left - 1); });
+          }, function (err) {
+            if (left <= 1) throw err;
+            return new Promise(function (resolve) { window.setTimeout(resolve, 900); })
+              .then(function () { return attempt(left - 1); });
+          });
+        };
+        newsPromise = attempt(3).then(function (items) {
+          // Mais recentes primeiro; sem data válida, vai para o fim.
+          items.sort(function (a, b) {
+            var ta = new Date(a.date).getTime(), tb = new Date(b.date).getTime();
+            return (isNaN(tb) ? 0 : tb) - (isNaN(ta) ? 0 : ta);
+          });
+          if (items.length) newsCache = items;
+          newsPromise = null;
+          return items;
+        }, function (err) {
+          newsPromise = null;
+          throw err;
+        });
+        return newsPromise;
+      }
+      function buildNewsCard(item) {
+        var card = el("article", "news-card");
+        var media = el("div", "news-media");
+        var image = String(item.image || "");
+        function placeholder() {
+          media.innerHTML = "";
+          var ph = el("div", "news-media-placeholder");
+          ph.appendChild(icon("newspaper", 44));
+          media.appendChild(ph);
+        }
+        if (/^https:\/\//i.test(image)) {
+          var img = document.createElement("img");
+          img.src = image; img.alt = "";
+          img.loading = "lazy"; img.referrerPolicy = "no-referrer";
+          img.addEventListener("error", placeholder);
+          media.appendChild(img);
+        } else placeholder();
+        card.appendChild(media);
+
+        var body = el("div", "news-body");
+        var meta = el("div", "news-meta");
+        meta.appendChild(el("span", "news-badge", cleanNewsText(item.source) || "Mundo cristão"));
+        var date = formatNewsDate(item.date);
+        if (date) meta.appendChild(el("span", "news-date", date));
+        body.appendChild(meta);
+        body.appendChild(el("h3", "news-title", cleanNewsText(item.title)));
+        var summary = newsSummary(item);
+        if (summary) body.appendChild(el("p", "news-summary", summary));
+        var link = el("a", "news-link");
+        // Só http/https vira link — nada de javascript: vindo do feed.
+        link.href = /^https?:\/\//i.test(String(item.link || "")) ? item.link : "#noticias";
+        link.target = "_blank"; link.rel = "noopener noreferrer";
+        link.setAttribute("aria-label", "Ler na fonte: " + cleanNewsText(item.title));
+        link.appendChild(document.createTextNode("Ler na fonte"));
+        link.appendChild(icon("external", 15));
+        body.appendChild(link);
+        card.appendChild(body);
+        return card;
+      }
+      function buildNewsSection(limit, showMore) {
+        var section = el("section", "band band-white");
+        section.setAttribute("aria-label", "Notícias da igreja");
+        var head = el("div", "news-head");
+        var headIcon = el("span", "news-head-icon");
+        headIcon.appendChild(icon("newspaper", 26));
+        head.appendChild(headIcon);
+        var headText = el("div");
+        headText.style.cssText = "min-width:0";
+        headText.appendChild(el("h2", null, "Notícias da igreja"));
+        headText.appendChild(el("p", "news-subtitle",
+          "Mundo cristão · CPAD · COMADESMA · AD Imperatriz — atualiza todo dia"));
+        head.appendChild(headText);
+        section.appendChild(head);
+
+        var status = el("p", "news-status", "Carregando as notícias de hoje…");
+        status.setAttribute("aria-live", "polite");
+        section.appendChild(status);
+        var grid = el("div", "news-grid");
+        grid.setAttribute("aria-busy", "true");
+        section.appendChild(grid);
+
+        function paintSkeletons() {
+          grid.innerHTML = "";
+          var count = Math.min(limit || 6, 6);
+          for (var i = 0; i < count; i++) {
+            var sk = el("div", "news-card news-skeleton");
+            sk.setAttribute("aria-hidden", "true");
+            sk.appendChild(el("div", "sk-media"));
+            var skBody = el("div", "news-body");
+            skBody.appendChild(el("div", "sk-line short"));
+            skBody.appendChild(el("div", "sk-line"));
+            skBody.appendChild(el("div", "sk-line mid"));
+            sk.appendChild(skBody);
+            grid.appendChild(sk);
+          }
+        }
+        function paintEmpty(message) {
+          status.textContent = "";
+          grid.innerHTML = "";
+          grid.setAttribute("aria-busy", "false");
+          var box = el("div", "news-empty");
+          box.appendChild(document.createTextNode(message));
+          var retry = pillBtn("Tentar de novo", "newspaper");
+          retry.addEventListener("click", function () {
+            newsCache = null; newsPromise = null;
+            load();
+          });
+          var retryBox = el("div"); retryBox.appendChild(retry);
+          box.appendChild(retryBox);
+          grid.appendChild(box);
+        }
+        function load() {
+          status.textContent = "Carregando as notícias de hoje…";
+          grid.setAttribute("aria-busy", "true");
+          paintSkeletons();
+          fetchNews().then(function (items) {
+            if (!grid.isConnected) return; // já saiu da página
+            if (!items.length) {
+              paintEmpty("Nenhuma notícia por aqui agora. Volte daqui a pouco — o blog atualiza todo dia.");
+              return;
+            }
+            status.textContent = "";
+            grid.innerHTML = "";
+            grid.setAttribute("aria-busy", "false");
+            items.slice(0, limit || items.length).forEach(function (item) {
+              grid.appendChild(buildNewsCard(item));
+            });
+            if (showMore && items.length > limit) {
+              var more = el("div", "news-more");
+              var moreBtn = el("button"); moreBtn.type = "button";
+              moreBtn.appendChild(icon("newspaper", 18));
+              moreBtn.appendChild(document.createTextNode("Ver todas as notícias"));
+              moreBtn.addEventListener("click", function () { go("noticias"); });
+              more.appendChild(moreBtn);
+              section.appendChild(more);
+            }
+          }).catch(function () {
+            if (!grid.isConnected) return;
+            paintEmpty("As notícias estão indisponíveis no momento. Confira sua conexão e tente de novo.");
+          });
+        }
+        load();
+        return section;
+      }
+      function renderNoticias() {
+        var root = el("div", "tab-panel gap-lg");
+        root.appendChild(buildNewsSection(0, false));
+        app.appendChild(root);
+      }
+
       function renderHome() {
         var root = el("div", "tab-panel gap-lg");
 
@@ -1884,7 +2211,7 @@
         function showVerse(v) {
           verseText.textContent = "“" + v.text + "”";
           verseRef.innerHTML = "";
-          if (v.url) {
+          if (v.url && /^https?:\/\//i.test(String(v.url))) {
             var a = el("a", null, v.ref);
             a.href = v.url; a.target = "_blank"; a.rel = "noreferrer";
             verseRef.appendChild(a);
@@ -1966,6 +2293,10 @@
         var instaBox = el("div", "mt"); instaBox.appendChild(insta);
         instaSec.appendChild(instaBox);
         root.appendChild(instaSec);
+
+        // Notícias da igreja — blog automático, última seção do Início,
+        // em faixa branca com respiro antes do rodapé azul.
+        root.appendChild(buildNewsSection(9, true));
 
         app.appendChild(root);
       }
