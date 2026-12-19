@@ -759,23 +759,35 @@
         .tl-time { font-size: 0.75rem; padding: 0.25rem 0.5625rem; }
       }
 
-      /* Navegação inferior */
+      /* Navegação inferior: barra branca, mas nada apagadinho — ícones e
+         rótulos em azul vivo saturado, traço grosso; aba ativa com
+         pílula azul cheia, ícone branco e rótulo em negrito azul forte. */
       nav.bottom {
         position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-        border-top: 1px solid var(--border); background: rgba(255, 255, 255, 0.97);
-        box-shadow: 0 -6px 20px rgba(16, 42, 77, 0.08);
+        border-top: 1px solid #c9dcf7; background: rgba(255, 255, 255, 0.98);
+        box-shadow: 0 -8px 24px rgba(0, 66, 200, 0.16);
         padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
       }
       nav.bottom .grid { margin: 0 auto; display: grid; width: 100%; max-width: 42rem; grid-template-columns: repeat(7, 1fr); }
       nav.bottom button {
-        display: flex; flex-direction: column; align-items: center; gap: 0.125rem;
-        padding: 0.5rem 0.125rem; color: var(--dim); min-height: 3.25rem;
+        display: flex; flex-direction: column; align-items: center; gap: 0.1875rem;
+        padding: 0.5rem 0.125rem; color: #1663d9; min-height: 3.375rem;
       }
-      nav.bottom button svg { box-sizing: content-box; padding: 0.125rem 0.625rem; border-radius: 9999px; }
-      nav.bottom button span { font-size: 11px; font-weight: 500; }
+      nav.bottom button svg {
+        box-sizing: content-box; padding: 0.1875rem 0.75rem; border-radius: 9999px;
+        stroke-width: 2.4;
+      }
+      nav.bottom button span { font-size: 11px; font-weight: 600; }
       nav.bottom button[aria-current="page"] { color: var(--accent-ink); }
-      nav.bottom button[aria-current="page"] svg { background: var(--accent-soft); }
-      nav.bottom button[aria-current="page"] span { font-weight: 700; }
+      nav.bottom button[aria-current="page"] svg {
+        background: var(--accent-grad); color: #ffffff; stroke-width: 2.6;
+        box-shadow: 0 4px 12px rgba(0, 87, 255, 0.40);
+      }
+      nav.bottom button[aria-current="page"] span { font-weight: 800; }
+      @media (max-width: 380px) {
+        nav.bottom button svg { padding: 0.1875rem 0.5rem; }
+        nav.bottom button span { font-size: 10.5px; }
+      }
 
       /* Rodapé: fechamento visual da página, azul forte em degradê com
          onda no topo (estilo do modelo de referência), texto branco e
@@ -1417,7 +1429,7 @@
         var b = el("button"); b.type = "button";
         b.setAttribute("aria-label", t.label);
         b.dataset.tab = t.id;
-        var ic = icon(t.icon, 23);
+        var ic = icon(t.icon, 25);
         b.appendChild(ic);
         b.appendChild(el("span", null, t.label));
         b.addEventListener("click", function () { go(t.id); });
