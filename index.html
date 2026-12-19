@@ -1308,14 +1308,14 @@
       }
 
       /* ============ Compartilhar / convidar ============ */
-      // Link público da página "Quero visitar", o mesmo usado nos stories
-      // do Instagram: quem recebe cai direto no endereço e nos horários.
-      var SHARE_URL = "https://oliveira-verdadeira.pages.dev/#visitar";
+      // Link público da página inicial do site: quem recebe cai na
+      // abertura, com os botões para conhecer a congregação.
+      var SHARE_URL = "https://oliveira-verdadeira.pages.dev/";
       var SHARE_TITLE = "Congregação Oliveira Verdadeira";
       var SHARE_TEXT =
         "Olá! Quero te convidar para conhecer a Congregação Oliveira Verdadeira — uma igreja viva para um Deus vivo!\n\n" +
         "Endereço: " + CHURCH_STREET + ", Centro, Amarante do Maranhão — MA\n\n" +
-        "Veja o endereço, os horários e como chegar:";
+        "Conheça o site da igreja:";
       // Convite da página Juventude: link direto para #juventude, para
       // compartilhar com os jovens pelo WhatsApp e pelos stories.
       var YOUTH_SHARE_URL = "https://oliveira-verdadeira.pages.dev/#juventude";
@@ -2306,7 +2306,7 @@
 
         // Convite para divulgar, logo abaixo do carrossel de banners:
         // WhatsApp, compartilhamento do celular (Instagram etc.) e copiar
-        // o link da página "Quero visitar".
+        // o link da página inicial do site.
         var shareBand = el("section", "band band-soft");
         shareBand.appendChild(buildShareSection(
           "Convide alguém",
