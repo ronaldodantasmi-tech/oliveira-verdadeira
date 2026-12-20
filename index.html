@@ -993,6 +993,195 @@
         .news-teaser-btn { width: auto; min-width: 17rem; }
       }
 
+
+      /* Plano de leitura bíblica (#leitura): herói azul royal, cartões de
+         plano selecionáveis, capítulos do dia em chips que abrem na
+         Bíblia do site, barra de progresso e ranking com pódio. */
+      .reading-hero {
+        border-radius: 1.375rem; background: var(--royal-grad); color: #ffffff;
+        border: 1px solid rgba(25, 181, 254, 0.5);
+        box-shadow: 0 12px 28px rgba(16, 42, 77, 0.16);
+        padding: 1.625rem 1.375rem;
+      }
+      .reading-hero .kicker {
+        margin: 0; font-size: 0.75rem; font-weight: 800;
+        text-transform: uppercase; letter-spacing: 0.16em; color: var(--cyan-on-royal);
+      }
+      .reading-hero h3 {
+        margin: 0.5rem 0 0; font-family: Georgia, "Times New Roman", Times, serif;
+        font-size: 1.75rem; font-weight: 700; line-height: 1.2;
+      }
+      .reading-hero p.text { margin: 0.625rem 0 0; font-size: 0.9375rem; line-height: 1.6; color: #eaf6ff; max-width: 30rem; }
+      .reading-hero .verse {
+        margin: 1.125rem 0 0; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.35);
+        font-family: Georgia, serif; font-size: 1rem; font-style: italic; line-height: 1.6;
+      }
+      .reading-hero .verse .ref {
+        display: block; margin-top: 0.25rem; font-family: ui-sans-serif, system-ui, sans-serif;
+        font-size: 0.8125rem; font-style: normal; font-weight: 700; color: var(--cyan-on-royal);
+      }
+      .reading-name-card { padding: 1.25rem; }
+      .reading-name-card h3 { font-family: Georgia, serif; font-size: 1.125rem; font-weight: 700; margin: 0; color: var(--heading); }
+      .reading-name-card p { margin: 0.375rem 0 0; font-size: 0.875rem; line-height: 1.55; color: var(--dim); }
+      .reading-name-row { display: flex; gap: 0.5rem; margin-top: 0.875rem; }
+      .reading-name-row .text-input { flex: 1 1 auto; min-width: 0; background: var(--surface); }
+      .reading-save-btn {
+        flex-shrink: 0; border-radius: 0.75rem; background: var(--accent-grad); color: var(--on-accent);
+        padding: 0.625rem 1rem; font-size: 0.9375rem; font-weight: 700; min-height: 2.75rem;
+      }
+      .reading-status { margin: 0.625rem 0 0; min-height: 1.25rem; font-size: 0.875rem; font-weight: 600; line-height: 1.5; color: var(--cyan); }
+      .reading-status:empty { display: none; }
+      .plan-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+      @media (min-width: 560px) { .plan-grid { grid-template-columns: repeat(3, 1fr); } }
+      .plan-card {
+        position: relative; text-align: left; width: 100%;
+        border-radius: var(--radius); background: var(--surface);
+        border: 2px solid var(--border); padding: 1rem;
+        box-shadow: 0 8px 24px rgba(16, 42, 77, 0.06); min-height: 4.5rem;
+      }
+      .plan-card[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+      .plan-card .plan-days { display: block; font-family: Georgia, serif; font-size: 1.5rem; font-weight: 700; line-height: 1.15; color: var(--heading); }
+      .plan-card .plan-scope { display: block; margin-top: 0.25rem; font-size: 0.9375rem; font-weight: 700; color: var(--accent-ink); }
+      .plan-card .plan-per { display: block; margin-top: 0.125rem; font-size: 0.875rem; line-height: 1.45; color: var(--dim); }
+      .plan-card .plan-prog { display: block; margin-top: 0.625rem; font-size: 0.8125rem; font-weight: 700; color: var(--cyan); }
+      .plan-card .plan-check {
+        display: none; position: absolute; top: 0.75rem; right: 0.75rem;
+        height: 1.625rem; width: 1.625rem; align-items: center; justify-content: center;
+        border-radius: 9999px; background: var(--accent); color: #ffffff;
+      }
+      .plan-card[aria-pressed="true"] .plan-check { display: flex; }
+      .reading-today { padding: 1.25rem; }
+      .reading-today .today-kicker { margin: 0; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.14em; color: var(--cyan); }
+      .reading-today h3 { margin: 0.375rem 0 0; font-family: Georgia, serif; font-size: 1.5rem; font-weight: 700; line-height: 1.25; color: var(--heading); }
+      .reading-progress { margin-top: 1rem; }
+      .reading-progress .bar { height: 0.75rem; border-radius: 9999px; background: var(--accent-soft); overflow: hidden; }
+      .reading-progress .fill { height: 100%; border-radius: 9999px; background: var(--accent-grad); transition: width 0.6s ease; }
+      @media (prefers-reduced-motion: reduce) { .reading-progress .fill { transition: none; } }
+      .reading-progress .lbl { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.4375rem; font-size: 0.8125rem; font-weight: 700; color: var(--dim); font-variant-numeric: tabular-nums; }
+      .reading-groups { margin-top: 1.125rem; display: flex; flex-direction: column; gap: 0.875rem; }
+      .reading-group .book { font-family: Georgia, serif; font-size: 1.0625rem; font-weight: 700; color: var(--heading); }
+      .reading-group .range { font-size: 0.875rem; font-weight: 600; color: var(--dim); }
+      .chapter-chips { display: flex; flex-wrap: wrap; gap: 0.4375rem; margin-top: 0.5rem; }
+      .chapter-chip {
+        min-width: 2.75rem; min-height: 2.75rem; padding: 0.5rem 0.625rem;
+        border-radius: 0.75rem; background: var(--accent-soft); color: var(--accent-ink);
+        font-family: Georgia, serif; font-size: 1rem; font-weight: 700; text-align: center;
+      }
+      .chapter-chip:active { background: var(--accent); color: #ffffff; }
+      .reading-hint { margin: 1rem 0 0; font-size: 0.875rem; line-height: 1.55; color: var(--dim); }
+      .reading-done-btn {
+        display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+        width: 100%; min-height: 3.5rem; margin-top: 1.125rem;
+        border-radius: 0.875rem; background: var(--accent-grad); color: var(--on-accent);
+        padding: 0.875rem 1rem; font-size: 1.0625rem; font-weight: 800; line-height: 1.25;
+        box-shadow: 0 10px 24px rgba(0, 87, 255, 0.35);
+      }
+      .reading-done-btn:disabled { opacity: 0.55; }
+      .reading-undo {
+        display: block; margin: 0.75rem auto 0; padding: 0.5rem 0.875rem; min-height: 2.5rem;
+        font-size: 0.875rem; font-weight: 600; color: var(--dim); text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .reading-all { margin-top: 1.25rem; border-top: 1px solid var(--border); padding-top: 0.875rem; }
+      .reading-all summary { font-size: 0.9375rem; font-weight: 700; color: var(--accent-ink); cursor: pointer; padding: 0.375rem 0; }
+      .reading-all-list { list-style: none; margin: 0.625rem 0 0; padding: 0; max-height: 22rem; overflow-y: auto; }
+      .reading-all-list li {
+        display: flex; align-items: baseline; gap: 0.75rem; padding: 0.5rem 0.625rem;
+        border-bottom: 1px solid var(--border); font-size: 0.875rem; line-height: 1.45;
+      }
+      .reading-all-list li:last-child { border-bottom: none; }
+      .reading-all-list .d { flex-shrink: 0; width: 3.75rem; font-weight: 800; color: var(--dim); font-variant-numeric: tabular-nums; }
+      .reading-all-list li.is-done { color: var(--dim); }
+      .reading-all-list li.is-done .d { color: var(--cyan); }
+      .reading-all-list li.is-today { background: var(--accent-soft); border-radius: 0.5rem; font-weight: 700; }
+      .reading-all-list li.is-today .d { color: var(--accent-ink); }
+      .ranking-card { padding: 1.25rem; }
+      .ranking-head { display: flex; align-items: flex-start; gap: 0.875rem; }
+      .ranking-head .trophy {
+        display: flex; height: 3rem; width: 3rem; flex-shrink: 0; align-items: center; justify-content: center;
+        border-radius: 9999px; background: var(--accent-soft); color: var(--accent-ink);
+      }
+      .ranking-head h3 { margin: 0; font-family: Georgia, serif; font-size: 1.375rem; font-weight: 700; line-height: 1.25; color: var(--heading); }
+      .ranking-head p { margin: 0.25rem 0 0; font-size: 0.875rem; line-height: 1.55; color: var(--dim); }
+      .ranking-you {
+        margin-top: 1rem; border-radius: 0.875rem; background: var(--accent-soft);
+        padding: 0.75rem 1rem; font-size: 0.9375rem; font-weight: 700; line-height: 1.5; color: var(--heading);
+      }
+      .podium { display: flex; align-items: flex-end; justify-content: center; gap: 0.625rem; margin-top: 1.375rem; }
+      .podium-item { flex: 1 1 0; min-width: 0; max-width: 9rem; text-align: center; }
+      .podium-medal {
+        display: flex; height: 2.75rem; width: 2.75rem; margin: 0 auto; align-items: center; justify-content: center;
+        border-radius: 9999px; font-family: Georgia, serif; font-size: 1.125rem; font-weight: 800;
+        box-shadow: 0 6px 16px rgba(16, 42, 77, 0.18);
+      }
+      .podium-item.pos-1 .podium-medal { height: 3.5rem; width: 3.5rem; font-size: 1.375rem; background: linear-gradient(140deg, #ffd166, #f59e0b); color: #3f2a00; }
+      .podium-item.pos-2 .podium-medal { background: linear-gradient(140deg, #e8eef5, #b9c6d6); color: #24344a; }
+      .podium-item.pos-3 .podium-medal { background: linear-gradient(140deg, #f0b27a, #c97b3d); color: #3a1e05; }
+      .podium-name { display: block; margin-top: 0.5rem; font-size: 0.9375rem; font-weight: 800; line-height: 1.3; color: var(--heading); overflow-wrap: break-word; }
+      .podium-item.pos-1 .podium-name { font-size: 1.0625rem; }
+      .podium-meta { display: block; margin-top: 0.125rem; font-size: 0.75rem; font-weight: 600; line-height: 1.4; color: var(--dim); }
+      .podium-pct { display: block; margin-top: 0.125rem; font-size: 1rem; font-weight: 800; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+      .podium-item.pos-1 .podium-pct { font-size: 1.25rem; }
+      .podium-base { margin-top: 0.625rem; border-radius: 0.625rem 0.625rem 0 0; background: var(--accent-soft); border: 1px solid var(--border); border-bottom: none; }
+      .podium-item.pos-1 .podium-base { height: 3.25rem; background: var(--accent-grad); border-color: transparent; }
+      .podium-item.pos-2 .podium-base { height: 2.125rem; }
+      .podium-item.pos-3 .podium-base { height: 1.5rem; }
+      .ranking-list { list-style: none; margin: 1rem 0 0; padding: 0; }
+      .ranking-list li {
+        display: flex; align-items: center; gap: 0.75rem; padding: 0.6875rem 0.625rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .ranking-list li:last-child { border-bottom: none; }
+      .ranking-list li.is-you { background: var(--accent-soft); border-radius: 0.625rem; }
+      .rank-pos {
+        display: flex; height: 2rem; width: 2rem; flex-shrink: 0; align-items: center; justify-content: center;
+        border-radius: 9999px; background: var(--surface-alt); border: 1px solid var(--border);
+        font-size: 0.875rem; font-weight: 800; color: var(--dim); font-variant-numeric: tabular-nums;
+      }
+      .rank-main { flex: 1 1 auto; min-width: 0; }
+      .rank-name { display: block; font-size: 0.9375rem; font-weight: 700; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .rank-name .you-tag {
+        display: inline-block; margin-left: 0.375rem; padding: 0.0625rem 0.4375rem; border-radius: 9999px;
+        background: var(--accent); color: #ffffff; font-size: 0.6875rem; font-weight: 800;
+        text-transform: uppercase; letter-spacing: 0.05em; vertical-align: 0.125rem;
+      }
+      .rank-meta { display: block; font-size: 0.8125rem; line-height: 1.4; color: var(--dim); }
+      .rank-bar { height: 0.375rem; margin-top: 0.375rem; border-radius: 9999px; background: var(--accent-soft); overflow: hidden; }
+      .rank-bar .fill { height: 100%; border-radius: 9999px; background: var(--accent-grad); }
+      .rank-pct { flex-shrink: 0; font-size: 1rem; font-weight: 800; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+      .ranking-note { margin: 1rem 0 0; font-size: 0.8125rem; line-height: 1.55; color: var(--dim); text-align: center; }
+      .ranking-actions { display: flex; justify-content: center; margin-top: 0.875rem; }
+      /* Chamada do plano de leitura no Início */
+      .reading-cta {
+        display: flex; align-items: center; gap: 1rem; width: 100%; text-align: left;
+        border-radius: 1.125rem; border: 1px solid rgba(25, 181, 254, 0.5);
+        background: var(--royal-grad); color: #ffffff;
+        padding: 1.375rem 1.25rem; min-height: 7rem;
+        box-shadow: 0 12px 28px rgba(16, 42, 77, 0.18);
+      }
+      .reading-cta:active { filter: brightness(1.07); }
+      .reading-cta:focus-visible { outline: 3px solid var(--cyan-bright); outline-offset: 2px; }
+      .reading-cta .pin {
+        display: flex; height: 3.75rem; width: 3.75rem; flex-shrink: 0; align-items: center; justify-content: center;
+        border-radius: 9999px; background: #ffffff; color: var(--accent-ink);
+        box-shadow: 0 4px 14px rgba(0, 30, 90, 0.45);
+      }
+      .reading-cta .ttl { display: block; font-family: Georgia, serif; font-size: 1.5rem; font-weight: 700; line-height: 1.25; }
+      .reading-cta .sub { display: block; margin-top: 0.375rem; font-size: 0.9375rem; font-weight: 500; line-height: 1.5; color: #eaf6ff; }
+      .reading-cta .cta-tag {
+        display: inline-block; margin-top: 0.625rem; padding: 0.3125rem 0.75rem;
+        border-radius: 9999px; background: #ffffff; color: var(--accent-ink);
+        font-size: 0.8125rem; font-weight: 800; line-height: 1.35;
+      }
+      .reading-cta .chev { flex-shrink: 0; display: flex; color: #ffffff; }
+      @media (max-width: 380px) {
+        .reading-cta { padding: 1.125rem 1rem; gap: 0.75rem; }
+        .reading-cta .pin { height: 3.25rem; width: 3.25rem; }
+        .reading-cta .ttl { font-size: 1.3125rem; }
+        .reading-hero { padding: 1.375rem 1.125rem; }
+        .reading-hero h3 { font-size: 1.5rem; }
+      }
+
       /* Navegação inferior: barra branca, mas nada apagadinho — ícones e
          rótulos em azul vivo saturado, traço grosso; aba ativa com
          pílula azul cheia, ícone branco e rótulo em negrito azul forte.
@@ -1231,7 +1420,8 @@
         flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
         newspaper: '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/>',
         external: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
-        check: '<path d="M20 6 9 17l-5-5"/>'
+        check: '<path d="M20 6 9 17l-5-5"/>',
+        trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>'
       };
       function icon(name, size) { return svgIcon(ICONS[name], size); }
       function normalizeSearch(v) {
@@ -1681,10 +1871,10 @@
       });
       function paintTabbar() {
         tabbar.querySelectorAll("button").forEach(function (b) {
-          // "Quero visitar" e "Juventude" não são abas: são páginas abertas
+          // "Quero visitar", "Juventude" e "Plano de leitura" não são abas: são páginas abertas
           // a partir do Início, então o Início continua destacado.
           var active = b.dataset.tab === currentTab ||
-            ((currentTab === "visitar" || currentTab === "juventude") && b.dataset.tab === "inicio");
+            ((currentTab === "visitar" || currentTab === "juventude" || currentTab === "leitura") && b.dataset.tab === "inicio");
           if (active) b.setAttribute("aria-current", "page");
           else b.removeAttribute("aria-current");
         });
@@ -1712,6 +1902,7 @@
         if (currentTab === "inicio") renderHome();
         else if (currentTab === "visitar") renderVisitar();
         else if (currentTab === "juventude") renderJuventude();
+        else if (currentTab === "leitura") renderLeitura();
         else if (currentTab === "palavra") renderPalavra();
         else if (currentTab === "biblia") renderBiblia();
         else if (currentTab === "hinos") renderHinos();
@@ -2332,6 +2523,37 @@
         youthBand.setAttribute("aria-label", "Juventude");
         youthBand.appendChild(youthCta);
         root.appendChild(youthBand);
+
+        // Plano de leitura bíblica — chamada para a página #leitura com
+        // os três planos (30 dias, 90 dias e 1 ano) e o ranking de quem
+        // está na frente. Se a pessoa já começou, mostra onde ela parou.
+        var readingCta = el("button", "reading-cta"); readingCta.type = "button";
+        readingCta.setAttribute("aria-label", "Plano de leitura bíblica: planos de 30 dias, 90 dias e 1 ano, com ranking de quem está na frente");
+        var readingPin = el("span", "pin"); readingPin.appendChild(icon("bookOpen", 30));
+        readingCta.appendChild(readingPin);
+        var readingMid = el("span"); readingMid.style.cssText = "min-width:0;flex:1";
+        readingMid.appendChild(el("span", "ttl", "Plano de leitura bíblica"));
+        var readingSaved = readReadingState();
+        var readingPlanNow = readingPlanById(readingSaved.plan);
+        var readingDoneNow = readingSaved.progress[readingSaved.plan] || 0;
+        var readingSub = "30 dias, 90 dias ou 1 ano — leia com a igreja, marque cada dia e veja quem está na frente no ranking.";
+        if (readingDoneNow > 0 && readingDoneNow < readingPlanNow.days) {
+          readingSub = "Você está no dia " + (readingDoneNow + 1) + " de " + readingPlanNow.days +
+            " do plano " + readingPlanNow.label + " (" + formatPercent(readingDoneNow / readingPlanNow.days * 100) +
+            " concluído). Continua daqui!";
+        } else if (readingDoneNow >= readingPlanNow.days) {
+          readingSub = "Você concluiu o plano " + readingPlanNow.label + "! Entra pra ver seu lugar no ranking e escolher o próximo desafio.";
+        }
+        readingMid.appendChild(el("span", "sub", readingSub));
+        readingMid.appendChild(el("span", "cta-tag", readingDoneNow > 0 ? "Continuar lendo" : "Ver planos e ranking"));
+        readingCta.appendChild(readingMid);
+        var readingChev = el("span", "chev"); readingChev.appendChild(icon("chevR", 26));
+        readingCta.appendChild(readingChev);
+        readingCta.addEventListener("click", function () { go("leitura"); });
+        var readingBand = el("section", "band band-white");
+        readingBand.setAttribute("aria-label", "Plano de leitura bíblica");
+        readingBand.appendChild(readingCta);
+        root.appendChild(readingBand);
 
         // Versículo do dia
         var verseSection = el("div", "verse-card");
@@ -3132,6 +3354,476 @@
         app.appendChild(root);
       }
 
+      /* ============ Plano de leitura bíblica (#leitura) ============ */
+      // Três planos na ordem canônica, gerados dos capítulos dos livros
+      // que já estão no site (BOOKS): 30 dias só o Novo Testamento
+      // (260 capítulos, 8–9 por dia), 90 dias a Bíblia toda (1.189
+      // capítulos, 13–14 por dia) e 1 ano a Bíblia toda (3–4 por dia).
+      // Nome, plano escolhido e dias concluídos de cada plano ficam
+      // guardados neste aparelho; o progresso também vai para o
+      // contador (Cloudflare Worker + KV, igual à enquete da Juventude),
+      // que devolve o ranking público de quem está na frente.
+      var READING_URL = "https://leitura-oliveira.ronaldodantasmi.workers.dev/";
+      var READING_PLANS = [
+        { id: "30", days: 30, label: "30 dias", scope: "Novo Testamento", perDay: "8 a 9 capítulos por dia", ntOnly: true },
+        { id: "90", days: 90, label: "90 dias", scope: "Bíblia toda", perDay: "13 a 14 capítulos por dia", ntOnly: false },
+        { id: "365", days: 365, label: "1 ano", scope: "Bíblia toda", perDay: "3 a 4 capítulos por dia", ntOnly: false }
+      ];
+      function readingPlanById(id) {
+        for (var i = 0; i < READING_PLANS.length; i++) {
+          if (READING_PLANS[i].id === String(id)) return READING_PLANS[i];
+        }
+        return READING_PLANS[0];
+      }
+      function readingPlanLabel(id) {
+        var plan = readingPlanById(id);
+        return plan.id === "30" ? "30 dias · Novo Testamento" : plan.label + " · Bíblia toda";
+      }
+      var readingChaptersCache = {};
+      function readingChapters(planId) {
+        if (readingChaptersCache[planId]) return readingChaptersCache[planId];
+        var plan = readingPlanById(planId);
+        var list = [];
+        BOOKS.forEach(function (book) {
+          if (plan.ntOnly && book.t !== "NT") return;
+          for (var c = 1; c <= book.c; c++) list.push({ b: book.i, c: c });
+        });
+        readingChaptersCache[planId] = list;
+        return list;
+      }
+      // Leituras de um dia (dayIndex a partir de 0): os capítulos são
+      // divididos o mais igualmente possível entre os dias do plano.
+      function readingDayChapters(planId, dayIndex) {
+        var plan = readingPlanById(planId);
+        var all = readingChapters(planId);
+        var base = Math.floor(all.length / plan.days);
+        var extra = all.length % plan.days;
+        var start = dayIndex * base + Math.min(dayIndex, extra);
+        var count = base + (dayIndex < extra ? 1 : 0);
+        return all.slice(start, start + count);
+      }
+      // Agrupa capítulos seguidos do mesmo livro: "Mateus 25–28".
+      function readingGroups(chapters) {
+        var groups = [];
+        chapters.forEach(function (ch) {
+          var last = groups[groups.length - 1];
+          if (last && last.b === ch.b && last.to === ch.c - 1) last.to = ch.c;
+          else groups.push({ b: ch.b, from: ch.c, to: ch.c });
+        });
+        return groups;
+      }
+      function readingRangeLabel(chapters) {
+        return readingGroups(chapters).map(function (g) {
+          return BOOKS[g.b].n + " " + g.from + (g.to > g.from ? "–" + g.to : "");
+        }).join(" · ");
+      }
+      var READING_KEY = "oliveira-plano-leitura-v1";
+      function readReadingState() {
+        var fallback = { name: "", plan: "30", progress: { "30": 0, "90": 0, "365": 0 } };
+        try {
+          var raw = window.localStorage.getItem(READING_KEY);
+          if (!raw) return fallback;
+          var data = JSON.parse(raw);
+          if (!data || typeof data !== "object") return fallback;
+          fallback.name = typeof data.name === "string" ? data.name.slice(0, 40) : "";
+          fallback.plan = readingPlanById(data.plan).id;
+          READING_PLANS.forEach(function (plan) {
+            var done = data.progress ? Math.floor(Number(data.progress[plan.id])) : 0;
+            fallback.progress[plan.id] = isFinite(done) ? Math.max(0, Math.min(plan.days, done)) : 0;
+          });
+          return fallback;
+        } catch (e) { return fallback; }
+      }
+      function saveReadingState(state) {
+        try { window.localStorage.setItem(READING_KEY, JSON.stringify(state)); } catch (e) { /* aparelho sem armazenamento */ }
+      }
+
+      function renderLeitura() {
+        var root = el("div", "tab-panel gap-lg");
+        var state = readReadingState();
+        var ranking = null; // null = ainda carregando; [] = ninguém ainda
+        var rankingFailed = false;
+        var syncing = false;
+
+        var back = el("button", "back-btn"); back.type = "button";
+        back.appendChild(icon("arrowLeft", 16));
+        back.appendChild(document.createTextNode("Início"));
+        back.addEventListener("click", function () { go("inicio"); });
+        root.appendChild(back);
+
+        var hero = el("section", "reading-hero");
+        hero.appendChild(el("p", "kicker", "Plano de leitura bíblica"));
+        hero.appendChild(el("h3", null, "Leia a Bíblia com a igreja, um dia de cada vez"));
+        hero.appendChild(el("p", "text",
+          "Escolha um plano, leia os capítulos do dia aqui mesmo no site e toque em “Marquei como lido”. " +
+          "Seu nome entra no ranking e todo mundo vê quem está na frente."));
+        var heroVerse = el("p", "verse", "“Medita nele dia e noite, para que tenhas cuidado de fazer conforme tudo quanto nele está escrito.”");
+        heroVerse.appendChild(el("span", "ref", "Josué 1:8"));
+        hero.appendChild(heroVerse);
+        root.appendChild(hero);
+
+        // Nome (fica guardado neste aparelho e aparece no ranking)
+        var nameSec = el("section", "band band-white"); nameSec.setAttribute("aria-label", "Seu nome");
+        var nameCard = el("div", "card reading-name-card");
+        nameCard.appendChild(el("h3", null, "Seu nome no ranking"));
+        nameCard.appendChild(el("p", null, "Digite seu nome do jeito que você quer aparecer na lista de quem está na frente. Fica guardado neste aparelho."));
+        var nameForm = el("form", "reading-name-row");
+        var nameInput = document.createElement("input");
+        nameInput.className = "text-input"; nameInput.type = "text";
+        nameInput.placeholder = "Ex.: Maria Silva"; nameInput.maxLength = 40;
+        nameInput.autocomplete = "name"; nameInput.setAttribute("autocapitalize", "words");
+        nameInput.setAttribute("aria-label", "Seu nome para o ranking");
+        nameInput.value = state.name;
+        var nameBtn = el("button", "reading-save-btn", "Salvar"); nameBtn.type = "submit";
+        nameForm.appendChild(nameInput); nameForm.appendChild(nameBtn);
+        nameCard.appendChild(nameForm);
+        var nameStatus = el("p", "reading-status"); nameStatus.setAttribute("aria-live", "polite");
+        nameCard.appendChild(nameStatus);
+        nameSec.appendChild(nameCard);
+        root.appendChild(nameSec);
+        nameForm.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var name = nameInput.value.replace(/\s+/g, " ").trim().slice(0, 40);
+          if (!name) {
+            nameStatus.textContent = "Digite seu nome para entrar no ranking.";
+            nameInput.focus();
+            return;
+          }
+          state.name = name;
+          nameInput.value = name;
+          saveReadingState(state);
+          nameStatus.textContent = "Pronto, " + name.split(" ")[0] + "! Seu nome está guardado neste aparelho.";
+          paintRanking();
+          if ((state.progress[state.plan] || 0) > 0) syncProgress(true);
+        });
+
+        // Escolha do plano
+        var planSec = el("section", "band band-soft"); planSec.setAttribute("aria-label", "Escolha seu plano");
+        planSec.appendChild(sectionTitle("Escolha seu plano"));
+        var planGrid = el("div", "plan-grid");
+        planSec.appendChild(planGrid);
+        root.appendChild(planSec);
+
+        // Leitura de hoje
+        var todaySec = el("section", "band band-white"); todaySec.setAttribute("aria-label", "Leitura de hoje");
+        var todayCard = el("div", "card reading-today");
+        todaySec.appendChild(todayCard);
+        root.appendChild(todaySec);
+
+        // Ranking
+        var rankSec = el("section", "band band-soft"); rankSec.setAttribute("aria-label", "Ranking da leitura");
+        var rankCard = el("div", "card ranking-card");
+        rankSec.appendChild(rankCard);
+        root.appendChild(rankSec);
+
+        function plan() { return readingPlanById(state.plan); }
+        function doneDays() { return state.progress[state.plan] || 0; }
+
+        function paintPlans() {
+          planGrid.innerHTML = "";
+          READING_PLANS.forEach(function (p) {
+            var done = state.progress[p.id] || 0;
+            var b = el("button", "plan-card"); b.type = "button";
+            b.setAttribute("aria-pressed", state.plan === p.id ? "true" : "false");
+            b.setAttribute("aria-label", "Plano de " + p.label + ", " + p.scope + ", " + p.perDay +
+              (done > 0 ? ". Você já concluiu " + done + " de " + p.days + " dias" : ""));
+            var check = el("span", "plan-check"); check.appendChild(icon("check", 15));
+            b.appendChild(check);
+            b.appendChild(el("span", "plan-days", p.label));
+            b.appendChild(el("span", "plan-scope", p.scope));
+            b.appendChild(el("span", "plan-per", p.perDay));
+            if (done >= p.days) b.appendChild(el("span", "plan-prog", "Plano concluído ✓"));
+            else if (done > 0) {
+              b.appendChild(el("span", "plan-prog",
+                "Dia " + (done + 1) + " de " + p.days + " · " + formatPercent(done / p.days * 100) + " concluído"));
+            }
+            b.addEventListener("click", function () {
+              if (state.plan === p.id) return;
+              state.plan = p.id;
+              saveReadingState(state);
+              paintPlans(); paintToday(); paintRanking();
+            });
+            planGrid.appendChild(b);
+          });
+        }
+
+        function paintToday() {
+          var p = plan();
+          var done = doneDays();
+          var finished = done >= p.days;
+          var todayIndex = Math.min(done, p.days - 1);
+          todayCard.innerHTML = "";
+          todayCard.appendChild(el("p", "today-kicker",
+            finished ? "Plano de " + p.label + " concluído" : "Leitura de hoje · plano de " + p.label));
+          todayCard.appendChild(el("h3", null, finished
+            ? "Você leu tudo. Glória a Deus!"
+            : "Dia " + (todayIndex + 1) + " de " + p.days));
+          var prog = el("div", "reading-progress");
+          var bar = el("div", "bar");
+          var fill = el("div", "fill");
+          fill.style.width = (done / p.days * 100) + "%";
+          bar.appendChild(fill);
+          prog.appendChild(bar);
+          var lbl = el("div", "lbl");
+          lbl.appendChild(el("span", null, done + (done === 1 ? " dia concluído" : " dias concluídos")));
+          lbl.appendChild(el("span", null, formatPercent(done / p.days * 100)));
+          prog.appendChild(lbl);
+          todayCard.appendChild(prog);
+
+          if (!finished) {
+            var chapters = readingDayChapters(p.id, todayIndex);
+            var groupsBox = el("div", "reading-groups");
+            readingGroups(chapters).forEach(function (g) {
+              var group = el("div", "reading-group");
+              var head = el("div");
+              head.appendChild(el("span", "book", BOOKS[g.b].n));
+              head.appendChild(el("span", "range",
+                "  capítulo" + (g.to > g.from ? "s " + g.from + " a " + g.to : " " + g.from)));
+              group.appendChild(head);
+              var chips = el("div", "chapter-chips");
+              for (var c = g.from; c <= g.to; c++) {
+                (function (chapter) {
+                  var chip = el("button", "chapter-chip", String(chapter)); chip.type = "button";
+                  chip.setAttribute("aria-label", "Ler " + BOOKS[g.b].n + " capítulo " + chapter + " na Bíblia do site");
+                  chip.addEventListener("click", function () { openBibleAt(g.b, chapter, null); });
+                  chips.appendChild(chip);
+                })(c);
+              }
+              group.appendChild(chips);
+              groupsBox.appendChild(group);
+            });
+            todayCard.appendChild(groupsBox);
+            todayCard.appendChild(el("p", "reading-hint",
+              "Toque num capítulo para ler na Bíblia aqui do site. Terminou a leitura de hoje? Marca aí embaixo e avança no ranking."));
+            var doneBtn = el("button", "reading-done-btn"); doneBtn.type = "button";
+            doneBtn.appendChild(icon("check", 20));
+            doneBtn.appendChild(document.createTextNode("Marquei como lido"));
+            doneBtn.disabled = syncing;
+            doneBtn.addEventListener("click", function () {
+              state.progress[state.plan] = Math.min(p.days, doneDays() + 1);
+              saveReadingState(state);
+              paintPlans(); paintToday(); paintRanking();
+              if (!state.name) {
+                nameStatus.textContent = "Dia marcado neste aparelho! Digite seu nome aqui em cima para entrar no ranking.";
+                nameInput.scrollIntoView({ behavior: "smooth", block: "center" });
+                return;
+              }
+              syncProgress(false);
+            });
+            todayCard.appendChild(doneBtn);
+          } else {
+            todayCard.appendChild(el("p", "reading-hint",
+              "Parabéns pela perseverança! Você pode escolher outro plano aqui em cima ou recomeçar este do dia 1."));
+            var againBtn = el("button", "reading-done-btn"); againBtn.type = "button";
+            againBtn.appendChild(icon("bookOpen", 20));
+            againBtn.appendChild(document.createTextNode("Recomeçar este plano"));
+            againBtn.addEventListener("click", function () {
+              state.progress[state.plan] = 0;
+              saveReadingState(state);
+              paintPlans(); paintToday(); paintRanking();
+              if (state.name) syncProgress(true);
+            });
+            todayCard.appendChild(againBtn);
+          }
+          if (done > 0 && !finished) {
+            var undo = el("button", "reading-undo", "Marquei sem querer — voltar um dia"); undo.type = "button";
+            undo.addEventListener("click", function () {
+              state.progress[state.plan] = Math.max(0, doneDays() - 1);
+              saveReadingState(state);
+              paintPlans(); paintToday(); paintRanking();
+              if (state.name) syncProgress(true);
+            });
+            todayCard.appendChild(undo);
+          }
+          var allBox = el("details", "reading-all");
+          var summary = el("summary", null, "Ver o plano inteiro, dia a dia");
+          allBox.appendChild(summary);
+          var allList = el("ol", "reading-all-list");
+          allBox.appendChild(allList);
+          var allBuilt = false;
+          allBox.addEventListener("toggle", function () {
+            if (!allBox.open || allBuilt) return;
+            allBuilt = true;
+            for (var d = 0; d < p.days; d++) {
+              var li = el("li", d < done ? "is-done" : (d === todayIndex && !finished ? "is-today" : ""));
+              li.appendChild(el("span", "d", (d < done ? "✓ " : "") + "Dia " + (d + 1)));
+              li.appendChild(el("span", null, readingRangeLabel(readingDayChapters(p.id, d))));
+              allList.appendChild(li);
+            }
+            var current = allList.querySelector("li.is-today");
+            if (current) current.scrollIntoView({ block: "center" });
+          });
+          todayCard.appendChild(allBox);
+        }
+
+        function validRanking(data) {
+          if (!data || !Array.isArray(data.ranking)) return null;
+          var items = data.ranking.filter(function (item) {
+            return item && typeof item.name === "string" && item.name.trim() &&
+              READING_PLANS.some(function (p) { return p.id === String(item.plan); }) &&
+              isFinite(Number(item.day));
+          }).map(function (item) {
+            var p = readingPlanById(item.plan);
+            var day = Math.max(0, Math.min(p.days, Math.floor(Number(item.day))));
+            var percent = isFinite(Number(item.percent)) ? Number(item.percent) : day / p.days * 100;
+            return {
+              name: item.name.trim().slice(0, 40), plan: p.id, day: day,
+              percent: Math.max(0, Math.min(100, percent))
+            };
+          });
+          items.sort(function (a, b) {
+            return (b.percent - a.percent) || (b.day - a.day) || a.name.localeCompare(b.name, "pt-BR");
+          });
+          return items;
+        }
+
+        function paintRanking() {
+          rankCard.innerHTML = "";
+          var head = el("div", "ranking-head");
+          var trophy = el("span", "trophy"); trophy.appendChild(icon("trophy", 24));
+          head.appendChild(trophy);
+          var headText = el("div"); headText.style.minWidth = "0";
+          headText.appendChild(el("h3", null, "Ranking da leitura"));
+          headText.appendChild(el("p", null, "Quem está na frente, pela porcentagem do plano já concluída. Bora alcançar?"));
+          head.appendChild(headText);
+          rankCard.appendChild(head);
+
+          var done = doneDays();
+          if (state.name && done > 0) {
+            var p = plan();
+            rankCard.appendChild(el("div", "ranking-you",
+              "Você, " + state.name.split(" ")[0] + ": dia " + Math.min(done + 1, p.days) + " de " + p.days +
+              " no plano de " + p.label + " · " + formatPercent(done / p.days * 100) + " concluído."));
+          }
+
+          if (ranking === null && !rankingFailed) {
+            rankCard.appendChild(el("p", "ranking-note", "Carregando o ranking…"));
+            return;
+          }
+          if (rankingFailed) {
+            rankCard.appendChild(el("p", "ranking-note",
+              "Não deu pra carregar o ranking agora. Seu progresso continua salvo neste aparelho — tenta atualizar daqui a pouco."));
+            var retryBox = el("div", "ranking-actions");
+            var retry = pillBtn("Atualizar ranking", "trophy");
+            retry.addEventListener("click", function () { loadRanking(); });
+            retryBox.appendChild(retry);
+            rankCard.appendChild(retryBox);
+            return;
+          }
+          if (!ranking.length) {
+            rankCard.appendChild(el("p", "ranking-note",
+              "Ninguém entrou no ranking ainda. Seja o primeiro: escolha um plano, leia o dia 1 e toque em “Marquei como lido”."));
+            return;
+          }
+
+          var myKey = state.name ? normalizeSearch(state.name) : "";
+          function isYou(item) { return !!myKey && normalizeSearch(item.name) === myKey; }
+
+          // Pódio dos três primeiros (2º, 1º, 3º, com o 1º mais alto)
+          var podium = el("div", "podium");
+          [1, 0, 2].forEach(function (idx) {
+            var item = ranking[idx];
+            if (!item) return;
+            var box = el("div", "podium-item pos-" + (idx + 1));
+            box.appendChild(el("span", "podium-medal", String(idx + 1) + "º"));
+            box.appendChild(el("span", "podium-name", item.name + (isYou(item) ? " (você)" : "")));
+            box.appendChild(el("span", "podium-meta",
+              readingPlanLabel(item.plan) + " · " + item.day + (item.day === 1 ? " dia" : " dias")));
+            box.appendChild(el("span", "podium-pct", formatPercent(item.percent)));
+            box.appendChild(el("div", "podium-base"));
+            podium.appendChild(box);
+          });
+          rankCard.appendChild(podium);
+
+          if (ranking.length > 3) {
+            var list = el("ol", "ranking-list");
+            ranking.slice(3).forEach(function (item, i) {
+              var li = el("li", isYou(item) ? "is-you" : "");
+              li.appendChild(el("span", "rank-pos", String(i + 4) + "º"));
+              var main = el("span", "rank-main");
+              var nameEl = el("span", "rank-name", item.name);
+              if (isYou(item)) nameEl.appendChild(el("span", "you-tag", "Você"));
+              main.appendChild(nameEl);
+              main.appendChild(el("span", "rank-meta",
+                readingPlanLabel(item.plan) + " · " + item.day + (item.day === 1 ? " dia concluído" : " dias concluídos")));
+              var bar = el("span", "rank-bar");
+              var fill = el("span", "fill");
+              fill.style.display = "block";
+              fill.style.width = item.percent + "%";
+              bar.appendChild(fill);
+              main.appendChild(bar);
+              li.appendChild(main);
+              li.appendChild(el("span", "rank-pct", formatPercent(item.percent)));
+              list.appendChild(li);
+            });
+            rankCard.appendChild(list);
+          }
+          var actions = el("div", "ranking-actions");
+          var refresh = pillBtn("Atualizar ranking", "trophy");
+          refresh.addEventListener("click", function () { loadRanking(); });
+          actions.appendChild(refresh);
+          rankCard.appendChild(actions);
+        }
+
+        function loadRanking() {
+          rankingFailed = false;
+          if (ranking === null) paintRanking();
+          fetch(READING_URL, { headers: { "Accept": "application/json" }, cache: "no-store" })
+            .then(function (res) {
+              if (!res.ok) throw new Error("contador respondeu " + res.status);
+              return res.json();
+            })
+            .then(function (data) {
+              var items = validRanking(data);
+              if (!items) throw new Error("ranking inesperado");
+              ranking = items;
+              rankingFailed = false;
+              paintRanking();
+            })
+            .catch(function () {
+              if (ranking === null) rankingFailed = true;
+              paintRanking();
+            });
+        }
+
+        // Envia nome, plano e dias concluídos ao contador e já mostra o
+        // ranking atualizado. Se falhar, o progresso local fica salvo e
+        // um aviso discreto aparece — nada trava a leitura.
+        function syncProgress(quiet) {
+          if (!state.name || syncing) return;
+          syncing = true;
+          fetch(READING_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({ name: state.name, plan: state.plan, day: doneDays() }),
+            cache: "no-store"
+          }).then(function (res) {
+            if (!res.ok) throw new Error("contador respondeu " + res.status);
+            return res.json().catch(function () { return null; });
+          }).then(function (data) {
+            syncing = false;
+            var items = validRanking(data);
+            if (items) { ranking = items; rankingFailed = false; paintRanking(); }
+            else loadRanking();
+            if (!quiet) {
+              nameStatus.textContent = "Dia marcado! Seu progresso entrou no ranking aqui embaixo.";
+            }
+            paintToday();
+          }).catch(function () {
+            syncing = false;
+            if (ranking === null) rankingFailed = true;
+            paintRanking(); paintToday();
+            nameStatus.textContent = "Progresso salvo neste aparelho. Não deu pra atualizar o ranking agora — confere a internet e toca em “Atualizar ranking”.";
+          });
+        }
+
+        paintPlans();
+        paintToday();
+        paintRanking();
+        loadRanking();
+        app.appendChild(root);
+      }
+
       /* ============ Bíblia (ACF) ============ */
       var BOOKS = [{"i":0,"a":"gn","n":"Gênesis","t":"AT","c":50},{"i":1,"a":"ex","n":"Êxodo","t":"AT","c":40},{"i":2,"a":"lv","n":"Levítico","t":"AT","c":27},{"i":3,"a":"nm","n":"Números","t":"AT","c":36},{"i":4,"a":"dt","n":"Deuteronômio","t":"AT","c":34},{"i":5,"a":"js","n":"Josué","t":"AT","c":24},{"i":6,"a":"jz","n":"Juízes","t":"AT","c":21},{"i":7,"a":"rt","n":"Rute","t":"AT","c":4},{"i":8,"a":"1sm","n":"1 Samuel","t":"AT","c":31},{"i":9,"a":"2sm","n":"2 Samuel","t":"AT","c":24},{"i":10,"a":"1rs","n":"1 Reis","t":"AT","c":22},{"i":11,"a":"2rs","n":"2 Reis","t":"AT","c":25},{"i":12,"a":"1cr","n":"1 Crônicas","t":"AT","c":29},{"i":13,"a":"2cr","n":"2 Crônicas","t":"AT","c":36},{"i":14,"a":"ed","n":"Esdras","t":"AT","c":10},{"i":15,"a":"ne","n":"Neemias","t":"AT","c":13},{"i":16,"a":"et","n":"Ester","t":"AT","c":10},{"i":17,"a":"jó","n":"Jó","t":"AT","c":42},{"i":18,"a":"sl","n":"Salmos","t":"AT","c":150},{"i":19,"a":"pv","n":"Provérbios","t":"AT","c":31},{"i":20,"a":"ec","n":"Eclesiastes","t":"AT","c":12},{"i":21,"a":"ct","n":"Cantares","t":"AT","c":8},{"i":22,"a":"is","n":"Isaías","t":"AT","c":66},{"i":23,"a":"jr","n":"Jeremias","t":"AT","c":52},{"i":24,"a":"lm","n":"Lamentações","t":"AT","c":5},{"i":25,"a":"ez","n":"Ezequiel","t":"AT","c":48},{"i":26,"a":"dn","n":"Daniel","t":"AT","c":12},{"i":27,"a":"os","n":"Oséias","t":"AT","c":14},{"i":28,"a":"jl","n":"Joel","t":"AT","c":3},{"i":29,"a":"am","n":"Amós","t":"AT","c":9},{"i":30,"a":"ob","n":"Obadias","t":"AT","c":1},{"i":31,"a":"jn","n":"Jonas","t":"AT","c":4},{"i":32,"a":"mq","n":"Miquéias","t":"AT","c":7},{"i":33,"a":"na","n":"Naum","t":"AT","c":3},{"i":34,"a":"hc","n":"Habacuque","t":"AT","c":3},{"i":35,"a":"sf","n":"Sofonias","t":"AT","c":3},{"i":36,"a":"ag","n":"Ageu","t":"AT","c":2},{"i":37,"a":"zc","n":"Zacarias","t":"AT","c":14},{"i":38,"a":"ml","n":"Malaquias","t":"AT","c":4},{"i":39,"a":"mt","n":"Mateus","t":"NT","c":28},{"i":40,"a":"mc","n":"Marcos","t":"NT","c":16},{"i":41,"a":"lc","n":"Lucas","t":"NT","c":24},{"i":42,"a":"jo","n":"João","t":"NT","c":21},{"i":43,"a":"atos","n":"Atos","t":"NT","c":28},{"i":44,"a":"rm","n":"Romanos","t":"NT","c":16},{"i":45,"a":"1co","n":"1 Coríntios","t":"NT","c":16},{"i":46,"a":"2co","n":"2 Coríntios","t":"NT","c":13},{"i":47,"a":"gl","n":"Gálatas","t":"NT","c":6},{"i":48,"a":"ef","n":"Efésios","t":"NT","c":6},{"i":49,"a":"fp","n":"Filipenses","t":"NT","c":4},{"i":50,"a":"cl","n":"Colossenses","t":"NT","c":4},{"i":51,"a":"1ts","n":"1 Tessalonicenses","t":"NT","c":5},{"i":52,"a":"2ts","n":"2 Tessalonicenses","t":"NT","c":3},{"i":53,"a":"1tm","n":"1 Timóteo","t":"NT","c":6},{"i":54,"a":"2tm","n":"2 Timóteo","t":"NT","c":4},{"i":55,"a":"tt","n":"Tito","t":"NT","c":3},{"i":56,"a":"fm","n":"Filemom","t":"NT","c":1},{"i":57,"a":"hb","n":"Hebreus","t":"NT","c":13},{"i":58,"a":"tg","n":"Tiago","t":"NT","c":5},{"i":59,"a":"1pe","n":"1 Pedro","t":"NT","c":5},{"i":60,"a":"2pe","n":"2 Pedro","t":"NT","c":3},{"i":61,"a":"1jo","n":"1 João","t":"NT","c":5},{"i":62,"a":"2jo","n":"2 João","t":"NT","c":1},{"i":63,"a":"3jo","n":"3 João","t":"NT","c":1},{"i":64,"a":"jd","n":"Judas","t":"NT","c":1},{"i":65,"a":"ap","n":"Apocalipse","t":"NT","c":22}];
       var FONT_SIZES = [17, 19, 22, 25];
@@ -3682,7 +4374,7 @@
       // Abre direto na página indicada no endereço (ex.: #visitar, para o
       // link dos stories cair na página "Quero visitar").
       var startHash = (window.location.hash || "").replace("#", "");
-      if (startHash === "visitar" || startHash === "juventude" || TABS.some(function (t) { return t.id === startHash; })) currentTab = startHash;
+      if (startHash === "visitar" || startHash === "juventude" || startHash === "leitura" || TABS.some(function (t) { return t.id === startHash; })) currentTab = startHash;
       paintTabbar();
       render();
     </script>
