@@ -1230,30 +1230,177 @@
         .reading-hero h3 { font-size: 1.5rem; }
       }
 
+      /* Quiz bíblico (#quiz): lilás bem escuro, igual à faixa em loop
+         do topo do Início, para chamar a juventude sem brigar com o
+         azul dos planos de leitura. Cartão de chamada no Início e na
+         Juventude; na página, pergunta grande, alternativas com letra,
+         retorno verde/vermelho com a referência e placar no topo. */
+      .quiz-cta {
+        display: flex; align-items: center; gap: 1rem; width: 100%; text-align: left;
+        border-radius: 1.125rem; border: 1px solid rgba(216, 180, 254, 0.55);
+        background:
+          radial-gradient(80% 170% at 108% -30%, rgba(236, 72, 153, 0.35), rgba(236, 72, 153, 0) 55%),
+          linear-gradient(115deg, #241047 0%, #3b1470 58%, #5b21b6 100%);
+        color: #ffffff; padding: 1.375rem 1.25rem; min-height: 7rem;
+        box-shadow: 0 12px 28px rgba(36, 16, 71, 0.30);
+      }
+      .quiz-cta:active { filter: brightness(1.10); }
+      .quiz-cta:focus-visible { outline: 3px solid #d8b4fe; outline-offset: 2px; }
+      .quiz-cta .pin {
+        display: flex; height: 3.75rem; width: 3.75rem; flex-shrink: 0; align-items: center; justify-content: center;
+        border-radius: 9999px; background: #ffffff; color: #4c1d95;
+        box-shadow: 0 4px 14px rgba(20, 5, 50, 0.50);
+      }
+      .quiz-cta .ttl { display: block; font-family: Georgia, serif; font-size: 1.5rem; font-weight: 700; line-height: 1.25; }
+      .quiz-cta .sub { display: block; margin-top: 0.375rem; font-size: 0.9375rem; font-weight: 500; line-height: 1.5; color: #ede9fe; }
+      .quiz-cta .cta-tag {
+        display: inline-block; margin-top: 0.625rem; padding: 0.3125rem 0.75rem;
+        border-radius: 9999px; background: #ffffff; color: #4c1d95;
+        font-size: 0.8125rem; font-weight: 800; line-height: 1.35;
+      }
+      .quiz-cta .chev { flex-shrink: 0; display: flex; color: #ffffff; }
+      .quiz-hero {
+        border-radius: 1.375rem; color: #ffffff;
+        border: 1px solid rgba(216, 180, 254, 0.55);
+        background:
+          radial-gradient(90% 170% at 105% -20%, rgba(236, 72, 153, 0.38), rgba(236, 72, 153, 0) 55%),
+          linear-gradient(115deg, #241047 0%, #3b1470 58%, #5b21b6 100%);
+        box-shadow: 0 12px 28px rgba(36, 16, 71, 0.28);
+        padding: 1.625rem 1.375rem;
+      }
+      .quiz-hero .kicker {
+        margin: 0; font-size: 0.75rem; font-weight: 800;
+        text-transform: uppercase; letter-spacing: 0.16em; color: #e9d5ff;
+      }
+      .quiz-hero h3 {
+        margin: 0.5rem 0 0; font-family: Georgia, "Times New Roman", Times, serif;
+        font-size: 1.75rem; font-weight: 700; line-height: 1.2;
+      }
+      .quiz-hero p.text { margin: 0.625rem 0 0; font-size: 0.9375rem; line-height: 1.6; color: #ede9fe; max-width: 30rem; }
+      .quiz-hero .verse {
+        margin: 1.125rem 0 0; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.35);
+        font-family: Georgia, serif; font-size: 1rem; font-style: italic; line-height: 1.6;
+      }
+      .quiz-hero .verse .ref {
+        display: block; margin-top: 0.25rem; font-family: ui-sans-serif, system-ui, sans-serif;
+        font-size: 0.8125rem; font-style: normal; font-weight: 700; color: #e9d5ff;
+      }
+      .quiz-card { padding: 1.25rem; scroll-margin-top: 1rem; }
+      /* Ao responder, a página rola só o bastante para o botão de
+         continuar aparecer acima da barra de abas fixa. */
+      .quiz-card .reading-done-btn { scroll-margin-bottom: 6.5rem; }
+      .quiz-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+      .quiz-count, .quiz-score {
+        display: inline-flex; align-items: center; gap: 0.375rem;
+        border-radius: 9999px; padding: 0.3125rem 0.75rem;
+        font-size: 0.8125rem; font-weight: 800; line-height: 1.35; font-variant-numeric: tabular-nums;
+      }
+      .quiz-count { background: #f3e8ff; color: #4c1d95; }
+      .quiz-score { background: var(--accent-soft); color: var(--accent-ink); }
+      .quiz-progress { height: 0.625rem; margin-top: 0.875rem; border-radius: 9999px; background: #f3e8ff; overflow: hidden; }
+      .quiz-progress .fill {
+        height: 100%; border-radius: 9999px;
+        background: linear-gradient(90deg, #7c3aed, #db2777);
+        transition: width 0.5s ease;
+      }
+      @media (prefers-reduced-motion: reduce) { .quiz-progress .fill { transition: none; } }
+      .quiz-question {
+        margin: 1.125rem 0 0; font-family: Georgia, serif;
+        font-size: 1.5rem; font-weight: 700; line-height: 1.3; color: var(--heading);
+      }
+      .quiz-question:focus, .quiz-feedback:focus, .quiz-result-title:focus { outline: none; }
+      .quiz-options { display: flex; flex-direction: column; gap: 0.625rem; margin-top: 1.125rem; }
+      .quiz-option {
+        display: flex; align-items: center; gap: 0.75rem; width: 100%; text-align: left;
+        min-height: 3.75rem; border-radius: 0.875rem; border: 2px solid var(--border);
+        background: var(--surface); color: var(--text); padding: 0.75rem 0.875rem;
+        font-size: 1rem; font-weight: 700; line-height: 1.35;
+      }
+      .quiz-option .letter {
+        display: flex; height: 2rem; width: 2rem; flex-shrink: 0; align-items: center; justify-content: center;
+        border-radius: 9999px; background: #f3e8ff; color: #4c1d95;
+        font-family: Georgia, serif; font-size: 0.9375rem; font-weight: 800;
+      }
+      .quiz-option .opt-text { flex: 1 1 auto; min-width: 0; }
+      .quiz-option .opt-mark { display: none; flex-shrink: 0; align-items: center; justify-content: center; }
+      .quiz-option:not(:disabled):active { filter: brightness(0.97); border-color: #a78bfa; }
+      .quiz-option:focus-visible { outline: 3px solid #a78bfa; outline-offset: 2px; }
+      .quiz-option:disabled { cursor: default; }
+      .quiz-option.is-correct { border-color: #15803d; background: #e9f9ef; color: #14532d; }
+      .quiz-option.is-correct .letter { background: #15803d; color: #ffffff; }
+      .quiz-option.is-correct .opt-mark { display: flex; color: #15803d; }
+      .quiz-option.is-wrong { border-color: #dc2626; background: #fef2f2; color: #7f1d1d; }
+      .quiz-option.is-wrong .letter { background: #dc2626; color: #ffffff; }
+      .quiz-option.is-wrong .opt-mark { display: flex; color: #dc2626; }
+      .quiz-option.is-dim { opacity: 0.5; }
+      .quiz-feedback { margin-top: 1.125rem; border-radius: 0.875rem; padding: 1rem; }
+      .quiz-feedback.ok { background: #e9f9ef; border: 1px solid #bbf7d0; }
+      .quiz-feedback.bad { background: #fef2f2; border: 1px solid #fecaca; }
+      .quiz-feedback .fb-title { margin: 0; font-size: 1.0625rem; font-weight: 800; line-height: 1.35; }
+      .quiz-feedback.ok .fb-title { color: #14532d; }
+      .quiz-feedback.bad .fb-title { color: #7f1d1d; }
+      .quiz-feedback .fb-why { margin: 0.4375rem 0 0; font-size: 0.9375rem; line-height: 1.6; color: var(--text); }
+      .quiz-feedback .fb-ref {
+        display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 0.75rem; margin-top: 0.75rem;
+        font-size: 0.875rem; font-weight: 800; color: #4c1d95;
+      }
+      .quiz-ref-btn {
+        display: inline-flex; align-items: center; gap: 0.375rem; border-radius: 9999px;
+        background: #ffffff; color: #4c1d95; border: 1px solid #d8b4fe;
+        padding: 0.4375rem 0.75rem; font-size: 0.8125rem; font-weight: 800; min-height: 2.25rem;
+      }
+      .quiz-result { text-align: center; padding: 0.5rem 0 0.25rem; }
+      .quiz-result .trophy {
+        display: flex; height: 4.5rem; width: 4.5rem; margin: 0 auto; align-items: center; justify-content: center;
+        border-radius: 9999px; color: #ffffff;
+        background: linear-gradient(140deg, #7c3aed, #db2777);
+        box-shadow: 0 10px 24px rgba(91, 33, 182, 0.35);
+      }
+      .quiz-result-score {
+        margin: 1rem 0 0; font-family: Georgia, serif; font-size: 3rem; font-weight: 700;
+        line-height: 1.1; color: var(--heading); font-variant-numeric: tabular-nums;
+      }
+      .quiz-result-score .of { font-size: 1.375rem; color: var(--dim); }
+      .quiz-result-title { margin: 0.375rem 0 0; font-family: Georgia, serif; font-size: 1.5rem; font-weight: 700; line-height: 1.25; color: #4c1d95; }
+      .quiz-result-phrase { margin: 0.625rem auto 0; max-width: 28rem; font-size: 0.9375rem; line-height: 1.65; color: var(--dim); }
+      .quiz-result-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 1rem; }
+      @media (max-width: 380px) {
+        .quiz-cta { padding: 1.125rem 1rem; gap: 0.75rem; }
+        .quiz-cta .pin { height: 3.25rem; width: 3.25rem; }
+        .quiz-cta .ttl { font-size: 1.3125rem; }
+        .quiz-hero { padding: 1.375rem 1.125rem; }
+        .quiz-hero h3 { font-size: 1.5rem; }
+        .quiz-question { font-size: 1.3125rem; }
+      }
+
       /* Navegação inferior: barra branca, mas nada apagadinho — ícones e
          rótulos em azul vivo saturado, traço grosso; aba ativa com
          pílula azul cheia, ícone branco e rótulo em negrito azul forte.
-         São 8 abas (entrou Notícias): ícone e rótulo um pouco menores
-         para caber no celular sem apertar. Notícias tem leve destaque
-         permanente: fundo azul clarinho atrás do jornal, rótulo em
-         negrito e pontinho ciano de "novo". */
+         São 9 abas (entrou "Meus planos", que leva ao #leitura): ícone
+         e rótulo menores e o rótulo pode quebrar em duas linhas no
+         celular, para caber sem apertar nem cortar. Notícias tem leve
+         destaque permanente: fundo azul clarinho atrás do jornal,
+         rótulo em negrito e pontinho ciano de "novo". */
       nav.bottom {
         position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
         border-top: 1px solid #c9dcf7; background: rgba(255, 255, 255, 0.98);
         box-shadow: 0 -8px 24px rgba(0, 66, 200, 0.16);
         padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
       }
-      nav.bottom .grid { margin: 0 auto; display: grid; width: 100%; max-width: 42rem; grid-template-columns: repeat(8, 1fr); }
+      nav.bottom .grid { margin: 0 auto; display: grid; width: 100%; max-width: 42rem; grid-template-columns: repeat(9, 1fr); }
       nav.bottom button {
         position: relative;
         display: flex; flex-direction: column; align-items: center; gap: 0.1875rem;
-        padding: 0.5rem 0.0625rem; color: #1663d9; min-height: 3.375rem;
+        padding: 0.4375rem 0.0625rem; color: #1663d9; min-height: 3.375rem;
       }
       nav.bottom button svg {
-        box-sizing: content-box; padding: 0.1875rem 0.4375rem; border-radius: 9999px;
+        box-sizing: content-box; padding: 0.1875rem 0.375rem; border-radius: 9999px;
         stroke-width: 2.4;
       }
-      nav.bottom button span { font-size: 10.5px; font-weight: 600; white-space: nowrap; }
+      nav.bottom button span {
+        font-size: 9.5px; font-weight: 600; line-height: 1.1; text-align: center;
+        letter-spacing: -0.01em; overflow-wrap: break-word;
+      }
       nav.bottom button[data-tab="noticias"] { color: var(--accent-ink); }
       nav.bottom button[data-tab="noticias"] svg { background: var(--accent-soft); }
       nav.bottom button[data-tab="noticias"] span { font-weight: 800; }
@@ -1269,9 +1416,12 @@
       }
       nav.bottom button[aria-current="page"] span { font-weight: 800; }
       @media (max-width: 380px) {
-        nav.bottom button svg { padding: 0.1875rem 0.3125rem; }
-        nav.bottom button span { font-size: 10px; }
-        nav.bottom button[data-tab="noticias"]::after { right: calc(50% - 1rem); }
+        nav.bottom button svg { padding: 0.1875rem 0.25rem; }
+        nav.bottom button span { font-size: 9px; }
+        nav.bottom button[data-tab="noticias"]::after { right: calc(50% - 0.9375rem); }
+      }
+      @media (max-width: 340px) {
+        nav.bottom button span { font-size: 8.5px; }
       }
 
       /* Rodapé: fechamento visual da página, azul forte em degradê com
@@ -1469,7 +1619,10 @@
         newspaper: '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/>',
         external: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
         check: '<path d="M20 6 9 17l-5-5"/>',
-        trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>'
+        trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+        helpCircle: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+        listChecks: '<path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>',
+        rotateCcw: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>'
       };
       function icon(name, size) { return svgIcon(ICONS[name], size); }
       function normalizeSearch(v) {
@@ -1900,6 +2053,7 @@
         { id: "inicio", label: "Início", icon: "house" },
         { id: "palavra", label: "Palavra", icon: "bookOpen" },
         { id: "biblia", label: "Bíblia", icon: "bookMarked" },
+        { id: "leitura", label: "Meus planos", icon: "listChecks", aria: "Meus planos: plano de leitura bíblica com ranking" },
         { id: "hinos", label: "Hinos", icon: "music" },
         { id: "noticias", label: "Notícias", icon: "newspaper" },
         { id: "agenda", label: "Agenda", icon: "calendar" },
@@ -1909,9 +2063,9 @@
       var tabbar = document.getElementById("tabbar");
       TABS.forEach(function (t) {
         var b = el("button"); b.type = "button";
-        b.setAttribute("aria-label", t.label);
+        b.setAttribute("aria-label", t.aria || t.label);
         b.dataset.tab = t.id;
-        var ic = icon(t.icon, 23);
+        var ic = icon(t.icon, 21);
         b.appendChild(ic);
         b.appendChild(el("span", null, t.label));
         b.addEventListener("click", function () { go(t.id); });
@@ -1919,10 +2073,11 @@
       });
       function paintTabbar() {
         tabbar.querySelectorAll("button").forEach(function (b) {
-          // "Quero visitar", "Juventude" e "Plano de leitura" não são abas: são páginas abertas
-          // a partir do Início, então o Início continua destacado.
+          // "Quero visitar", "Juventude" e "Quiz bíblico" não são abas: são páginas abertas
+          // a partir do Início, então o Início continua destacado. Já o
+          // plano de leitura (#leitura) é a aba "Meus planos" da barra.
           var active = b.dataset.tab === currentTab ||
-            ((currentTab === "visitar" || currentTab === "juventude" || currentTab === "leitura") && b.dataset.tab === "inicio");
+            ((currentTab === "visitar" || currentTab === "juventude" || currentTab === "quiz") && b.dataset.tab === "inicio");
           if (active) b.setAttribute("aria-current", "page");
           else b.removeAttribute("aria-current");
         });
@@ -1951,6 +2106,7 @@
         else if (currentTab === "visitar") renderVisitar();
         else if (currentTab === "juventude") renderJuventude();
         else if (currentTab === "leitura") renderLeitura();
+        else if (currentTab === "quiz") renderQuiz();
         else if (currentTab === "palavra") renderPalavra();
         else if (currentTab === "biblia") renderBiblia();
         else if (currentTab === "hinos") renderHinos();
@@ -2135,6 +2291,7 @@
           "Escola Bíblica Dominical · domingo 8h",
           "Círculo de Oração · quinta 19h30",
           "Plano de leitura bíblica com ranking",
+          "Quiz bíblico · 10 perguntas pra testar o que você sabe",
           "Venha nos visitar · Rua Rio Branco, Centro",
           "Pergunta da semana na Juventude"
         ];
@@ -2591,12 +2748,12 @@
         // foto de jovens ao fundo e véu azul (os jovens são muito
         // visuais), e a Pergunta da semana dentro dela (sem oitava aba).
         var youthCta = el("button", "visit-cta youth-cta"); youthCta.type = "button";
-        youthCta.setAttribute("aria-label", "Juventude: Pergunta da semana e convite para o Culto de Mocidade, sábado às 19h30");
+        youthCta.setAttribute("aria-label", "Juventude: Pergunta da semana, Quiz bíblico e convite para o Culto de Mocidade, sábado às 19h30");
         var youthPin = el("span", "pin"); youthPin.appendChild(icon("flame", 30));
         youthCta.appendChild(youthPin);
         var youthMid = el("span"); youthMid.style.cssText = "min-width:0;flex:1";
         youthMid.appendChild(el("span", "ttl", "Juventude"));
-        youthMid.appendChild(el("span", "sub", "Pergunta da semana · Sábado, Culto de Mocidade às 19h30 — toca pra responder"));
+        youthMid.appendChild(el("span", "sub", "Pergunta da semana e Quiz bíblico · Sábado, Culto de Mocidade às 19h30 — toca pra responder"));
         youthCta.appendChild(youthMid);
         var youthChev = el("span", "youth-chev"); youthChev.appendChild(icon("chevR", 26));
         youthCta.appendChild(youthChev);
@@ -2606,12 +2763,20 @@
         youthBand.appendChild(youthCta);
         root.appendChild(youthBand);
 
-        // Plano de leitura bíblica — chamada para a página #leitura com
-        // os quatro planos (NT em 30 ou 90 dias, Bíblia toda em 90 dias
-        // ou 1 ano) e o ranking de quem
-        // está na frente. Se a pessoa já começou, mostra onde ela parou.
+        // Quiz bíblico — chamada lilás para a página #quiz, logo depois
+        // da Juventude: 10 perguntas por rodada, com referência de cada
+        // resposta, pra atrair os jovens e desafiar todo mundo.
+        var quizBand = el("section", "band band-white");
+        quizBand.setAttribute("aria-label", "Quiz bíblico");
+        quizBand.appendChild(buildQuizCta());
+        root.appendChild(quizBand);
+
+        // Plano de leitura bíblica — chamada para a página #leitura
+        // (aba "Meus planos") com os seis planos, incluindo os menores
+        // Evangelhos + Atos e Epístolas, e o ranking de quem está na
+        // frente. Se a pessoa já começou, mostra onde ela parou.
         var readingCta = el("button", "reading-cta"); readingCta.type = "button";
-        readingCta.setAttribute("aria-label", "Plano de leitura bíblica: Novo Testamento em 30 ou 90 dias, Bíblia toda em 90 dias ou 1 ano, com ranking de quem está na frente");
+        readingCta.setAttribute("aria-label", "Meus planos de leitura bíblica: Evangelhos e Atos ou Epístolas em 30 dias, Novo Testamento em 30 ou 90 dias, Bíblia toda em 90 dias ou 1 ano, com ranking de quem está na frente");
         var readingPin = el("span", "pin"); readingPin.appendChild(icon("bookOpen", 30));
         readingCta.appendChild(readingPin);
         var readingMid = el("span"); readingMid.style.cssText = "min-width:0;flex:1";
@@ -2619,7 +2784,7 @@
         var readingSaved = readReadingState();
         var readingPlanNow = readingPlanById(readingSaved.plan);
         var readingDoneNow = readingSaved.progress[readingSaved.plan] || 0;
-        var readingSub = "Novo Testamento em 30 ou 90 dias, Bíblia toda em 90 dias ou 1 ano — leia com a igreja, marque cada dia e veja quem está na frente no ranking.";
+        var readingSub = "Evangelhos + Atos ou Epístolas em 30 dias, Novo Testamento em 30 ou 90 dias e Bíblia toda em 90 dias ou 1 ano — leia com a igreja, marque cada dia e veja quem está na frente no ranking.";
         if (readingDoneNow > 0 && readingDoneNow < readingPlanNow.days) {
           readingSub = "Você está no dia " + (readingDoneNow + 1) + " de " + readingPlanNow.days +
             " do plano " + readingPlanLabel(readingSaved.plan) + " (" + formatPercent(readingDoneNow / readingPlanNow.days * 100) +
@@ -3138,6 +3303,14 @@
             paintQuestion();
           });
 
+        // Quiz bíblico — desafio rápido pra juventude, logo depois da
+        // Pergunta da semana: 10 perguntas, placar e referência de cada
+        // resposta, com botão pra desafiar um amigo no fim.
+        var quizSec = el("section", "band band-white"); quizSec.setAttribute("aria-label", "Quiz bíblico");
+        quizSec.appendChild(sectionTitle("Desafio pra você"));
+        quizSec.appendChild(buildQuizCta());
+        root.appendChild(quizSec);
+
         // Encontro de sábado
         var meetSec = el("section", "band band-white"); meetSec.setAttribute("aria-label", "Encontro de sábado");
         meetSec.appendChild(sectionTitle("Nosso encontro"));
@@ -3177,7 +3350,7 @@
         var soon = el("ul", "youth-soon");
         [
           ["flame", "Próximos temas", "Os temas dos próximos encontros vão aparecer aqui."],
-          ["bookOpen", "Desafio bíblico", "Um desafio pra ler a Bíblia durante a semana, direto daqui."],
+          ["listChecks", "Meus planos de leitura", "Evangelhos + Atos, Epístolas e outros planos com ranking, na aba Meus planos aqui embaixo."],
           ["calendar", "Notícias da juventude", "Avisos e novidades da juventude, sem você precisar caçar."],
         ].forEach(function (item) {
           var li = el("li");
@@ -3437,12 +3610,16 @@
         app.appendChild(root);
       }
 
-      /* ============ Plano de leitura bíblica (#leitura) ============ */
-      // Quatro planos na ordem canônica, gerados dos capítulos dos livros
+      /* ============ Plano de leitura bíblica (#leitura, aba "Meus planos") ============ */
+      // Seis planos na ordem canônica, gerados dos capítulos dos livros
       // que já estão no site (BOOKS): 30 dias só o Novo Testamento
       // (260 capítulos, 8–9 por dia), 90 dias a Bíblia toda (1.189
-      // capítulos, 13–14 por dia), 1 ano a Bíblia toda (3–4 por dia) e
-      // o NT em 90 dias (260 capítulos, 2–3 por dia, id "nt90").
+      // capítulos, 13–14 por dia), 1 ano a Bíblia toda (3–4 por dia),
+      // o NT em 90 dias (260 capítulos, 2–3 por dia, id "nt90") e os
+      // dois planos menores, também em 30 dias: Evangelhos + Atos
+      // (Mateus a Atos, livros 39–43 de BOOKS, 117 capítulos, cerca de
+      // 4 por dia, id "evang") e Epístolas (Romanos a Judas, livros
+      // 44–64, 121 capítulos, cerca de 4 por dia, id "epist").
       // Nome, plano escolhido e dias concluídos de cada plano ficam
       // guardados neste aparelho; o progresso também vai para o
       // contador (Cloudflare Worker + KV, igual à enquete da Juventude),
@@ -3452,7 +3629,9 @@
         { id: "30", days: 30, label: "30 dias", scope: "Novo Testamento", perDay: "8 a 9 capítulos por dia", ntOnly: true },
         { id: "90", days: 90, label: "90 dias", scope: "Bíblia toda", perDay: "13 a 14 capítulos por dia", ntOnly: false },
         { id: "365", days: 365, label: "1 ano", scope: "Bíblia toda", perDay: "3 a 4 capítulos por dia", ntOnly: false },
-        { id: "nt90", days: 90, label: "90 dias", scope: "Novo Testamento", perDay: "2 a 3 capítulos por dia", ntOnly: true }
+        { id: "nt90", days: 90, label: "90 dias", scope: "Novo Testamento", perDay: "2 a 3 capítulos por dia", ntOnly: true },
+        { id: "evang", days: 30, label: "30 dias", scope: "Evangelhos + Atos", perDay: "Mateus a Atos · cerca de 4 capítulos por dia (117 capítulos)", from: 39, to: 43 },
+        { id: "epist", days: 30, label: "30 dias", scope: "Epístolas", perDay: "Romanos a Judas · cerca de 4 capítulos por dia (121 capítulos)", from: 44, to: 64 }
       ];
       function readingPlanById(id) {
         for (var i = 0; i < READING_PLANS.length; i++) {
@@ -3473,6 +3652,9 @@
         var list = [];
         BOOKS.forEach(function (book) {
           if (plan.ntOnly && book.t !== "NT") return;
+          // Planos menores: só os livros da faixa (Evangelhos + Atos ou
+          // Epístolas), pelos índices de BOOKS.
+          if (plan.from != null && (book.i < plan.from || book.i > plan.to)) return;
           for (var c = 1; c <= book.c; c++) list.push({ b: book.i, c: c });
         });
         readingChaptersCache[planId] = list;
@@ -3506,7 +3688,7 @@
       }
       var READING_KEY = "oliveira-plano-leitura-v1";
       function readReadingState() {
-        var fallback = { name: "", plan: "30", progress: { "30": 0, "90": 0, "365": 0, "nt90": 0 } };
+        var fallback = { name: "", plan: "30", progress: { "30": 0, "90": 0, "365": 0, "nt90": 0, "evang": 0, "epist": 0 } };
         try {
           var raw = window.localStorage.getItem(READING_KEY);
           if (!raw) return fallback;
@@ -3542,8 +3724,9 @@
         hero.appendChild(el("p", "kicker", "Plano de leitura bíblica"));
         hero.appendChild(el("h3", null, "Leia a Bíblia com a igreja, um dia de cada vez"));
         hero.appendChild(el("p", "text",
-          "Escolha um plano, leia os capítulos do dia aqui mesmo no site e toque em “Marquei como lido”. " +
-          "Seu nome entra no ranking e todo mundo vê quem está na frente."));
+          "Tem plano pra todo ritmo: Evangelhos + Atos ou Epístolas em 30 dias, Novo Testamento em 30 ou 90 dias " +
+          "e Bíblia toda em 90 dias ou 1 ano. Escolha o seu, leia os capítulos do dia aqui mesmo no site e toque " +
+          "em “Marquei como lido” — seu nome entra no ranking e todo mundo vê quem está na frente."));
         var heroVerse = el("p", "verse", "“Medita nele dia e noite, para que tenhas cuidado de fazer conforme tudo quanto nele está escrito.”");
         heroVerse.appendChild(el("span", "ref", "Josué 1:8"));
         hero.appendChild(heroVerse);
@@ -3909,6 +4092,367 @@
         paintRanking();
         loadRanking();
         app.appendChild(root);
+      }
+
+      /* ============ Quiz bíblico (#quiz) ============ */
+      // Rodada de 10 perguntas sorteadas de um banco próprio, escrito
+      // para o site (nada copiado de aplicativo nenhum): 4 alternativas
+      // embaralhadas, retorno certo/errado com explicação curta e a
+      // referência para ler na Bíblia aqui do site, placar durante a
+      // rodada e resultado final com frase de incentivo, jogar de novo
+      // e compartilhar o resultado desafiando um amigo. Em cada
+      // pergunta, a primeira alternativa do banco é a certa; a ordem
+      // mostrada é embaralhada a cada rodada, sem repetir as perguntas
+      // da rodada anterior.
+      var QUIZ_SHARE_URL = "https://oliveira-verdadeira.pages.dev/#quiz";
+      var QUIZ_QUESTIONS = [
+        { q: "Quem construiu a arca por ordem de Deus?", a: ["Noé", "Moisés", "Abraão", "José"], ref: "Gênesis 6:14", why: "Deus mandou Noé fazer a arca de madeira de gofer para salvar sua família e os animais do dilúvio." },
+        { q: "Por quantos dias e noites choveu no dilúvio?", a: ["40 dias e 40 noites", "7 dias e 7 noites", "12 dias e 12 noites", "100 dias e 100 noites"], ref: "Gênesis 7:12", why: "A chuva caiu sobre a terra durante quarenta dias e quarenta noites." },
+        { q: "Quem foi vendido pelos irmãos e depois virou governador do Egito?", a: ["José", "Benjamim", "Judá", "Rúben"], ref: "Gênesis 41:41", why: "José foi vendido ainda jovem, mas Deus o levantou para governar o Egito e salvar muita gente da fome." },
+        { q: "Quem liderou o povo de Israel na saída do Egito?", a: ["Moisés", "Josué", "Arão", "Calebe"], ref: "Êxodo 3:10", why: "Do meio da sarça ardente, Deus chamou Moisés para tirar o seu povo da escravidão no Egito." },
+        { q: "Qual mar se abriu para o povo de Israel passar a pé enxuto?", a: ["Mar Vermelho", "Mar Morto", "Mar da Galileia", "Mar Mediterrâneo"], ref: "Êxodo 14:21", why: "O Senhor fez o mar se retirar com um forte vento oriental, e Israel atravessou pelo meio das águas." },
+        { q: "Em qual monte Deus entregou os Dez Mandamentos?", a: ["Monte Sinai", "Monte Carmelo", "Monte das Oliveiras", "Monte Nebo"], ref: "Êxodo 19:20", why: "O Senhor desceu sobre o monte Sinai e chamou Moisés ao cume do monte." },
+        { q: "Quem derrubou o gigante Golias?", a: ["Davi", "Saul", "Sansão", "Jônatas"], ref: "1 Samuel 17:50", why: "Davi, ainda jovem pastor, prevaleceu contra o filisteu com uma funda e uma pedra, sem espada na mão." },
+        { q: "O que Davi usou contra Golias?", a: ["Uma funda e uma pedra", "Uma espada e um escudo", "Um arco e flechas", "Uma lança"], ref: "1 Samuel 17:49", why: "Davi tirou uma pedra do alforje, lançou-a com a funda e atingiu Golias na testa." },
+        { q: "Quem foi lançado na cova dos leões por continuar orando a Deus?", a: ["Daniel", "Jeremias", "Ezequiel", "Isaías"], ref: "Daniel 6:16", why: "Mesmo com o decreto do rei, Daniel orava três vezes ao dia — e Deus fechou a boca dos leões." },
+        { q: "Quem foi engolido por um grande peixe depois de fugir da ordem de Deus?", a: ["Jonas", "Amós", "Oséias", "Miquéias"], ref: "Jonas 1:17", why: "Jonas ficou três dias e três noites no ventre do grande peixe, até se arrepender e obedecer." },
+        { q: "Qual rainha arriscou a própria vida para salvar o seu povo?", a: ["Ester", "Rute", "Abigail", "Bate-Seba"], ref: "Ester 4:16", why: "Ester pediu jejum e entrou diante do rei sem ser chamada, dizendo: “se perecer, pereci”." },
+        { q: "Quem interpretou os sonhos do Faraó sobre as vacas e as espigas?", a: ["José", "Daniel", "Moisés", "Jacó"], ref: "Gênesis 41:25", why: "José explicou que os dois sonhos eram um só: sete anos de fartura e sete anos de fome." },
+        { q: "Quem foi o primeiro homem criado por Deus?", a: ["Adão", "Abel", "Sete", "Enoque"], ref: "Gênesis 2:19", why: "Deus formou o homem do pó da terra e lhe deu o nome de Adão." },
+        { q: "Como se chamava a esposa de Adão?", a: ["Eva", "Sara", "Rebeca", "Raquel"], ref: "Gênesis 3:20", why: "Adão chamou sua mulher de Eva, porque ela seria a mãe de todos os viventes." },
+        { q: "Quem Deus proveu no lugar de Isaque no monte Moriá?", a: ["Um carneiro", "Um cordeiro", "Um bezerro", "Uma pomba"], ref: "Gênesis 22:13", why: "Abraão levantou os olhos e viu um carneiro preso pelos chifres num arbusto, e o ofereceu no lugar do filho." },
+        { q: "Quem era o irmão de Moisés que falava por ele diante do Faraó?", a: ["Arão", "Josué", "Hur", "Jetro"], ref: "Êxodo 4:16", why: "Deus disse que Arão falaria ao povo por Moisés e lhe serviria de boca." },
+        { q: "Quem assumiu a liderança de Israel depois da morte de Moisés?", a: ["Josué", "Calebe", "Eleazar", "Gideão"], ref: "Josué 1:2", why: "Deus mandou Josué se levantar e passar o Jordão com todo o povo para a terra prometida." },
+        { q: "As muralhas de qual cidade caíram depois que o povo marchou ao redor dela?", a: ["Jericó", "Ai", "Betel", "Hebrom"], ref: "Josué 6:20", why: "Ao som das trombetas e do grande grito do povo, o muro de Jericó caiu rente ao chão." },
+        { q: "Qual mulher foi profetisa e juíza de Israel?", a: ["Débora", "Miriã", "Ana", "Hulda"], ref: "Juízes 4:4", why: "Débora julgava Israel debaixo de uma palmeira, e o povo subia a ela para ser julgado." },
+        { q: "A força de Sansão estava ligada a quê?", a: ["Ao cabelo, que nunca tinha sido cortado", "A uma pulseira de ouro", "A um cajado especial", "Ao manto que ele vestia"], ref: "Juízes 16:17", why: "Sansão era nazireu desde o ventre da mãe; se o cabelo fosse rapado, a força se apartaria dele." },
+        { q: "Quem era a sogra de Rute, que ela se recusou a abandonar?", a: ["Noemi", "Orfa", "Ana", "Sara"], ref: "Rute 1:16", why: "Rute declarou a Noemi: “o teu povo é o meu povo, o teu Deus é o meu Deus”." },
+        { q: "Qual rei pediu a Deus sabedoria em vez de riquezas?", a: ["Salomão", "Davi", "Ezequias", "Josias"], ref: "1 Reis 3:9", why: "Salomão pediu um coração entendido para julgar o povo e discernir entre o bem e o mal." },
+        { q: "Quem construiu o primeiro templo de Jerusalém?", a: ["Salomão", "Davi", "Zorobabel", "Herodes"], ref: "1 Reis 6:14", why: "Salomão edificou a casa do Senhor e a aperfeiçoou, cumprindo o desejo do coração de Davi." },
+        { q: "Qual profeta foi levado ao céu num redemoinho, com um carro de fogo?", a: ["Elias", "Eliseu", "Isaías", "Enoque"], ref: "2 Reis 2:11", why: "Um carro de fogo com cavalos de fogo separou Elias de Eliseu, e Elias subiu ao céu num redemoinho." },
+        { q: "Quem pediu a Elias uma porção dobrada do seu espírito?", a: ["Eliseu", "Obadias", "Jeú", "Acabe"], ref: "2 Reis 2:9", why: "Eliseu pediu a porção dobrada do espírito de Elias para continuar o ministério profético." },
+        { q: "Quem é o autor principal do livro de Provérbios?", a: ["Salomão", "Davi", "Asafe", "Agur"], ref: "Provérbios 1:1", why: "O livro começa apresentando os provérbios de Salomão, filho de Davi, rei de Israel." },
+        { q: "Quem liderou a reconstrução dos muros de Jerusalém?", a: ["Neemias", "Esdras", "Zorobabel", "Ageu"], ref: "Neemias 6:15", why: "O muro foi acabado em cinquenta e dois dias, e até os inimigos reconheceram que a obra vinha de Deus." },
+        { q: "Quem era a mãe do profeta Samuel?", a: ["Ana", "Penina", "Mical", "Abigail"], ref: "1 Samuel 1:20", why: "Ana orou com lágrimas pedindo um filho e, quando Samuel nasceu, o consagrou ao Senhor." },
+        { q: "Quem foi o primeiro rei de Israel?", a: ["Saul", "Davi", "Salomão", "Roboão"], ref: "1 Samuel 10:1", why: "Samuel tomou um vaso de azeite e ungiu Saul como príncipe sobre a herança do Senhor." },
+        { q: "Quem ungiu Davi como rei ainda na casa de seu pai?", a: ["Samuel", "Natã", "Gade", "Eli"], ref: "1 Samuel 16:13", why: "Samuel ungiu Davi no meio de seus irmãos, e o Espírito do Senhor se apoderou dele desde aquele dia." },
+        { q: "Quem era o grande amigo de Davi, filho do rei Saul?", a: ["Jônatas", "Abner", "Joabe", "Absalão"], ref: "1 Samuel 18:3", why: "Jônatas fez aliança com Davi, porque o amava como à sua própria alma." },
+        { q: "Qual profeta confrontou Davi dizendo “Tu és o homem”?", a: ["Natã", "Gade", "Samuel", "Elias"], ref: "2 Samuel 12:7", why: "Com a parábola da cordeirinha, Natã mostrou a Davi o seu pecado — e Davi se arrependeu." },
+        { q: "Quem sonhou com uma escada que ligava a terra ao céu?", a: ["Jacó", "José", "Abraão", "Isaque"], ref: "Gênesis 28:12", why: "Em Betel, Jacó viu anjos subindo e descendo pela escada e ouviu as promessas de Deus." },
+        { q: "Qual nome novo Jacó recebeu de Deus?", a: ["Israel", "Efraim", "Judá", "Benjamim"], ref: "Gênesis 32:28", why: "Depois de lutar com o anjo, Jacó passou a se chamar Israel, porque lutou com Deus e com os homens e prevaleceu." },
+        { q: "Quantas pragas Deus enviou sobre o Egito?", a: ["Dez pragas", "Sete pragas", "Doze pragas", "Cinco pragas"], ref: "Êxodo 12:29", why: "A décima e última praga foi a morte dos primogênitos, e então o Faraó deixou o povo sair." },
+        { q: "Qual alimento Deus fazia cair do céu para o povo no deserto?", a: ["Maná", "Codornizes", "Figos", "Mel silvestre"], ref: "Êxodo 16:4", why: "Deus fez chover pão do céu, e o povo recolhia cada dia a porção para aquele dia." },
+        { q: "Em qual dia Deus descansou depois da criação?", a: ["No sétimo dia", "No sexto dia", "No primeiro dia", "No terceiro dia"], ref: "Gênesis 2:2", why: "Havendo Deus acabado a sua obra, descansou no sétimo dia e o abençoou e santificou." },
+        { q: "Quem escondeu os espias de Josué e amarrou um cordão escarlate na janela?", a: ["Raabe", "Rute", "Tamar", "Débora"], ref: "Josué 2:21", why: "Raabe atou o cordão de fio escarlate à janela, e ela e sua família foram poupadas na queda de Jericó." },
+        { q: "Qual profeta respondeu a Deus: “Eis-me aqui, envia-me a mim”?", a: ["Isaías", "Jeremias", "Ezequiel", "Daniel"], ref: "Isaías 6:8", why: "Ao ouvir a voz do Senhor perguntando quem iria, Isaías se apresentou de imediato." },
+        { q: "Quais três jovens foram lançados na fornalha ardente por não adorarem a estátua do rei?", a: ["Sadraque, Mesaque e Abede-Nego", "Daniel, Hananias e Misael", "Pedro, Tiago e João", "Sem, Cam e Jafé"], ref: "Daniel 3:16", why: "Eles responderam ao rei que o Deus a quem serviam podia livrá-los — e mesmo se não livrasse, não adorariam a estátua." },
+        { q: "Quem era o pai de João Batista?", a: ["Zacarias", "José", "Simeão", "Nicodemos"], ref: "Lucas 1:13", why: "O anjo anunciou a Zacarias que sua esposa Isabel lhe daria um filho, chamado João." },
+        { q: "Quem foi a mãe de Jesus?", a: ["Maria", "Isabel", "Ana", "Marta"], ref: "Lucas 1:31", why: "O anjo Gabriel anunciou a Maria que ela conceberia e daria à luz um filho, chamado Jesus." },
+        { q: "Em qual cidade Jesus nasceu?", a: ["Belém", "Nazaré", "Jerusalém", "Cafarnaum"], ref: "Mateus 2:1", why: "Jesus nasceu em Belém da Judeia, nos dias do rei Herodes, como os profetas tinham anunciado." },
+        { q: "Quem batizou Jesus?", a: ["João Batista", "Pedro", "André", "Tiago"], ref: "Mateus 3:13", why: "Jesus veio da Galileia ao Jordão para ser batizado por João, cumprindo toda a justiça." },
+        { q: "Em qual rio Jesus foi batizado?", a: ["Rio Jordão", "Rio Nilo", "Rio Eufrates", "Rio Tigre"], ref: "Mateus 3:13", why: "João batizava no Jordão, e foi ali que o Espírito desceu sobre Jesus como uma pomba." },
+        { q: "Quantos discípulos Jesus escolheu para serem seus apóstolos?", a: ["Doze", "Sete", "Dez", "Setenta"], ref: "Marcos 3:14", why: "Jesus designou doze para estarem com ele e para os enviar a pregar." },
+        { q: "Qual foi o primeiro milagre de Jesus, registrado no Evangelho de João?", a: ["Transformar água em vinho", "Curar um cego", "Multiplicar os pães", "Andar sobre as águas"], ref: "João 2:11", why: "Nas bodas de Caná, Jesus manifestou a sua glória, e os discípulos creram nele." },
+        { q: "Com quantos pães e peixes Jesus alimentou a multidão de mais de cinco mil pessoas?", a: ["Cinco pães e dois peixes", "Sete pães e três peixes", "Dois pães e cinco peixes", "Doze pães e dois peixes"], ref: "Mateus 14:17", why: "Os discípulos só tinham cinco pães e dois peixes — e ainda sobraram doze cestos cheios." },
+        { q: "Qual discípulo andou sobre as águas em direção a Jesus?", a: ["Pedro", "João", "Tiago", "André"], ref: "Mateus 14:29", why: "Pedro desceu do barco e andou sobre as águas, mas, ao reparar no vento, começou a afundar e Jesus o segurou." },
+        { q: "Quem negou Jesus três vezes antes de o galo cantar?", a: ["Pedro", "Judas", "Tomé", "Filipe"], ref: "Mateus 26:75", why: "Quando o galo cantou, Pedro se lembrou da palavra de Jesus e chorou amargamente." },
+        { q: "Quem entregou Jesus por trinta moedas de prata?", a: ["Judas Iscariotes", "Caifás", "Pilatos", "Barrabás"], ref: "Mateus 26:15", why: "Judas combinou com os principais sacerdotes e recebeu trinta moedas de prata." },
+        { q: "Qual discípulo disse que só creria na ressurreição se visse as marcas dos cravos?", a: ["Tomé", "Natanael", "Bartolomeu", "Simão, o Zelote"], ref: "João 20:25", why: "Oito dias depois, Jesus apareceu e convidou Tomé a tocar nas suas mãos e no seu lado." },
+        { q: "Quais eram as irmãs de Lázaro, o amigo que Jesus ressuscitou?", a: ["Marta e Maria", "Maria e Isabel", "Joana e Susana", "Priscila e Lídia"], ref: "João 11:5", why: "Jesus amava Marta, sua irmã Maria e Lázaro, e chorou diante do túmulo do amigo." },
+        { q: "Quem subiu numa árvore para conseguir ver Jesus passar?", a: ["Zaqueu", "Nicodemos", "Bartimeu", "José de Arimateia"], ref: "Lucas 19:4", why: "Zaqueu era de pequena estatura, então subiu a um sicômoro — e Jesus foi hospedar-se na casa dele." },
+        { q: "Qual era a profissão de Zaqueu?", a: ["Chefe dos cobradores de impostos", "Pescador", "Carpinteiro", "Sacerdote"], ref: "Lucas 19:2", why: "Zaqueu era chefe dos publicanos e rico; depois de encontrar Jesus, devolveu o que tinha defraudado." },
+        { q: "Em qual Evangelho está a parábola do filho pródigo?", a: ["Lucas", "Mateus", "Marcos", "João"], ref: "Lucas 15:11", why: "Lucas registra a história do filho que voltou para casa e do pai que correu ao seu encontro." },
+        { q: "Na parábola contada por Jesus, quem socorreu o homem ferido na estrada?", a: ["Um samaritano", "Um sacerdote", "Um levita", "Um fariseu"], ref: "Lucas 10:33", why: "O samaritano teve compaixão, tratou das feridas do homem e pagou sua hospedagem." },
+        { q: "Quem escreveu o livro de Atos dos Apóstolos?", a: ["Lucas", "Paulo", "Pedro", "João"], ref: "Atos 1:1", why: "Atos continua o relato que Lucas escreveu a Teófilo no seu Evangelho, contando o começo da igreja." },
+        { q: "Em qual festa o Espírito Santo desceu sobre os discípulos em Jerusalém?", a: ["Pentecostes", "Páscoa", "Festa dos Tabernáculos", "Ano Novo judaico"], ref: "Atos 2:1", why: "No dia de Pentecostes, todos estavam reunidos e foram cheios do Espírito Santo." },
+        { q: "Quem pregou a grande mensagem do dia de Pentecostes?", a: ["Pedro", "Paulo", "Estêvão", "Tiago"], ref: "Atos 2:14", why: "Pedro se levantou com os onze e explicou à multidão o que estava acontecendo." },
+        { q: "Quem ouviu a voz de Jesus a caminho de Damasco e ficou cego por três dias?", a: ["Saulo, que depois foi chamado Paulo", "Barnabé", "Ananias", "Silas"], ref: "Atos 9:4", why: "Saulo caiu por terra e ouviu: “Saulo, Saulo, por que me persegues?” — e sua vida nunca mais foi a mesma." },
+        { q: "Quem acompanhou Paulo na sua primeira viagem missionária?", a: ["Barnabé", "Silas", "Timóteo", "Tito"], ref: "Atos 13:2", why: "O Espírito Santo separou Barnabé e Saulo para a obra, e a igreja de Antioquia os enviou." },
+        { q: "Quem escreveu a carta aos Romanos?", a: ["Paulo", "Pedro", "João", "Tiago"], ref: "Romanos 1:1", why: "Paulo se apresenta no começo da carta como servo de Jesus Cristo e apóstolo chamado por Deus." },
+        { q: "Em qual carta Paulo lista o fruto do Espírito: amor, alegria, paz e outros?", a: ["Gálatas", "Efésios", "Filipenses", "Colossenses"], ref: "Gálatas 5:22", why: "O fruto do Espírito é amor, alegria, paz, longanimidade, benignidade, bondade, fé, mansidão e domínio próprio." },
+        { q: "Quem era a mãe de Timóteo, elogiada pela fé sincera?", a: ["Eunice", "Lóide", "Priscila", "Lídia"], ref: "2 Timóteo 1:5", why: "Paulo lembra a fé sincera que habitou primeiro em Lóide, avó de Timóteo, e em Eunice, sua mãe." },
+        { q: "Qual é o último livro da Bíblia?", a: ["Apocalipse", "Judas", "Malaquias", "Hebreus"], ref: "Apocalipse 1:1", why: "Apocalipse é a revelação de Jesus Cristo e fecha a Bíblia com a promessa da sua volta." },
+        { q: "Quem recebeu as revelações do Apocalipse na ilha de Patmos?", a: ["João", "Pedro", "Paulo", "Tiago"], ref: "Apocalipse 1:9", why: "João estava exilado em Patmos por causa da palavra de Deus e do testemunho de Jesus." },
+        { q: "Qual cobrador de impostos Jesus chamou dizendo “Segue-me”?", a: ["Mateus", "Zaqueu", "Bartolomeu", "Simão, o Zelote"], ref: "Mateus 9:9", why: "Mateus estava sentado na coletoria; levantou-se e seguiu Jesus na hora." },
+        { q: "Quem era o irmão de Simão Pedro?", a: ["André", "Tiago", "João", "Filipe"], ref: "Mateus 4:18", why: "Jesus viu Simão, chamado Pedro, e André, seu irmão, lançando a rede ao mar, pois eram pescadores." },
+        { q: "Quais discípulos eram filhos de Zebedeu?", a: ["Tiago e João", "Pedro e André", "Filipe e Bartolomeu", "Tomé e Mateus"], ref: "Mateus 4:21", why: "Tiago e João estavam no barco com Zebedeu, seu pai, consertando as redes quando Jesus os chamou." },
+        { q: "Quem pediu o corpo de Jesus a Pilatos para sepultá-lo?", a: ["José de Arimateia", "Nicodemos", "Simão Cireneu", "Lázaro"], ref: "Mateus 27:58", why: "José de Arimateia, discípulo de Jesus, envolveu o corpo num lençol limpo e o pôs no seu túmulo novo." },
+        { q: "Quem foi ao túmulo de Jesus de madrugada e o encontrou vazio?", a: ["Maria Madalena", "Marta", "Joana", "Salomé"], ref: "João 20:1", why: "Maria Madalena chegou ainda escuro e viu que a pedra tinha sido removida do túmulo." },
+        { q: "Quantos discípulos caminhavam para Emaús quando Jesus se juntou a eles?", a: ["Dois", "Três", "Onze", "Sete"], ref: "Lucas 24:13", why: "Dois discípulos iam conversando sobre a crucificação, e Jesus explicou-lhes as Escrituras pelo caminho." },
+        { q: "A frase “Tudo posso naquele que me fortalece” está em qual carta?", a: ["Filipenses", "Romanos", "Hebreus", "1 Coríntios"], ref: "Filipenses 4:13", why: "Paulo escreveu isso depois de aprender a viver contente em qualquer situação, na fartura e na escassez." },
+        { q: "Qual salmo começa dizendo “O Senhor é o meu pastor”?", a: ["Salmo 23", "Salmo 1", "Salmo 91", "Salmo 121"], ref: "Salmos 23:1", why: "O Salmo 23, de Davi, continua: “nada me faltará”." },
+        { q: "“Lâmpada para os meus pés é a tua palavra” está em qual salmo?", a: ["Salmo 119", "Salmo 19", "Salmo 42", "Salmo 150"], ref: "Salmos 119:105", why: "O Salmo 119, o maior da Bíblia, celebra a Palavra de Deus do começo ao fim." },
+        { q: "Quem era o marido de Priscila, casal que ajudava Paulo?", a: ["Áquila", "Apolo", "Silas", "Timóteo"], ref: "Atos 18:2", why: "Paulo se hospedou com Áquila e Priscila em Corinto e trabalhou com eles fazendo tendas." },
+        { q: "Em qual cidade Paulo encontrou Lídia, vendedora de púrpura?", a: ["Filipos", "Corinto", "Éfeso", "Atenas"], ref: "Atos 16:14", why: "Em Filipos, o Senhor abriu o coração de Lídia para atender ao que Paulo dizia." },
+        { q: "Quem orava e cantava hinos com Paulo na prisão, à meia-noite?", a: ["Silas", "Barnabé", "Lucas", "Timóteo"], ref: "Atos 16:25", why: "Paulo e Silas oravam e cantavam, os outros presos escutavam — e veio um grande terremoto." },
+        { q: "Quem foi escolhido para ocupar o lugar de Judas entre os doze apóstolos?", a: ["Matias", "José, chamado Barsabás", "Estêvão", "Filipe"], ref: "Atos 1:26", why: "Lançaram sortes, e a sorte caiu sobre Matias, que foi contado com os onze apóstolos." }
+      ];
+
+      var quizLastRound = []; // índices da rodada anterior, para não repetir
+      function shuffleQuiz(list) {
+        var copy = list.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+        }
+        return copy;
+      }
+      // Cartão de chamada do quiz, usado no Início e na Juventude.
+      function buildQuizCta() {
+        var cta = el("button", "quiz-cta"); cta.type = "button";
+        cta.setAttribute("aria-label", "Quiz bíblico: 10 perguntas para testar o que você sabe da Bíblia, com a referência de cada resposta");
+        var pin = el("span", "pin"); pin.appendChild(icon("helpCircle", 30));
+        cta.appendChild(pin);
+        var mid = el("span"); mid.style.cssText = "min-width:0;flex:1";
+        mid.appendChild(el("span", "ttl", "Quiz bíblico"));
+        mid.appendChild(el("span", "sub", "10 perguntas pra testar o que você sabe da Bíblia — cada resposta mostra onde está escrito. Desafia um amigo!"));
+        mid.appendChild(el("span", "cta-tag", "Jogar agora"));
+        cta.appendChild(mid);
+        var chev = el("span", "chev"); chev.appendChild(icon("chevR", 26));
+        cta.appendChild(chev);
+        cta.addEventListener("click", function () { go("quiz"); });
+        return cta;
+      }
+      function renderQuiz() {
+        var root = el("div", "tab-panel gap-lg");
+
+        var back = el("button", "back-btn"); back.type = "button";
+        back.appendChild(icon("arrowLeft", 16));
+        back.appendChild(document.createTextNode("Início"));
+        back.addEventListener("click", function () { go("inicio"); });
+        root.appendChild(back);
+
+        var hero = el("section", "quiz-hero");
+        hero.appendChild(el("p", "kicker", "Quiz bíblico"));
+        hero.appendChild(el("h3", null, "Você conhece a Bíblia?"));
+        hero.appendChild(el("p", "text",
+          "São 10 perguntas por rodada, sorteadas de um banco bem grande. Responde aí: cada resposta mostra " +
+          "se você acertou e onde aquilo está escrito, pra você conferir na Bíblia aqui do site."));
+        var heroVerse = el("p", "verse", "“O temor do Senhor é o princípio da sabedoria, e o conhecimento do Santo é a prudência.”");
+        heroVerse.appendChild(el("span", "ref", "Provérbios 9:10"));
+        hero.appendChild(heroVerse);
+        root.appendChild(hero);
+
+        var gameSec = el("section", "band band-white"); gameSec.setAttribute("aria-label", "Quiz bíblico");
+        var gameCard = el("div", "card quiz-card");
+        gameSec.appendChild(gameCard);
+        root.appendChild(gameSec);
+        var shareBox = el("div");
+        root.appendChild(shareBox);
+        app.appendChild(root);
+
+        var round = [];
+        var index = 0;
+        var score = 0;
+        var answered = false;
+
+        function scrollToCard() {
+          var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          gameCard.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+        }
+        function startRound() {
+          var indexes = QUIZ_QUESTIONS.map(function (_, i) { return i; });
+          var shuffled = shuffleQuiz(indexes);
+          var fresh = shuffled.filter(function (i) { return quizLastRound.indexOf(i) < 0; });
+          var picked = fresh.slice(0, 10);
+          if (picked.length < 10) picked = picked.concat(shuffled.filter(function (i) {
+            return picked.indexOf(i) < 0;
+          }).slice(0, 10 - picked.length));
+          quizLastRound = picked.slice();
+          round = picked.map(function (i) {
+            var item = QUIZ_QUESTIONS[i];
+            return {
+              q: item.q, ref: item.ref, why: item.why,
+              options: shuffleQuiz(item.a.map(function (text, oi) {
+                return { text: text, correct: oi === 0 };
+              }))
+            };
+          });
+          index = 0;
+          score = 0;
+          shareBox.innerHTML = "";
+          paintQuestion(false);
+        }
+        function paintQuestion(focusQuestion) {
+          answered = false;
+          var item = round[index];
+          gameCard.innerHTML = "";
+
+          var top = el("div", "quiz-top");
+          top.appendChild(el("span", "quiz-count", "Pergunta " + (index + 1) + " de " + round.length));
+          var scorePill = el("span", "quiz-score");
+          scorePill.appendChild(icon("trophy", 14));
+          var scoreText = el("span", null, score + (score === 1 ? " acerto" : " acertos"));
+          scorePill.appendChild(scoreText);
+          top.appendChild(scorePill);
+          gameCard.appendChild(top);
+
+          var progress = el("div", "quiz-progress");
+          progress.setAttribute("role", "progressbar");
+          progress.setAttribute("aria-label", "Progresso do quiz");
+          progress.setAttribute("aria-valuemin", "0");
+          progress.setAttribute("aria-valuemax", String(round.length));
+          progress.setAttribute("aria-valuenow", String(index));
+          var fill = el("div", "fill");
+          fill.style.width = (index / round.length * 100) + "%";
+          progress.appendChild(fill);
+          gameCard.appendChild(progress);
+
+          var question = el("h3", "quiz-question", item.q);
+          question.tabIndex = -1;
+          gameCard.appendChild(question);
+
+          var optionsBox = el("div", "quiz-options");
+          optionsBox.setAttribute("role", "group");
+          optionsBox.setAttribute("aria-label", item.q);
+          var letters = ["A", "B", "C", "D"];
+          var optionBtns = [];
+          item.options.forEach(function (opt, oi) {
+            var b = el("button", "quiz-option"); b.type = "button";
+            var letter = el("span", "letter", letters[oi]);
+            letter.setAttribute("aria-hidden", "true");
+            b.appendChild(letter);
+            b.appendChild(el("span", "opt-text", opt.text));
+            var mark = el("span", "opt-mark");
+            mark.appendChild(icon(opt.correct ? "check" : "x", 20));
+            b.appendChild(mark);
+            b.addEventListener("click", function () { answer(opt); });
+            optionBtns.push({ btn: b, opt: opt });
+            optionsBox.appendChild(b);
+          });
+          gameCard.appendChild(optionsBox);
+
+          var feedback = el("div", "quiz-feedback");
+          feedback.setAttribute("aria-live", "polite");
+          feedback.tabIndex = -1;
+          feedback.style.display = "none";
+          gameCard.appendChild(feedback);
+
+          var nextBtn = el("button", "reading-done-btn"); nextBtn.type = "button";
+          nextBtn.style.display = "none";
+          nextBtn.appendChild(document.createTextNode(index === round.length - 1 ? "Ver meu resultado" : "Próxima pergunta"));
+          nextBtn.appendChild(icon("chevR", 20));
+          nextBtn.addEventListener("click", function () {
+            index++;
+            if (index < round.length) { paintQuestion(true); scrollToCard(); }
+            else { paintResult(); scrollToCard(); }
+          });
+          gameCard.appendChild(nextBtn);
+
+          function answer(opt) {
+            if (answered) return;
+            answered = true;
+            if (opt.correct) score++;
+            scoreText.textContent = score + (score === 1 ? " acerto" : " acertos");
+            progress.setAttribute("aria-valuenow", String(index + 1));
+            fill.style.width = ((index + 1) / round.length * 100) + "%";
+            var correctText = "";
+            optionBtns.forEach(function (entry) {
+              entry.btn.disabled = true;
+              if (entry.opt.correct) {
+                correctText = entry.opt.text;
+                entry.btn.classList.add("is-correct");
+                entry.btn.setAttribute("aria-label", entry.opt.text + " — resposta certa");
+              } else if (entry.opt === opt) {
+                entry.btn.classList.add("is-wrong");
+                entry.btn.setAttribute("aria-label", entry.opt.text + " — sua resposta, incorreta");
+              } else {
+                entry.btn.classList.add("is-dim");
+              }
+            });
+            var praises = ["Acertou!", "Isso aí!", "Muito bem!", "Na mosca!"];
+            feedback.className = "quiz-feedback " + (opt.correct ? "ok" : "bad");
+            feedback.style.display = "";
+            feedback.appendChild(el("p", "fb-title", opt.correct
+              ? praises[index % praises.length]
+              : "Não foi dessa vez. A resposta certa é “" + correctText + "”."));
+            feedback.appendChild(el("p", "fb-why", item.why));
+            var refRow = el("div", "fb-ref");
+            refRow.appendChild(el("span", null, "Está escrito em " + item.ref));
+            var parsed = parseReference(item.ref);
+            if (parsed) {
+              var refBtn = el("button", "quiz-ref-btn"); refBtn.type = "button";
+              refBtn.appendChild(icon("bookOpen", 14));
+              refBtn.appendChild(document.createTextNode("Ler na Bíblia"));
+              refBtn.setAttribute("aria-label", "Ler " + item.ref + " na Bíblia do site");
+              refBtn.addEventListener("click", function () {
+                openBibleAt(parsed.bookIndex, parsed.chapter, parsed.verse);
+              });
+              refRow.appendChild(refBtn);
+            }
+            feedback.appendChild(refRow);
+            nextBtn.style.display = "";
+            feedback.focus({ preventScroll: true });
+            var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            nextBtn.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "nearest" });
+          }
+          if (focusQuestion) question.focus({ preventScroll: true });
+        }
+        function paintResult() {
+          gameCard.innerHTML = "";
+          var result = el("div", "quiz-result");
+          var trophy = el("span", "trophy");
+          trophy.appendChild(icon("trophy", 34));
+          result.appendChild(trophy);
+          var scoreEl = el("p", "quiz-result-score");
+          scoreEl.setAttribute("aria-label", "Você acertou " + score + " de " + round.length + " perguntas");
+          scoreEl.appendChild(document.createTextNode(String(score)));
+          scoreEl.appendChild(el("span", "of", " de " + round.length));
+          result.appendChild(scoreEl);
+          var title, phrase;
+          if (score === round.length) {
+            title = "Gabaritou! Conhecedor da Palavra!";
+            phrase = "Você acertou todas. Que tal desafiar um amigo e ver se ele consegue o mesmo? E continua firme: a Palavra guardada no coração é tesouro pra vida toda.";
+          } else if (score >= 8) {
+            title = "Muito bem! Quase gabaritando!";
+            phrase = "Você conhece bem a Bíblia. Joga outra rodada pra tentar o 10 de 10 — e desafia alguém da Juventude a te alcançar.";
+          } else if (score >= 6) {
+            title = "Bom caminho!";
+            phrase = "Você já sabe bastante — e o que errou hoje, aprendeu com a referência. Um plano de leitura em Meus planos te leva ainda mais longe.";
+          } else if (score >= 4) {
+            title = "Você está aprendendo!";
+            phrase = "Cada pergunta respondida é uma semente plantada. Joga de novo, confere as referências e vem pra Escola Bíblica Dominical, domingo às 8h, aprender com a gente.";
+          } else {
+            title = "Todo começo é assim. Não desanima!";
+            phrase = "Ninguém nasce sabendo — o importante é começar. Joga outra rodada, lê as referências com calma e cola no Culto de Mocidade, sábado às 19h30. Tem um lugar pra você.";
+          }
+          var titleEl = el("h3", "quiz-result-title", title);
+          titleEl.tabIndex = -1;
+          result.appendChild(titleEl);
+          result.appendChild(el("p", "quiz-result-phrase",
+            phrase + " (" + formatPercent(score / round.length * 100) + " de acertos nesta rodada.)"));
+          var links = el("div", "quiz-result-links");
+          var plansBtn = pillBtn("Meus planos de leitura", "listChecks");
+          plansBtn.addEventListener("click", function () { go("leitura"); });
+          links.appendChild(plansBtn);
+          var youthBtn = pillBtn("Página da Juventude", "flame");
+          youthBtn.addEventListener("click", function () { go("juventude"); });
+          links.appendChild(youthBtn);
+          result.appendChild(links);
+          var againBtn = el("button", "reading-done-btn"); againBtn.type = "button";
+          againBtn.appendChild(icon("rotateCcw", 20));
+          againBtn.appendChild(document.createTextNode("Jogar de novo"));
+          againBtn.addEventListener("click", function () { startRound(); scrollToCard(); });
+          result.appendChild(againBtn);
+          gameCard.appendChild(result);
+          titleEl.focus({ preventScroll: true });
+
+          shareBox.innerHTML = "";
+          var shareBand = el("section", "band band-soft");
+          shareBand.setAttribute("aria-label", "Compartilhar resultado do quiz");
+          shareBand.appendChild(buildShareSection(
+            "Desafie um amigo",
+            "Manda seu resultado pelo WhatsApp ou compartilha no Instagram e em outros aplicativos do celular. Será que ele acerta mais que você?",
+            {
+              url: QUIZ_SHARE_URL,
+              title: "Quiz bíblico — Congregação Oliveira Verdadeira",
+              text: "Fiz " + score + " de " + round.length + " no Quiz bíblico da Congregação Oliveira Verdadeira! " +
+                "São 10 perguntas pra testar o que você sabe da Bíblia. Consegue fazer mais que eu? Joga aí:"
+            }
+          ));
+          shareBox.appendChild(shareBand);
+        }
+        startRound();
       }
 
       /* ============ Bíblia (ACF) ============ */
@@ -4461,7 +5005,7 @@
       // Abre direto na página indicada no endereço (ex.: #visitar, para o
       // link dos stories cair na página "Quero visitar").
       var startHash = (window.location.hash || "").replace("#", "");
-      if (startHash === "visitar" || startHash === "juventude" || startHash === "leitura" || TABS.some(function (t) { return t.id === startHash; })) currentTab = startHash;
+      if (startHash === "visitar" || startHash === "juventude" || startHash === "quiz" || TABS.some(function (t) { return t.id === startHash; })) currentTab = startHash;
       paintTabbar();
       render();
     </script>
