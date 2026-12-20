@@ -1032,7 +1032,7 @@
       .reading-status { margin: 0.625rem 0 0; min-height: 1.25rem; font-size: 0.875rem; font-weight: 600; line-height: 1.5; color: var(--cyan); }
       .reading-status:empty { display: none; }
       .plan-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
-      @media (min-width: 560px) { .plan-grid { grid-template-columns: repeat(3, 1fr); } }
+      @media (min-width: 560px) { .plan-grid { grid-template-columns: repeat(2, 1fr); } }
       .plan-card {
         position: relative; text-align: left; width: 100%;
         border-radius: var(--radius); background: var(--surface);
@@ -2525,10 +2525,11 @@
         root.appendChild(youthBand);
 
         // Plano de leitura bíblica — chamada para a página #leitura com
-        // os três planos (30 dias, 90 dias e 1 ano) e o ranking de quem
+        // os quatro planos (NT em 30 ou 90 dias, Bíblia toda em 90 dias
+        // ou 1 ano) e o ranking de quem
         // está na frente. Se a pessoa já começou, mostra onde ela parou.
         var readingCta = el("button", "reading-cta"); readingCta.type = "button";
-        readingCta.setAttribute("aria-label", "Plano de leitura bíblica: planos de 30 dias, 90 dias e 1 ano, com ranking de quem está na frente");
+        readingCta.setAttribute("aria-label", "Plano de leitura bíblica: Novo Testamento em 30 ou 90 dias, Bíblia toda em 90 dias ou 1 ano, com ranking de quem está na frente");
         var readingPin = el("span", "pin"); readingPin.appendChild(icon("bookOpen", 30));
         readingCta.appendChild(readingPin);
         var readingMid = el("span"); readingMid.style.cssText = "min-width:0;flex:1";
@@ -2536,13 +2537,13 @@
         var readingSaved = readReadingState();
         var readingPlanNow = readingPlanById(readingSaved.plan);
         var readingDoneNow = readingSaved.progress[readingSaved.plan] || 0;
-        var readingSub = "30 dias, 90 dias ou 1 ano — leia com a igreja, marque cada dia e veja quem está na frente no ranking.";
+        var readingSub = "Novo Testamento em 30 ou 90 dias, Bíblia toda em 90 dias ou 1 ano — leia com a igreja, marque cada dia e veja quem está na frente no ranking.";
         if (readingDoneNow > 0 && readingDoneNow < readingPlanNow.days) {
           readingSub = "Você está no dia " + (readingDoneNow + 1) + " de " + readingPlanNow.days +
-            " do plano " + readingPlanNow.label + " (" + formatPercent(readingDoneNow / readingPlanNow.days * 100) +
+            " do plano " + readingPlanLabel(readingSaved.plan) + " (" + formatPercent(readingDoneNow / readingPlanNow.days * 100) +
             " concluído). Continua daqui!";
         } else if (readingDoneNow >= readingPlanNow.days) {
-          readingSub = "Você concluiu o plano " + readingPlanNow.label + "! Entra pra ver seu lugar no ranking e escolher o próximo desafio.";
+          readingSub = "Você concluiu o plano " + readingPlanLabel(readingSaved.plan) + "! Entra pra ver seu lugar no ranking e escolher o próximo desafio.";
         }
         readingMid.appendChild(el("span", "sub", readingSub));
         readingMid.appendChild(el("span", "cta-tag", readingDoneNow > 0 ? "Continuar lendo" : "Ver planos e ranking"));
@@ -3355,10 +3356,11 @@
       }
 
       /* ============ Plano de leitura bíblica (#leitura) ============ */
-      // Três planos na ordem canônica, gerados dos capítulos dos livros
+      // Quatro planos na ordem canônica, gerados dos capítulos dos livros
       // que já estão no site (BOOKS): 30 dias só o Novo Testamento
       // (260 capítulos, 8–9 por dia), 90 dias a Bíblia toda (1.189
-      // capítulos, 13–14 por dia) e 1 ano a Bíblia toda (3–4 por dia).
+      // capítulos, 13–14 por dia), 1 ano a Bíblia toda (3–4 por dia) e
+      // o NT em 90 dias (260 capítulos, 2–3 por dia, id "nt90").
       // Nome, plano escolhido e dias concluídos de cada plano ficam
       // guardados neste aparelho; o progresso também vai para o
       // contador (Cloudflare Worker + KV, igual à enquete da Juventude),
@@ -3367,7 +3369,8 @@
       var READING_PLANS = [
         { id: "30", days: 30, label: "30 dias", scope: "Novo Testamento", perDay: "8 a 9 capítulos por dia", ntOnly: true },
         { id: "90", days: 90, label: "90 dias", scope: "Bíblia toda", perDay: "13 a 14 capítulos por dia", ntOnly: false },
-        { id: "365", days: 365, label: "1 ano", scope: "Bíblia toda", perDay: "3 a 4 capítulos por dia", ntOnly: false }
+        { id: "365", days: 365, label: "1 ano", scope: "Bíblia toda", perDay: "3 a 4 capítulos por dia", ntOnly: false },
+        { id: "nt90", days: 90, label: "90 dias", scope: "Novo Testamento", perDay: "2 a 3 capítulos por dia", ntOnly: true }
       ];
       function readingPlanById(id) {
         for (var i = 0; i < READING_PLANS.length; i++) {
@@ -3377,7 +3380,9 @@
       }
       function readingPlanLabel(id) {
         var plan = readingPlanById(id);
-        return plan.id === "30" ? "30 dias · Novo Testamento" : plan.label + " · Bíblia toda";
+        // No ranking, o NT em 90 dias não se confunde com a Bíblia toda em 90.
+        if (plan.id === "nt90") return "NT 90 dias";
+        return plan.label + " · " + plan.scope;
       }
       var readingChaptersCache = {};
       function readingChapters(planId) {
@@ -3419,7 +3424,7 @@
       }
       var READING_KEY = "oliveira-plano-leitura-v1";
       function readReadingState() {
-        var fallback = { name: "", plan: "30", progress: { "30": 0, "90": 0, "365": 0 } };
+        var fallback = { name: "", plan: "30", progress: { "30": 0, "90": 0, "365": 0, "nt90": 0 } };
         try {
           var raw = window.localStorage.getItem(READING_KEY);
           if (!raw) return fallback;
@@ -3554,7 +3559,7 @@
           var todayIndex = Math.min(done, p.days - 1);
           todayCard.innerHTML = "";
           todayCard.appendChild(el("p", "today-kicker",
-            finished ? "Plano de " + p.label + " concluído" : "Leitura de hoje · plano de " + p.label));
+            finished ? "Plano " + readingPlanLabel(p.id) + " concluído" : "Leitura de hoje · plano " + readingPlanLabel(p.id)));
           todayCard.appendChild(el("h3", null, finished
             ? "Você leu tudo. Glória a Deus!"
             : "Dia " + (todayIndex + 1) + " de " + p.days));
@@ -3693,7 +3698,7 @@
             var p = plan();
             rankCard.appendChild(el("div", "ranking-you",
               "Você, " + state.name.split(" ")[0] + ": dia " + Math.min(done + 1, p.days) + " de " + p.days +
-              " no plano de " + p.label + " · " + formatPercent(done / p.days * 100) + " concluído."));
+              " no plano " + readingPlanLabel(p.id) + " · " + formatPercent(done / p.days * 100) + " concluído."));
           }
 
           if (ranking === null && !rankingFailed) {
