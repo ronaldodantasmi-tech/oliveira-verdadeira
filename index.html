@@ -1084,8 +1084,8 @@
       .news-card:focus-within { outline: 3px solid var(--cyan-bright); outline-offset: 2px; }
       .news-card:active { filter: brightness(0.985); }
       /* Leitura da notícia dentro do app (#noticia): capa grande,
-         fonte, data, título e resumo, sem sair do site. A matéria
-         completa continua na fonte, em botão secundário. */
+         fonte, data, título e o resumo próprio — tudo dentro do
+         app, sem botão nem link para fora. */
       .news-back {
         display: inline-flex; align-items: center; gap: 0.375rem;
         min-height: 2.75rem; padding: 0.625rem 1rem 0.625rem 0.75rem;
@@ -1095,8 +1095,7 @@
         color: var(--accent-ink);
       }
       .news-back:active { filter: brightness(0.97); }
-      .news-back:focus-visible, .news-share-btn:focus-visible,
-      .news-source-btn:focus-visible {
+      .news-back:focus-visible, .news-share-btn:focus-visible {
         outline: 3px solid var(--cyan-bright); outline-offset: 2px;
       }
       .news-reader {
@@ -1126,10 +1125,7 @@
         display: grid; grid-template-columns: 1fr; gap: 0.625rem;
         margin-top: 1rem;
       }
-      @media (min-width: 560px) {
-        .news-reader-actions { grid-template-columns: 1fr 1.4fr; }
-      }
-      .news-share-btn, .news-source-btn {
+      .news-share-btn {
         display: flex; align-items: center; justify-content: center;
         gap: 0.5rem; min-height: 3.25rem; border-radius: 0.875rem;
         padding: 0.75rem 1rem; font: inherit; font-size: 0.96875rem;
@@ -1140,11 +1136,7 @@
         background: var(--accent-grad); color: var(--on-accent); border: 0;
         box-shadow: 0 8px 20px rgba(0, 87, 255, 0.28);
       }
-      .news-source-btn {
-        background: var(--surface); color: var(--accent-ink);
-        border: 1.5px solid var(--accent);
-      }
-      .news-share-btn:active, .news-source-btn:active { filter: brightness(1.05); }
+      .news-share-btn:active { filter: brightness(1.05); }
       .news-status { margin: 0 0 1rem; font-size: 0.875rem; color: var(--dim); }
       .news-empty {
         border: 1px dashed var(--border); border-radius: var(--radius);
@@ -2717,8 +2709,8 @@
       // COMADESMA, AD Imperatriz, mundo cristão e Gospel+), que atualiza
       // sozinho todo dia. Tocar num cartão abre a leitura dentro do
       // próprio app (#noticia), com foto, fonte, data, título e o
-      // resumo disponível — a matéria completa fica na fonte, em
-      // botão secundário. Notícia nenhuma é inventada aqui; se a
+      // resumo próprio como texto principal — sem botão nem link
+      // para fora. Notícia nenhuma é inventada aqui; se a
       // busca falhar, aparece um aviso discreto.
       var NEWS_URL = "https://noticias-oliveira.ronaldodantasmi.workers.dev/";
       var newsCache = null;   // itens já buscados nesta visita
@@ -2746,7 +2738,7 @@
           summary = summary.slice(title.length).replace(/^[\s\-–—·:]+/, "").trim();
         }
         // No cartão, resumo curto; na leitura interna, o resumo
-        // completo que a fonte mandou (sem copiar a matéria inteira).
+        // próprio completo (sem copiar a matéria de terceiros).
         if (!full && summary.length > 220) summary = summary.slice(0, 217).replace(/\s+\S*$/, "") + "…";
         if (full && summary.length > 1400) summary = summary.slice(0, 1397).replace(/\s+\S*$/, "") + "…";
         return summary;
@@ -2763,8 +2755,7 @@
       function validNewsItems(data) {
         var items = (data && Array.isArray(data.items)) ? data.items : [];
         return items.filter(function (item) {
-          return item && cleanNewsText(item.title) &&
-            /^https?:\/\//i.test(String(item.link || ""));
+          return item && cleanNewsText(item.title);
         });
       }
       function fetchNewsOnce() {
@@ -3032,9 +3023,9 @@
         app.appendChild(root);
       }
       // Leitura da notícia dentro do app: capa, fonte, data, título e
-      // o resumo completo disponível. Compartilhar manda para a aba
-      // Notícias do app; a matéria integral continua na fonte, em
-      // botão secundário — nada de copiar texto de terceiros.
+      // o resumo próprio como texto principal, citando a fonte.
+      // Sem botão nem link para fora — a pessoa lê tudo aqui dentro.
+      // Compartilhar manda para a aba Notícias do app.
       function renderNoticia() {
         var root = el("div", "tab-panel gap-lg");
         var back = el("button", "news-back"); back.type = "button";
@@ -3072,10 +3063,9 @@
             paragraphs.forEach(function (text) {
               if (text) body.appendChild(el("p", "news-reader-summary", text));
             });
-          } else {
-            body.appendChild(el("p", "news-reader-summary",
-              "A fonte divulgou esta manchete sem um resumo. Toque em “Ler matéria completa na fonte” para ver todos os detalhes."));
           }
+          // Resumo vazio: fica só título, fonte e data — sem aviso
+          // pedindo para sair do app.
           body.appendChild(el("p", "news-reader-source",
             "Fonte: " + source + (date ? " · " + date : "")));
           var actions = el("div", "news-reader-actions");
@@ -3097,17 +3087,6 @@
             }
           });
           actions.appendChild(shareBtn);
-          // Só http/https vira link — nada de javascript: vindo do feed.
-          if (/^https?:\/\//i.test(String(item.link || ""))) {
-            var sourceBtn = el("a", "news-source-btn");
-            sourceBtn.href = item.link;
-            sourceBtn.target = "_blank"; sourceBtn.rel = "noopener noreferrer";
-            sourceBtn.setAttribute("aria-label",
-              "Ler matéria completa na fonte: " + cleanNewsText(item.title));
-            sourceBtn.appendChild(document.createTextNode("Ler matéria completa na fonte"));
-            sourceBtn.appendChild(icon("external", 16));
-            actions.appendChild(sourceBtn);
-          }
           body.appendChild(actions);
           body.appendChild(status);
           article.appendChild(body);
