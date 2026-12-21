@@ -1637,12 +1637,14 @@
       }
       .quiz-cta .chev { flex-shrink: 0; display: flex; color: #ffffff; }
 
-      /* Devocional — Café com a Palavra: no formato acolhedor dos
-         devocionais de café da manhã com Deus (data, versículo em
-         destaque, conversa com o Pai, "Para refletir", oração guiada
-         e frase do dia), com textos próprios da congregação. Tom
-         café/creme só nesta página e na chamada do Início; o resto
-         do app segue branco e azul. */
+      /* Devocional — Café com a Palavra: como página de livro
+         devocional de café da manhã (título em terracota, frase de
+         destaque lateral, número do devocional, leitura bíblica
+         indicada, história de abertura com capitular, reflexão
+         longa, "Para refletir", oração guiada, frase do dia e
+         anotações pautadas), com textos próprios da congregação.
+         Tom café/creme só nesta página e na chamada do Início; o
+         resto do app segue branco e azul. */
       .devocional-cta {
         position: relative; overflow: hidden; isolation: isolate;
         display: flex; align-items: center; gap: 1rem; width: 100%; text-align: left;
@@ -1711,8 +1713,42 @@
       .devocional-sheet h3.devocional-day-title {
         margin: 1.5rem 0 0; text-align: center;
         font-family: Georgia, "Times New Roman", Times, serif;
-        font-size: 1.625rem; font-weight: 700; line-height: 1.3; color: #3e2417;
+        font-size: 1.5rem; font-weight: 700; line-height: 1.3;
+        letter-spacing: 0.02em; text-transform: uppercase; color: #a44f24;
       }
+      .devocional-reading {
+        display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+        flex-wrap: wrap; margin: 1rem auto 0; padding: 0.625rem 1rem;
+        border-radius: 1.25rem; border: 1px solid #e3c9a3; background: #fffdf8;
+        font-size: 0.9375rem; font-weight: 700; color: #6f4525; text-align: center;
+      }
+      .devocional-reading svg { color: #c08552; flex-shrink: 0; }
+      .devocional-reading:active { background: #f7ead7; }
+      .devocional-reading:focus-visible { outline: 3px solid #c08552; outline-offset: 2px; }
+      .devocional-reading .go { font-weight: 800; color: #a44f24; text-decoration: underline; text-underline-offset: 0.1875rem; }
+      /* Frase de destaque lateral, como a margem da página do livro:
+         flutua ao lado do texto no desktop e vira bloco no celular. */
+      .devocional-aside {
+        margin: 1.5rem 0 0; padding: 1.125rem 1.25rem; border-radius: 1rem;
+        background: #f3e2cc; border: 1px solid #e3c9a3; text-align: center;
+      }
+      .devocional-aside p.highlight {
+        margin: 0; font-family: Georgia, "Times New Roman", Times, serif;
+        font-size: 1.1875rem; font-weight: 700; line-height: 1.5; color: #a44f24;
+      }
+      .devocional-aside p.meta {
+        margin: 0.875rem 0 0; padding-top: 0.875rem; border-top: 1px solid #e3c9a3;
+        font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.08em;
+        text-transform: uppercase; line-height: 1.7; color: #8a5a33;
+      }
+      .devocional-aside p.meta .reading-ref { display: block; letter-spacing: 0.02em; text-transform: none; font-size: 0.9375rem; color: #6f4525; }
+      @media (min-width: 600px) {
+        .devocional-aside {
+          float: right; width: 11.5rem; margin: 1.75rem 0 1rem 1.5rem;
+          padding: 1.25rem 1rem;
+        }
+      }
+      .devocional-body::after { content: ""; display: block; clear: both; }
       .devocional-verse {
         margin: 1.25rem 0 0; padding: 1.375rem 1.25rem; border-radius: 1rem;
         background: #f7ead7; border: 1px solid #ecd9bd; text-align: center;
@@ -1732,7 +1768,14 @@
       }
       .devocional-label svg { color: #c08552; flex-shrink: 0; }
       .devocional-talk { margin: 0; font-family: Georgia, serif; font-style: italic; font-size: 1.0625rem; line-height: 1.7; color: #7a5f4d; }
-      .devocional-text { margin: 0.75rem 0 0; font-size: 1.0625rem; line-height: 1.8; color: #3b2a20; }
+      .devocional-text { margin: 0.875rem 0 0; font-size: 1.0625rem; line-height: 1.8; color: #3b2a20; }
+      /* História de abertura com capitular, como página de livro. */
+      .devocional-story { margin-top: 1rem; }
+      .devocional-story::first-letter {
+        float: left; padding: 0.375rem 0.625rem 0 0;
+        font-family: Georgia, "Times New Roman", Times, serif;
+        font-size: 3.25rem; font-weight: 700; line-height: 0.85; color: #a44f24;
+      }
       .devocional-reflect {
         margin-top: 1.75rem; padding: 1.125rem 1.25rem; border-radius: 1rem;
         background: #fffdf8; border: 1px solid #e3c9a3;
@@ -1764,6 +1807,23 @@
         font-size: 1.375rem; font-weight: 700; line-height: 1.5; color: #3e2417;
       }
       .devocional-phrase p.phrase-ref { margin: 0.625rem 0 0; font-size: 0.875rem; font-weight: 700; color: #8a5a33; }
+      /* Anotações pautadas, como as linhas no fim da página do livro. */
+      .devocional-notes { margin-top: 1.75rem; }
+      .devocional-notes .devocional-label { margin-top: 0; }
+      .devocional-notes textarea {
+        display: block; width: 100%; min-height: 10rem; resize: vertical;
+        margin-top: 0.625rem; padding: 0 0.875rem;
+        border: 1px solid #e3c9a3; border-radius: 1rem; background-color: #fffdf8;
+        background-image: repeating-linear-gradient(transparent, transparent 31px, #ecd9bd 31px, #ecd9bd 32px);
+        background-position: 0 0.5rem;
+        font-family: Georgia, "Times New Roman", Times, serif; font-style: italic;
+        font-size: 1.0625rem; line-height: 32px; color: #3b2a20;
+      }
+      .devocional-notes textarea::placeholder { color: #a98a6d; }
+      .devocional-notes textarea:focus { outline: 3px solid #c08552; outline-offset: 1px; }
+      .devocional-notes .notes-status {
+        margin: 0.5rem 0 0; font-size: 0.875rem; font-weight: 600; color: #8a5a33;
+      }
       .devocional-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
       .devocional-sheet .pill-btn { background: #f1dfc4; color: #4a2c1a; min-height: 2.75rem; padding: 0.625rem 1rem; }
       .devocional-sheet .pill-btn:active { background: #e9d2ae; }
@@ -1779,6 +1839,8 @@
         .devocional-sheet h2.devocional-title { font-size: 1.5rem; }
         .devocional-verse { font-size: 1.125rem; padding: 1.125rem 1rem; }
         .devocional-phrase p.phrase { font-size: 1.25rem; }
+        .devocional-sheet h3.devocional-day-title { font-size: 1.3125rem; }
+        .devocional-aside p.highlight { font-size: 1.125rem; }
       }
       .quiz-hero {
         border-radius: 1.375rem; color: #ffffff;
@@ -2201,6 +2263,7 @@
         dotsVertical: '<circle cx="12" cy="5" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.7" fill="currentColor" stroke="none"/>',
         squarePlus: '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 8v8"/><path d="M8 12h8"/>',
         coffee: '<path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/>',
+        pencil: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.175a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',
         sunrise: '<path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="M19.07 10.93l-1.41 1.41"/><path d="M22 22H2"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/>',
         bell: '<path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/>'
       };
@@ -3508,14 +3571,14 @@
         // tema de hoje, logo depois da contagem do próximo culto.
         var devocionalToday = devocionalDoDia();
         var devocionalCta = el("button", "devocional-cta"); devocionalCta.type = "button";
-        devocionalCta.setAttribute("aria-label", "Devocional — Café com a Palavra, hoje: " + devocionalToday.item.title + ", " + devocionalToday.item.ref + ". Versículo, reflexão e oração");
+        devocionalCta.setAttribute("aria-label", "Devocional — Café com a Palavra, hoje: " + devocionalToday.item.title + ", " + devocionalToday.item.ref + ". História, reflexão, leitura bíblica, oração e anotações");
         var devocionalPin = el("span", "pin"); devocionalPin.appendChild(icon("coffee", 30));
         devocionalCta.appendChild(devocionalPin);
         var devocionalMid = el("span"); devocionalMid.style.cssText = "min-width:0;flex:1";
         devocionalMid.appendChild(el("span", "ttl", "Devocional — Café com a Palavra"));
         devocionalMid.appendChild(el("span", "sub",
           "Hoje: “" + devocionalToday.item.title + "” · " + devocionalToday.item.ref +
-          " — senta com o Pai: versículo, conversa, oração e a frase do dia."));
+          " — senta com o Pai: história, reflexão, leitura bíblica, oração e anotações."));
         devocionalMid.appendChild(el("span", "cta-tag", "Ler o devocional de hoje"));
         devocionalCta.appendChild(devocionalMid);
         var devocionalChev = el("span", "chev"); devocionalChev.appendChild(icon("chevR", 26));
@@ -3734,198 +3797,480 @@
 
 
       /* ============ Devocional — Café com a Palavra ============ */
-      // Um devocional por dia, no formato acolhedor de café da manhã
-      // com Deus: versículo da Almeida Revista e Corrigida (mesmo
-      // texto da Bíblia do app), conversa com o Pai, "Para refletir",
-      // oração guiada e frase do dia — textos próprios, escritos para
-      // a congregação. O devocional do dia sai do dia do
+      // Um devocional por dia, como página de livro devocional de
+      // café da manhã: história/ilustração de abertura, reflexão de
+      // cinco parágrafos, leitura bíblica indicada, frase de
+      // destaque lateral, "Para refletir", oração guiada, frase do
+      // dia e anotações salvas no aparelho — textos próprios,
+      // escritos para a congregação, sem copiar nenhum livro.
+      // Versículo da Almeida Revista e Corrigida (mesmo texto da
+      // Bíblia do app). O devocional do dia sai do dia do
       // ano no horário de Amarante — todo mundo vê o mesmo, e amanhã
       // já é outro. O banco gira: terminando a lista, volta ao começo.
       var DEVOCIONAIS = [
         { title: "Nada me faltará", ref: "Salmos 23:1",
           verse: "O Senhor é o meu pastor, nada me faltará.",
-          text: "Davi não disse que nada faltaria porque tinha muito guardado; disse porque tinha um Pastor. Quem é guiado por Deus pode até passar pelo vale, mas não caminha abandonado. Hoje, antes de contar o que falta, lembre quem cuida de você.",
-          prayer: "Senhor, meu Pastor, acalma o meu coração. Ensina-me a confiar no teu cuidado e a descansar em ti. Amém.",
+          reading: "Salmos 23",
+          highlight: "Antes de contar o que falta, lembre quem cuida de você.",
+          story: "Imagine uma ovelha no fim da tarde, longe do curral, ouvindo barulhos que não conhece. Ela não sabe o caminho de volta, não enxerga longe e não tem força para se defender. Mas ela conhece uma coisa: a voz do pastor. Quando ele chama, o medo diminui, porque a segurança da ovelha nunca esteve nela mesma — sempre esteve em quem a guia.",
+          text: [
+            "Davi escreveu esse salmo conhecendo os dois lados da vida: foi pastor de ovelhas no campo e rei no palácio. Ele sabia o que era ter pouco e o que era ter muito. Por isso, quando diz “nada me faltará”, ele não está falando do tamanho da despensa, mas da presença do Pastor. A certeza dele não nascia do que ele tinha guardado, e sim de quem cuidava dele.",
+            "Repare que Davi não diz “nada me faltará porque eu sou forte”, nem “porque eu planejei tudo”. Ele diz: “O Senhor é o meu pastor”. A frase começa com Deus, não com a necessidade. Muita gente começa o dia contando o que falta: falta dinheiro, falta tempo, falta saúde, falta resposta. Davi começa contando quem ele tem. E quem tem o Senhor como Pastor já tem o essencial.",
+            "Isso não significa que a ovelha nunca passa pelo vale. O próprio salmo fala de vale da sombra da morte, de inimigos e de mesa preparada no meio da luta. O Pastor não promete ausência de vale; promete presença no vale. A diferença entre desespero e confiança não é o caminho — é a companhia. Quem anda guiado pode até chorar, mas não anda abandonado.",
+            "Talvez hoje você esteja olhando para uma conta, um exame, uma porta fechada ou uma situação na família, e o coração diz: “vai faltar”. O Pai te lembra nesta manhã: a provisão não depende só das suas mãos. O Pastor conhece a sua necessidade antes de você pedir, e ele não perde nenhuma das suas ovelhas pelo caminho.",
+            "Então, antes de sair correndo atrás de tudo, pare e ouça a voz dele na Palavra e na oração. Entregue o dia ao Pastor, faça a sua parte com fidelidade e descanse por dentro. Quem é guiado por Deus pode até passar pelo vale, mas chega do outro lado cuidado, alimentado e em paz."
+          ],
+          prayer: "Senhor, meu Pastor, acalma o meu coração nesta manhã. Ensina-me a confiar no teu cuidado, a ouvir a tua voz e a descansar em ti, mesmo quando eu não enxergo o caminho todo. Cuida da minha casa e provê o que nos falta. Amém.",
           reflect: "O que você tem contado como falta, antes de lembrar quem é o seu Pastor?",
           phrase: "Quem tem o Senhor como Pastor não caminha abandonado." },
         { title: "Refúgio na angústia", ref: "Salmos 46:1",
           verse: "Deus é o nosso refúgio e fortaleza, socorro bem presente na angústia.",
-          text: "Deus não é socorro distante, que chega depois que tudo desabou. Ele é bem presente: está perto na hora da angústia, não só depois dela. Se hoje o coração apertou, corra para esse refúgio em oração antes de correr para o desespero.",
-          prayer: "Pai, sê o meu refúgio neste dia. Fortalece-me por dentro e guarda a minha mente em paz. Amém.",
+          reading: "Salmos 46",
+          highlight: "Deus está perto na hora da angústia, não só depois dela.",
+          story: "Quando a chuva aperta de repente na rua, todo mundo procura uma marquise, um telhado, um lugar coberto para esperar passar. Ninguém fica parado no meio da tempestade se pode correr para um abrigo. Na vida também é assim: quando a angústia aperta, o coração procura um lugar seguro. A pergunta é: para onde você tem corrido?",
+          text: [
+            "O salmista chama Deus de refúgio e fortaleza. Refúgio é lugar de esconderijo; fortaleza é lugar de defesa. Ou seja: Deus não é só um consolo para a alma, ele é proteção real para quem se achega a ele. E o detalhe mais bonito do versículo é a expressão “bem presente”. Deus não é socorro distante, que chega depois que tudo desabou. Ele está presente na hora da angústia.",
+            "Muita gente só procura Deus quando a tempestade já passou, para agradecer. Mas o convite da Palavra é correr para ele no meio do vento. O salmo continua falando de terra que se move, montes que caem no mar e águas que rugem — e mesmo assim o povo de Deus não teme. Não porque o cenário é calmo, mas porque o refúgio é firme.",
+            "Angústia é aquela sensação de aperto por dentro, quando a notícia chega, o telefone toca ou a noite parece longa demais. Nessas horas, a mente corre para o pior cenário. O Pai te chama para trocar a corrida do desespero pela corrida da oração. Quem entra no refúgio não nega o problema; apenas se recusa a enfrentá-lo sozinho.",
+            "Talvez você tenha tentado se esconder no trabalho, nas telas, nas conversas ou no silêncio. Nada disso aguenta o peso de uma alma angustiada. Só Deus é fortaleza que não racha. Ele recebe quem chega tremendo e devolve a pessoa fortalecida por dentro, mesmo que por fora a situação ainda esteja se resolvendo.",
+            "Hoje, antes de tomar qualquer decisão no aperto, entre no refúgio: feche a porta, abra a Bíblia, ore com sinceridade e conte a Deus exatamente onde dói. O socorro bem presente já está perto de você. A tempestade pode até continuar lá fora, mas dentro do refúgio o coração volta a respirar."
+          ],
+          prayer: "Pai, sê o meu refúgio neste dia. Quando a angústia apertar, ajuda-me a correr para ti em oração, e não para o desespero. Fortalece-me por dentro e guarda a minha mente em paz. Amém.",
           reflect: "Para onde você corre primeiro quando a angústia aperta: para o desespero ou para o refúgio?",
           phrase: "Deus não é socorro distante: Ele está bem presente na angústia." },
         { title: "Não temas, eu sou contigo", ref: "Isaías 41:10",
           verse: "Não temas, porque eu sou contigo; não te assombres, porque eu sou teu Deus; eu te fortaleço, e te ajudo, e te sustento com a destra da minha justiça.",
-          text: "O antídoto de Deus para o medo não é uma explicação, é uma presença: “eu sou contigo”. A força que você não tem, ele promete dar; o passo que você não alcança, ele sustenta. Encare o dia de hoje acompanhado.",
-          prayer: "Senhor, tira de mim o medo que me paralisa. Sustenta-me com a tua mão e dá-me coragem para obedecer. Amém.",
+          reading: "Isaías 41:8-13",
+          highlight: "O antídoto de Deus para o medo é a presença dEle.",
+          story: "Uma criança pequena atravessa um lugar escuro sem chorar quando está de mão dada com o pai. O escuro continua escuro, os barulhos continuam lá, mas a mão segura muda tudo. Ela não entende o caminho, não sabe o que vem depois — mas sabe quem está com ela. É exatamente assim que Deus trata o nosso medo.",
+          text: [
+            "O povo de Israel ouviu essa promessa em tempo de ameaça e incerteza. Deus não disse “não temas porque nada vai acontecer”. Ele disse: “não temas, porque eu sou contigo”. O antídoto de Deus para o medo não é uma explicação detalhada do futuro; é uma presença garantida no presente. Quem tem Deus por perto pode encarar o que, sozinho, não encararia.",
+            "Repare nas três promessas que vêm em seguida: “eu te fortaleço, e te ajudo, e te sustento”. Fortalecer é dar força por dentro. Ajudar é agir junto. Sustentar é segurar para não cair. Deus cuida das três frentes: do coração que treme, da tarefa que pesa e do passo que vacila. Nenhuma área da sua vida fica fora da mão dele.",
+            "O medo costuma gritar mais alto de manhã cedo, antes do dia começar, ou de madrugada, quando tudo fica quieto. Ele mostra o pior cenário como se fosse certeza. A Palavra responde com outra certeza, maior: “eu sou teu Deus”. Não é um Deus qualquer, distante e indiferente. É o seu Deus, que conhece o seu nome e a sua história.",
+            "Talvez hoje você precise entrar numa conversa difícil, enfrentar um resultado, começar algo novo ou simplesmente continuar firme numa situação que já dura muito. A força que você não tem, ele promete dar. O passo que você não alcança, ele sustenta. Você não precisa se sentir corajoso para obedecer; precisa apenas ir acompanhado.",
+            "Segure firme nessa mão e dê o passo de hoje. O medo pode até tentar acompanhar você na porta, mas ele não tem autoridade para decidir o seu dia. Quem decide é o Deus que vai contigo. E com ele, até o caminho que assustava vira testemunho."
+          ],
+          prayer: "Senhor, tira de mim o medo que me paralisa. Sustenta-me com a tua mão, fortalece o meu coração e dá-me coragem para obedecer e dar o passo de hoje. Eu creio que tu és comigo. Amém.",
           reflect: "Qual medo você precisa encarar hoje lembrando que Deus vai com você?",
           phrase: "O antídoto de Deus para o medo é a presença dEle: “eu sou contigo”." },
         { title: "Troque a inquietação pela oração", ref: "Filipenses 4:6",
           verse: "Não estejais inquietos por coisa alguma; antes as vossas petições sejam em tudo conhecidas diante de Deus pela oração e súplica, com ação de graças.",
-          text: "A ansiedade quer que você carregue sozinho o que só Deus pode resolver. A receita de Paulo é trocar a inquietação pela oração — e ainda agradecer no meio do caminho. Leve a Deus, pelo nome, aquilo que está tirando o seu sono.",
-          prayer: "Deus, entrego a ti o que me inquieta. Recebe a minha oração e enche o meu coração de gratidão e paz. Amém.",
+          reading: "Filipenses 4:4-7",
+          highlight: "Preocupação guardada pesa; preocupação orada vira paz.",
+          story: "Quem já carregou uma sacola pesada por muito tempo sabe: o peso não muda, mas o braço cansa, a mão marca e o corpo inteiro começa a doer. A preocupação é assim. Ela não resolve nada enquanto fica só na cabeça, mas vai cansando a alma, tirando o sono e roubando a alegria do dia. Deus não fez você para carregar esse peso sozinho.",
+          text: [
+            "Paulo escreveu essa carta preso, sem saber o que aconteceria com ele. Mesmo assim, ensinou a igreja a não andar inquieta por coisa alguma. Repare: “por coisa alguma” inclui as coisas grandes e as pequenas, as de hoje e as de amanhã. Não existe preocupação pequena demais para ser levada a Deus, nem grande demais para ele cuidar.",
+            "A receita de Paulo é uma troca: sai a inquietação, entra a oração. Ele fala de petições conhecidas diante de Deus — ou seja, pedidos claros, com nome e sobrenome. Deus já sabe de tudo, mas ele quer ouvir de você. Quando a preocupação vira oração, ela sai do campo da imaginação e entra nas mãos de quem pode resolver.",
+            "E há um ingrediente que muita gente esquece: “com ação de graças”. Agradecer no meio do caminho é declarar, antes da resposta, que Deus continua bom e fiel. A gratidão muda o olhar: em vez de só enxergar o que falta, você lembra o que Deus já fez. Quem agradece no processo não perde a fé esperando o resultado.",
+            "Logo depois, Paulo promete a paz de Deus, que excede todo o entendimento, guardando coração e mente. Essa paz não é ausência de problema; é uma guarda colocada na porta da alma. A notícia pode chegar, mas não entra para bagunçar tudo. Quem orou e agradeceu aprende a descansar mesmo sem ter todas as respostas.",
+            "Hoje, faça a troca de forma prática: pegue aquilo que está tirando o seu sono, fale com Deus pelo nome, agradeça pelo que ele já fez e deixe o peso aos pés dele. A ansiedade quer que você carregue sozinho o que só Deus pode resolver. A oração devolve o peso para as mãos certas."
+          ],
+          prayer: "Deus, entrego a ti o que me inquieta: tu conheces cada detalhe. Recebe a minha oração, enche o meu coração de gratidão e guarda a minha mente com a tua paz. Amém.",
           reflect: "Qual preocupação você vai trocar hoje por uma oração com nome e sobrenome?",
           phrase: "Ansiedade carregada sozinho pesa; entregue a Deus, vira paz." },
         { title: "Posso todas as coisas", ref: "Filipenses 4:13",
           verse: "Posso todas as coisas em Cristo que me fortalece.",
-          text: "Paulo escreveu isso preso, depois de aprender a viver na fartura e na escassez. Não é promessa de que tudo vai dar certo do seu jeito; é certeza de que, em Cristo, você aguenta o que vier. A força não vem de você: vem dele.",
-          prayer: "Jesus, fortalece-me para o dia de hoje. Que eu vença não na minha força, mas na tua. Amém.",
+          reading: "Filipenses 4:10-13",
+          highlight: "A força não vem de você: vem de Cristo.",
+          story: "Um aparelho desligado da tomada pode até ser bonito, mas não funciona. Ligado à fonte, ele cumpre o que foi feito para fazer. Muita gente vive tentando funcionar desligada de Cristo: força própria, plano próprio, cansaço garantido. Paulo descobriu o segredo da tomada certa — e escreveu sobre isso de dentro de uma prisão.",
+          text: [
+            "Esse versículo é muito citado, mas pouco lido no contexto. Paulo não estava falando de conquistar tudo o que quisesse; estava falando de aprender a viver contente em qualquer situação. Ele diz que aprendeu a passar necessidade e a ter abundância, a estar farto e a ter fome. O “todas as coisas” dele inclui os dias bons e os dias difíceis.",
+            "Isso muda tudo. A promessa não é que tudo vai dar certo do seu jeito, na sua hora e sem luta. A promessa é que, em Cristo, você aguenta o que vier sem perder a fé, a paz e a dignidade. Há dias em que vencer é avançar; há dias em que vencer é simplesmente não desistir. Cristo fortalece para os dois.",
+            "Repare também na fonte: “em Cristo que me fortalece”. Paulo não confiava na própria experiência, embora tivesse muita. A força dele era recebida, não fabricada. Quem tenta vencer só com a própria força uma hora quebra. Quem vive ligado a Cristo recebe força renovada para cada estação da vida.",
+            "Talvez o seu “todas as coisas” de hoje seja cuidar da casa com pouco, trabalhar com o corpo cansado, esperar uma resposta que demora ou manter a fé numa família que ainda não crê. Não despreze essas batalhas silenciosas. É nelas que Cristo mostra que a força dele se aperfeiçoa na nossa fraqueza.",
+            "Comece o dia ligado à fonte: ore, leia a Palavra e declare com fé que você pode, não porque é capaz de tudo, mas porque Cristo te fortalece. O dia pode ser pesado, mas você não vai enfrentá-lo desligado. Em Cristo, até a escassez vira escola e a prisão vira púlpito."
+          ],
+          prayer: "Jesus, fortalece-me para o dia de hoje. Que eu vença não na minha força, mas na tua. Ensina-me a estar contente em toda situação e a permanecer ligado a ti. Amém.",
           reflect: "Em qual área você tem tentado vencer só com a sua força?",
           phrase: "Em Cristo, você aguenta o que vier — a força vem dEle." },
         { title: "Esforça-te e tem bom ânimo", ref: "Josué 1:9",
           verse: "Não to mandei eu? Esforça-te, e tem bom ânimo; não temas, nem te espantes; porque o Senhor teu Deus é contigo, por onde quer que andares.",
-          text: "Josué tinha uma missão maior que ele e um povo inteiro para conduzir. Deus não diminuiu o desafio; garantiu a companhia. Se a tarefa de hoje parece grande demais, lembre: quem te chamou vai contigo por onde você andar.",
-          prayer: "Senhor, dá-me bom ânimo para não recuar. Vai comigo em cada passo deste dia. Amém.",
+          reading: "Josué 1:1-9",
+          highlight: "Deus não diminui o desafio; Ele garante a companhia.",
+          story: "Josué tinha acabado de perder Moisés, o maior líder que Israel conheceu. De repente, a responsabilidade de conduzir um povo inteiro caiu sobre os ombros dele. Qualquer um tremeria. Foi nesse momento — não depois de tudo resolvido — que Deus falou com ele. A palavra de ânimo de Deus costuma chegar justamente na hora em que a tarefa parece grande demais.",
+          text: [
+            "Deus repetiu a Josué várias vezes a mesma ordem: “esforça-te e tem bom ânimo”. Isso mostra que ânimo não é sentimento que a gente espera chegar; é decisão que a gente toma ouvindo a voz de Deus. Josué não precisava se sentir pronto. Precisava crer em quem o chamou e dar o primeiro passo em obediência.",
+            "Repare que Deus não diminuiu o desafio para animar Josué. Ele não disse que seria fácil, nem que não haveria gigantes na terra. O que Deus garantiu foi a companhia: “o Senhor teu Deus é contigo, por onde quer que andares”. A presença de Deus não elimina a batalha, mas muda o resultado dela — e muda o coração de quem luta.",
+            "Muita gente adia a obediência esperando se sentir capaz: “quando eu tiver mais experiência, mais dinheiro, mais coragem, eu começo”. Josué começou tremendo mesmo. O rio Jordão só se abriu quando os pés dos sacerdotes tocaram a água. Há milagres que só aparecem depois do passo de fé, nunca antes.",
+            "Talvez a sua missão de hoje pareça grande: sustentar a família, liderar em casa, assumir um compromisso na igreja, começar um trabalho, cuidar de alguém. Não se compare com quem veio antes nem com quem está ao lado. O Deus que chamou você conhece a sua medida e vai contigo por onde você andar.",
+            "Então levante a cabeça, respire fundo e esforce-se com bom ânimo. Faça a sua parte com excelência e deixe a parte impossível com Deus. Quem foi chamado por ele não caminha sozinho — e a história de Josué prova que o tremor do começo pode terminar em conquista."
+          ],
+          prayer: "Senhor, dá-me bom ânimo para não recuar diante do desafio. Vai comigo em cada passo deste dia e fortalece as minhas mãos para a tarefa que me confiaste. Amém.",
           reflect: "Qual tarefa grande você está adiando por se achar pequeno demais?",
           phrase: "Deus não diminui o desafio; Ele garante a companhia." },
         { title: "Luz para o caminho", ref: "Salmos 119:105",
           verse: "Lâmpada para os meus pés é tua palavra, e luz para o meu caminho.",
-          text: "A Palavra de Deus nem sempre mostra a estrada inteira; mostra o próximo passo — e isso basta para não tropeçar. Quem lê a Bíblia todo dia não anda no escuro. Abra a Palavra hoje e deixe ela iluminar a decisão que você precisa tomar.",
-          prayer: "Pai, ilumina os meus passos com a tua Palavra. Mostra-me o caminho e guarda-me de tropeçar. Amém.",
+          reading: "Salmos 119:97-105",
+          highlight: "A Palavra mostra o próximo passo — e isso basta.",
+          story: "Quem já andou numa estrada escura com uma lanterna na mão sabe: a luz não ilumina a viagem inteira, ilumina alguns metros à frente. Mas é o suficiente para não cair no buraco e continuar andando. A cada passo, a luz avança junto. Deus trata a nossa vida do mesmo jeito: ele raramente mostra tudo de uma vez, mas sempre mostra o próximo passo.",
+          text: [
+            "O salmista compara a Palavra a uma lâmpada para os pés e luz para o caminho. Lâmpada para os pés fala do passo imediato, da decisão de hoje. Luz para o caminho fala da direção geral da vida. A Bíblia cuida das duas coisas: orienta o presente e aponta o destino. Quem lê a Palavra todo dia não anda no escuro, mesmo sem saber todos os detalhes do amanhã.",
+            "Muita gente quer que Deus mostre o mapa inteiro antes de obedecer: quer saber o fim da história para então dar o primeiro passo. Mas Deus trabalha com lâmpada, não com holofote. Ele mostra o suficiente para você confiar e andar. A fé cresce justamente nesse andar: cada passo obedecido revela um pouco mais do caminho.",
+            "Sem a Palavra, a gente tropeça nas mesmas pedras: decisões no impulso, palavras sem pensar, caminhos que parecem bons e terminam mal. Com a Palavra, o coração ganha critério. Antes de responder, de comprar, de aceitar ou de recusar, a luz acende e mostra onde pisar.",
+            "Por isso, leitura bíblica não é obrigação religiosa; é proteção diária. Cinco minutos de Palavra pela manhã podem livrar você de um arrependimento de meses. O salmista guardava a Palavra no coração para não pecar contra Deus. Quem carrega a lâmpada acesa enxerga o buraco antes de cair nele.",
+            "Hoje, abra a Bíblia antes de abrir o celular. Leia com calma, ore sobre o que leu e obedeça ao passo que a luz mostrou. Não se preocupe em enxergar a estrada inteira. Com a lâmpada de Deus nos pés, o próximo passo está garantido — e amanhã haverá luz nova."
+          ],
+          prayer: "Pai, ilumina os meus passos com a tua Palavra. Mostra-me o próximo passo, guarda-me de tropeçar e dá-me um coração obediente ao que eu ler. Amém.",
           reflect: "Qual é o próximo passo que a Palavra já iluminou para você?",
           phrase: "A Palavra nem sempre mostra a estrada toda, mas mostra o próximo passo." },
         { title: "Confia de todo o coração", ref: "Provérbios 3:5",
           verse: "Confia no Senhor de todo o teu coração, e não te estribes no teu próprio entendimento.",
-          text: "O nosso entendimento enxerga um pedaço; Deus enxerga o todo. Confiar de todo o coração é parar de apoiar a vida só no que a gente entende. Entregue a Deus aquela situação que não faz sentido para você — faz sentido para ele.",
-          prayer: "Senhor, eu confio em ti de todo o coração. Guia-me mesmo quando eu não entendo o caminho. Amém.",
+          reading: "Provérbios 3:1-8",
+          highlight: "Você enxerga um pedaço; Deus enxerga o todo.",
+          story: "Quem olha um bordado pelo avesso só vê fios cruzados, nós e cores misturadas. Parece bagunça. Mas do lado certo, aparece o desenho inteiro, bonito e com sentido. A nossa vida, vista só pelos nossos olhos, muitas vezes parece o avesso do bordado. Deus, que trabalha do lado certo, enxerga o desenho completo — inclusive as partes que hoje não fazem sentido para nós.",
+          text: [
+            "Salomão ensina a confiar no Senhor “de todo o teu coração”. Não é confiança pela metade, com um pé na fé e outro no plano B. É entrega inteira. E logo em seguida ele avisa: “não te estribes no teu próprio entendimento”. Estribar é apoiar o peso. Muita gente apoia a vida inteira só no que entende — e o entendimento humano é curto, muda com o humor e enxerga só um pedaço.",
+            "Confiar de todo o coração não é deixar de pensar. Deus nos deu inteligência para usar. O problema é quando o nosso entendimento vira o juiz final e a Palavra de Deus vira só uma opinião. Há momentos em que obedecer a Deus parece não fazer sentido para a lógica, mas faz todo o sentido para a eternidade.",
+            "O versículo seguinte completa: “Reconhece-o em todos os teus caminhos, e ele endireitará as tuas veredas”. Reconhecer a Deus em todos os caminhos é incluí-lo nas decisões pequenas e grandes: no trabalho, no dinheiro, na família, nos planos. Quem inclui Deus no caminho recebe dele a direção que sozinho não acharia.",
+            "Talvez hoje exista uma situação que não fecha na sua cabeça: uma demora, uma perda, uma porta que não abriu. Em vez de forçar o entendimento, descanse na confiança. O Deus que enxerga o desenho inteiro sabe por que esse fio passa por aqui. Um dia, do lado certo, você vai entender — e agradecer.",
+            "Entregue a Deus, de todo o coração, aquilo que você não controla. Faça a sua parte com sabedoria, ore antes de decidir e siga a direção dele mesmo sem ver o todo. Caminho endireitado por Deus vale mais do que atalho escolhido sozinho."
+          ],
+          prayer: "Senhor, eu confio em ti de todo o coração. Guia-me mesmo quando eu não entendo o caminho, e endireita as minhas veredas segundo a tua vontade. Amém.",
           reflect: "Em que situação você precisa parar de se apoiar só no seu entendimento?",
           phrase: "Você enxerga um pedaço; Deus enxerga o todo." },
         { title: "Vinde a mim, cansados", ref: "Mateus 11:28",
           verse: "Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.",
-          text: "Jesus não chamou os fortes; chamou os cansados. Se o peso da semana, da casa ou do trabalho está maior que as suas forças, o convite continua de pé. Alívio não é fugir da vida: é descansar em quem carrega o peso com você.",
-          prayer: "Jesus, estou cansado e venho a ti. Alivia o meu coração e renova as minhas forças. Amém.",
+          reading: "Mateus 11:25-30",
+          highlight: "Jesus não chamou os fortes; chamou os cansados.",
+          story: "No fim de um dia longo, quem trabalha em pé, cuida da casa, resolve problema dos outros e ainda sorri, sabe o que é chegar em casa com o corpo pedindo descanso e a alma mais cansada ainda. Há um cansaço que o sono não cura: é o peso de carregar tudo sozinho, por muito tempo, sem ninguém perceber. Foi para esse cansaço que Jesus fez o convite mais doce da Bíblia.",
+          text: [
+            "Jesus não disse “vinde a mim, os fortes, os que dão conta de tudo”. Ele chamou os cansados e oprimidos. Isso significa que você não precisa se arrumar por dentro para se achegar a ele. Pode vir do jeito que está: cansado, chorando, sem forças e sem respostas. O convite não tem pré-requisito; tem destinatário certo — quem está no limite.",
+            "A promessa dele é alívio: “eu vos aliviarei”. Alívio não é fugir da vida nem abandonar as responsabilidades. É descansar em quem carrega o peso com você. Jesus continua falando de um jugo suave e um fardo leve. O jugo dele não esmaga; ele anda ao lado, no mesmo passo, dividindo a carga que sozinho você não aguentaria.",
+            "Muita gente confunde fé com aguentar calado até quebrar. Mas Jesus ensina o contrário: quem está cansado deve vir, não se esconder. Na presença dele, a alma respira, o coração desacelera e a força volta aos poucos. Descanso em Deus não é preguiça; é confiança de quem sabe que o mundo não depende só das suas mãos.",
+            "Talvez o seu cansaço tenha nome: uma luta na família, um trabalho pesado, uma enfermidade, uma espera longa ou uma culpa antiga. Jesus conhece cada um desses pesos e não se assusta com nenhum. Ele não vai te cobrar desempenho; vai te oferecer colo, direção e renovação para continuar.",
+            "Hoje, aceite o convite sem adiar. Separe um momento, fale com Jesus com sinceridade, entregue o peso pelo nome e receba o alívio dele. Depois levante-se e siga — não mais sozinho, mas de jugo compartilhado com o Mestre. Quem descansa em Jesus volta para a luta com a alma leve."
+          ],
+          prayer: "Jesus, estou cansado e venho a ti do jeito que estou. Alivia o meu coração, renova as minhas forças e ensina-me a descansar em ti sem culpa. Amém.",
           reflect: "Que peso você está carregando sozinho e precisa entregar a Jesus hoje?",
           phrase: "Jesus não chamou os fortes; chamou os cansados." },
         { title: "A paz que o mundo não dá", ref: "João 14:27",
           verse: "Deixo-vos a paz, a minha paz vos dou; não vo-la dou como o mundo a dá. Não se turbe o vosso coração, nem se atemorize.",
-          text: "A paz do mundo depende de tudo estar resolvido; a paz de Jesus permanece no meio da tempestade. Ele a deixou como herança para os discípulos — e para você. Receba essa paz hoje, antes de qualquer notícia chegar.",
-          prayer: "Senhor Jesus, enche o meu coração da tua paz. Que nada turbe a minha confiança em ti. Amém.",
+          reading: "João 14:23-27",
+          highlight: "A paz de Jesus permanece no meio da tempestade.",
+          story: "Jesus falou essas palavras na véspera da cruz, sabendo exatamente o que viria: traição, prisão, sofrimento e morte. Mesmo assim, ele falou de paz. Não era a paz de quem não tem problemas; era a paz de quem sabe em quem confia. Se Jesus pôde deixar paz naquela noite, ele pode deixar paz na sua noite também.",
+          text: [
+            "A paz do mundo depende de tudo estar resolvido: conta paga, exame bom, família em ordem, notícia favorável. Quando algo sai do lugar, essa paz some. A paz de Jesus é diferente: ela permanece no meio da tempestade, porque não nasce das circunstâncias, nasce da presença dele. É herança deixada aos discípulos — e continua valendo para você.",
+            "Repare no verbo: “deixo-vos a paz, a minha paz vos dou”. Paz, aqui, é presente, não conquista. Você não precisa fabricar calma na força do pensamento positivo. Precisa receber o que Jesus já deixou. Muita ansiedade vem de tentar produzir por dentro o que só se recebe de Deus, em oração e confiança.",
+            "Jesus completa: “Não se turbe o vosso coração, nem se atemorize”. Coração turbado é coração agitado, como água mexida que fica turva. A palavra dele acalma a água. Quando a mente começar a girar em torno do pior cenário, volte a esse versículo e declare: a paz de Jesus guarda o meu coração.",
+            "Isso não significa fingir que está tudo bem. Os discípulos enfrentaram dias difíceis depois daquela noite, mas enfrentaram com uma paz que o mundo não entendia. A paz de Cristo não tira você da luta; ela tira a luta de dentro de você. Por fora pode haver vento; por dentro, há âncora.",
+            "Receba essa paz hoje, antes de qualquer notícia chegar. Comece o dia declarando a promessa, orando com gratidão e entregando a Deus o que você não controla. Quem guarda o coração na paz de Jesus atravessa o dia firme, mesmo quando o dia não coopera."
+          ],
+          prayer: "Senhor Jesus, enche o meu coração da tua paz, aquela que o mundo não pode dar nem tirar. Que nada turbe a minha confiança em ti neste dia. Amém.",
           reflect: "O que tem roubado a sua paz antes mesmo de o dia começar?",
           phrase: "A paz de Jesus permanece mesmo no meio da tempestade." },
         { title: "Tudo contribui para o bem", ref: "Romanos 8:28",
           verse: "E sabemos que todas as coisas contribuem juntamente para o bem daqueles que amam a Deus, daqueles que são chamados segundo o seu propósito.",
-          text: "Nem tudo o que acontece é bom, mas Deus faz tudo cooperar para o bem de quem o ama. A dor de hoje pode virar testemunho amanhã. Não desista no meio do processo: o Autor ainda está escrevendo a sua história.",
-          prayer: "Pai, ajuda-me a confiar no teu propósito mesmo sem entender. Transforma em bem o que hoje me faz chorar. Amém.",
+          reading: "Romanos 8:28-39",
+          highlight: "Deus faz tudo cooperar para o bem de quem O ama.",
+          story: "José foi vendido pelos irmãos, acusado injustamente e esquecido na prisão. Se a história parasse ali, seria só tragédia. Mas anos depois, no palácio, ele pôde dizer aos irmãos que Deus transformou em bem aquilo que eles intentaram para o mal. José não entendeu o processo enquanto vivia; entendeu olhando para trás. Muita coisa na nossa vida só faz sentido depois.",
+          text: [
+            "Paulo não diz que todas as coisas são boas. Doença não é boa, perda não é boa, injustiça não é boa. O que ele diz é que Deus faz todas as coisas contribuírem juntamente para o bem. É Deus trabalhando nos bastidores, juntando peças que, sozinhas, parecem não combinar, até formar um propósito maior do que a dor do momento.",
+            "Repare para quem é a promessa: “daqueles que amam a Deus, daqueles que são chamados segundo o seu propósito”. Não é uma frase mágica para qualquer situação; é certeza para quem vive em aliança com Deus. Quem ama a Deus pode olhar para a luta e dizer: isso não é o fim, Deus ainda está escrevendo.",
+            "A dor de hoje pode virar testemunho amanhã. A porta que fechou pode ter livrado você de um caminho pior. A espera que parece castigo pode ser preparação. Nem sempre a gente percebe na hora, mas o Autor da história não perdeu o controle de nenhuma página, nem das páginas que a gente queria arrancar.",
+            "Isso não é convite para cruzar os braços. José trabalhou fielmente na casa de Potifar e na prisão, mesmo sem entender. Confiar no propósito de Deus é continuar fazendo o bem, orando e obedecendo enquanto a resposta não vem. O processo não é tempo perdido; é o lugar onde Deus forma o caráter que o propósito exige.",
+            "Não desista no meio do processo. Entregue a Deus a dor que hoje não faz sentido e continue amando, crendo e servindo. Um dia você vai olhar para trás, como José, e perceber que até o que te fez chorar cooperou para o bem que Deus preparou."
+          ],
+          prayer: "Pai, ajuda-me a confiar no teu propósito mesmo sem entender o processo. Transforma em bem o que hoje me faz chorar e sustenta a minha fé até o testemunho chegar. Amém.",
           reflect: "Que dor de hoje você consegue entregar a Deus como parte do processo?",
           phrase: "Nem tudo é bom, mas Deus faz tudo cooperar para o bem." },
         { title: "Entrega o teu caminho", ref: "Salmos 37:5",
           verse: "Entrega o teu caminho ao Senhor; confia nele, e ele o fará.",
-          text: "Entregar não é largar de qualquer jeito; é colocar nas mãos certas. Muita gente ora, mas continua segurando o volante. Hoje, solte o que você não controla e confie: ele o fará — no tempo dele, do jeito dele.",
-          prayer: "Senhor, entrego o meu caminho a ti. Faz a tua vontade na minha vida e na minha família. Amém.",
+          reading: "Salmos 37:1-7",
+          highlight: "Entregar é colocar nas mãos certas: Ele o fará.",
+          story: "Quem entrega uma encomenda nos Correios não vai junto com o pacote até o destino. A pessoa confia, pega o comprovante e volta para casa. Se ficasse tentando acompanhar cada parada do caminhão, viveria ansiosa. Com Deus é parecido: muita gente ora entregando, mas continua tentando controlar cada parada do caminho — e vive cansada por isso.",
+          text: [
+            "Entregar, no salmo, não é largar de qualquer jeito nem desistir da responsabilidade. É colocar o caminho nas mãos certas. Davi junta três atitudes: entrega, confiança e descanso. Quem entrega de verdade confia; quem confia de verdade consegue descansar enquanto Deus trabalha. Ansiedade constante, muitas vezes, é sinal de entrega pela metade.",
+            "Muita gente ora, mas continua segurando o volante: ora pela família, mas quer controlar cada pessoa; ora pelo futuro, mas não aceita nenhum caminho diferente do que imaginou. Deus não disputa o volante com ninguém. Ele espera a entrega sincera para então agir do jeito dele, no tempo dele, que é sempre melhor que o nosso.",
+            "A promessa é curta e poderosa: “ele o fará”. Não diz “talvez”, nem “se der”. Deus se compromete a agir em favor de quem entrega e confia. Talvez não seja do jeito que você desenhou, mas será do jeito que você precisa. O “ele o fará” de Deus já sustentou muita gente em noites de espera.",
+            "O salmo ainda ensina a não se irritar com quem prospera fazendo o mal e a descansar no Senhor esperando nele. Comparação rouba a paz de quem entregou o caminho. Cada um tem o seu tempo no relógio de Deus. O seu caminho, entregue a ele, não está atrasado; está sendo cuidado.",
+            "Hoje, solte o que você não controla: nomeie diante de Deus, entregue com fé e faça a sua parte com fidelidade. Depois, descanse. Quem entregou o caminho ao Senhor pode dormir em paz, porque o Motorista é confiável e o destino está guardado."
+          ],
+          prayer: "Senhor, entrego o meu caminho a ti: minha vida, minha família e meu futuro. Faz a tua vontade e ensina-me a descansar enquanto tu trabalhas. Amém.",
           reflect: "O que você ora, mas continua segurando o volante?",
           phrase: "Entregar é colocar nas mãos certas: Ele o fará." },
         { title: "Forças renovadas", ref: "Isaías 40:31",
           verse: "Mas os que esperam no Senhor renovarão as forças, subirão com asas como águias; correrão, e não se cansarão; caminharão, e não se fatigarão.",
-          text: "Esperar em Deus não é ficar parado; é confiar enquanto ele trabalha. Quem espera no Senhor não fica mais fraco com o tempo — fica mais forte. Se você está no limite, a renovação vem de cima, não de dentro de você.",
-          prayer: "Deus, renova as minhas forças hoje. Levanta-me como a águia acima do cansaço e do desânimo. Amém.",
+          reading: "Isaías 40:28-31",
+          highlight: "Quem espera no Senhor renova as forças, não perde.",
+          story: "A águia não bate as asas sem parar para voar alto; ela encontra as correntes de ar quente e sobe planando, economizando força. Quem só bate asa cansa rápido. Na vida espiritual é parecido: quem tenta vencer só no esforço próprio se esgota, mas quem espera no Senhor aprende a subir sustentado por uma força que não é dele.",
+          text: [
+            "Isaías escreveu para um povo cansado, que se sentia esquecido por Deus no exílio. A resposta do profeta é lembrar quem Deus é: o Criador que não se cansa nem se fatiga, e que dá força ao cansado. Antes de falar da nossa força, a Palavra fala da força dele. A renovação começa quando a gente para de olhar só para o próprio limite.",
+            "Esperar no Senhor não é ficar parado de braços cruzados. É confiar enquanto ele trabalha, continuar obedecendo enquanto a resposta demora e não tomar atalhos que comprometem a fé. Esperar é uma postura ativa do coração: quem espera em Deus não desiste, não se desespera e não negocia os princípios por pressa.",
+            "A promessa é de renovação, não só de sobrevivência: “renovarão as forças”. Deus não quer apenas que você aguente o dia; quer devolver vigor, ânimo e visão. Como a águia, você vai enxergar a situação de cima, com perspectiva, em vez de só enxergar o problema de perto, onde tudo parece maior.",
+            "Repare na ordem do versículo: subir como águia, correr sem cansar e caminhar sem fatigar. Há dias de voo alto, dias de corrida e dias de caminhada comum. Deus sustenta nos três. A maior parte da vida é caminhada: rotina, trabalho, casa, igreja. É justamente aí, no comum, que a força renovada mais aparece.",
+            "Se você está no limite, não tome decisões no cansaço. Pare, ore, descanse em Deus e espere nele. A renovação vem de cima, não de dentro de você. Quem espera no Senhor descobre que o tempo de espera não enfraquece: fortalece para o voo que vem depois."
+          ],
+          prayer: "Deus, renova as minhas forças hoje. Levanta-me como a águia acima do cansaço e do desânimo, e sustenta-me na caminhada comum deste dia. Amém.",
           reflect: "Onde você está no limite e precisa esperar no Senhor, em vez de desistir?",
           phrase: "Quem espera no Senhor não enfraquece com o tempo: renova as forças." },
         { title: "Misericórdias novas cada manhã", ref: "Lamentações 3:23",
           verse: "Novas são cada manhã; grande é a tua fidelidade.",
-          text: "Jeremias escreveu isso no meio da ruína, não no meio da festa. Mesmo assim, ele enxergou: cada manhã traz misericórdia nova. O erro de ontem não cancela a graça de hoje. Comece este dia de novo, porque Deus já começou.",
-          prayer: "Pai, obrigado pela misericórdia nova desta manhã. Grande é a tua fidelidade sobre a minha vida. Amém.",
+          reading: "Lamentações 3:19-26",
+          highlight: "O erro de ontem não cancela a graça de hoje.",
+          story: "Jeremias escreveu essas palavras no meio da ruína de Jerusalém, vendo a cidade destruída e o povo sofrendo. Não era manhã de festa; era manhã de choro. Mesmo assim, ele conseguiu enxergar algo que a dor tentava esconder: a misericórdia de Deus tinha se renovado outra vez. Se Jeremias viu graça naquela manhã, há graça para a sua manhã também.",
+          text: [
+            "O profeta diz que ele traz à memória aquilo que lhe dá esperança. Ou seja: esperança, muitas vezes, é decisão de lembrar. Jeremias escolheu lembrar que as misericórdias do Senhor são a causa de não sermos consumidos. Quem só lembra da dor afunda; quem lembra da fidelidade de Deus encontra chão para ficar de pé.",
+            "“Novas são cada manhã” significa que Deus não recicla graça velha nem trabalha com estoque vencido. A misericórdia de hoje foi preparada para os desafios de hoje. O erro de ontem, confessado e abandonado, não cancela a graça desta manhã. Deus não amanhece de mau humor com quem se arrepende; ele amanhece fiel.",
+            "Grande é a tua fidelidade: a fidelidade de Deus não depende do nosso desempenho. Há dias em que a gente acerta e dias em que tropeça, mas Deus permanece o mesmo. É essa constância que sustenta a fé quando os sentimentos oscilam. Você pode confiar hoje porque ele foi fiel ontem — e será fiel amanhã.",
+            "Talvez você tenha acordado com o peso de ontem: uma palavra que não devia ter dito, uma decisão errada, uma luta que continua. O Pai te recebe nesta manhã com misericórdia nova, não com a conta antiga. Receba o perdão, aprenda a lição e comece de novo, porque Deus já começou um dia novo para você.",
+            "Antes de sair, agradeça pela manhã e declare a fidelidade de Deus sobre a sua casa. Quem começa o dia lembrando da misericórdia caminha com esperança, mesmo que o cenário ainda não tenha mudado. A manhã de Deus sempre traz algo novo para quem espera nele."
+          ],
+          prayer: "Pai, obrigado pela misericórdia nova desta manhã. Grande é a tua fidelidade sobre a minha vida e a minha família. Ajuda-me a começar de novo, com esperança. Amém.",
           reflect: "O que do ontem você precisa deixar para trás para começar de novo hoje?",
           phrase: "O erro de ontem não cancela a misericórdia nova de hoje." },
         { title: "O socorro vem do Senhor", ref: "Salmos 121:2",
           verse: "O meu socorro vem do Senhor que fez o céu e a terra.",
-          text: "Quem fez o céu e a terra não fica sem recursos para socorrer você. O salmista levantou os olhos dos montes para o Criador. Levante os olhos também: o seu socorro tem endereço, e é o trono de Deus.",
-          prayer: "Senhor, o meu socorro vem de ti. Guarda a minha entrada e a minha saída neste dia. Amém.",
+          reading: "Salmos 121",
+          highlight: "O seu socorro tem endereço: vem do Senhor.",
+          story: "Os peregrinos que subiam para Jerusalém cantavam esse salmo olhando para os montes, onde havia perigos e também altares de ídolos. A pergunta do salmista é: “de onde me virá o socorro?” E a resposta dele aponta para cima dos montes, para o Criador de tudo. Quem levanta os olhos para o lugar certo encontra socorro de verdade.",
+          text: [
+            "Quem fez o céu e a terra não fica sem recursos para socorrer você. O Deus que sustenta o universo com a palavra do seu poder não está limitado pelo tamanho do seu problema. Às vezes a gente mede Deus pelo tamanho da luta; o salmo ensina o contrário: meça a luta pelo tamanho de Deus — e ela fica pequena.",
+            "O salmo inteiro é uma declaração de guarda: Deus não dorme, não cochila, guarda a entrada e a saída, protege do sol de dia e da lua de noite. É cuidado em tempo integral. Você pode dormir porque ele não dorme. Pode sair de casa porque ele guarda o caminho. Pode voltar porque ele guarda a chegada.",
+            "Muita gente procura socorro em todo lugar menos em Deus: corre para pessoas, para o dinheiro, para soluções rápidas que depois cobram caro. Pessoas podem ajudar, e Deus usa pessoas, mas a fonte do socorro é o Senhor. Quando a fonte está certa, a ajuda chega do jeito certo, sem amarrar a alma.",
+            "Levantar os olhos é uma atitude de fé. Quem só olha para o problema enxerga montanha; quem levanta os olhos enxerga o Criador das montanhas. A oração muda o ângulo da visão. Antes de decidir no desespero, levante os olhos, lembre quem fez o céu e a terra e peça o socorro dele.",
+            "Hoje, declare sobre a sua casa: o meu socorro vem do Senhor. Saia para o trabalho, para a escola e para os compromissos debaixo dessa guarda. O Deus que fez tudo não vai te deixar sem socorro justamente agora."
+          ],
+          prayer: "Senhor, o meu socorro vem de ti, que fizeste o céu e a terra. Guarda a minha entrada e a minha saída neste dia, e guarda também a minha família. Amém.",
           reflect: "Para onde você tem olhado em busca de socorro?",
           phrase: "O seu socorro tem endereço: vem do Senhor, que fez o céu e a terra." },
         { title: "Lança sobre ele a ansiedade", ref: "1 Pedro 5:7",
           verse: "Lançando sobre ele toda a vossa ansiedade, porque ele tem cuidado de vós.",
-          text: "Ansiedade guardada vira peso; ansiedade lançada vira oração. Pedro manda lançar — não carregar, não esconder. E dá o motivo: ele tem cuidado de vós. Você é cuidado por Deus, não esquecido por ele.",
-          prayer: "Deus, lanço sobre ti toda a minha ansiedade. Obrigado porque tens cuidado de mim. Amém.",
+          reading: "1 Pedro 5:5-11",
+          highlight: "Você é cuidado por Deus, não esquecido por Ele.",
+          story: "Pedro sabia o que era ansiedade: ele negou Jesus, chorou amargamente e carregou culpa. Depois, restaurado pelo Mestre, ele escreveu a cristãos perseguidos ensinando o que aprendeu na prática. Quem já foi cuidado por Deus no pior momento pode ensinar os outros a lançar a ansiedade sobre ele.",
+          text: [
+            "O verbo é forte: lançar. Não é guardar, não é esconder, não é carregar com um sorriso forçado. Lançar é jogar para longe, com decisão, como quem se livra de um peso que não é seu. Ansiedade guardada vira peso no corpo e na alma; ansiedade lançada vira oração e descanso.",
+            "Pedro manda lançar “toda” a ansiedade. Não só a parte que parece espiritual, não só a que a gente tem coragem de contar. Toda: a da conta, a da saúde, a dos filhos, a do futuro, a que nem nome tem. Deus não recebe só pedidos bonitos; ele recebe o coração inteiro, do jeito que está.",
+            "E ele dá o motivo: “porque ele tem cuidado de vós”. A ansiedade mente dizendo que ninguém se importa e que tudo depende de você. A Palavra responde que há um Deus cuidando de você pessoalmente. Você não é um número para Deus; é filho, é filha, conhecido pelo nome e guardado com carinho.",
+            "Logo antes, Pedro ensina humildade: humilhai-vos debaixo da poderosa mão de Deus. Lançar a ansiedade é um ato de humildade, porque reconhece que a gente não dá conta sozinho. Orgulho carrega até quebrar; humildade entrega e descansa. Deus resiste ao soberbo, mas dá graça ao humilde — inclusive graça para descansar.",
+            "Faça isso agora, de forma prática: feche os olhos, nomeie cada ansiedade e lance sobre Deus em oração, uma por uma. Depois, levante-se leve e faça a sua parte do dia. Quem lançou o peso sobre Deus não precisa pegá-lo de volta a cada hora."
+          ],
+          prayer: "Deus, lanço sobre ti toda a minha ansiedade, cada preocupação pelo nome. Obrigado porque tens cuidado de mim e da minha casa. Guarda o meu coração em paz. Amém.",
           reflect: "Qual ansiedade você vai lançar sobre Deus agora, em oração?",
           phrase: "Ansiedade lançada vira oração, porque Ele tem cuidado de você." },
         { title: "Peça sabedoria", ref: "Tiago 1:5",
           verse: "E, se algum de vós tem falta de sabedoria, peça-a a Deus, que a todos dá liberalmente, e o não lança em rosto, e ser-lhe-á dada.",
-          text: "Deus não humilha quem pede sabedoria; ele dá liberalmente, sem jogar na cara. Antes de decidir no impulso, peça direção. Uma oração curta e sincera pode livrar você de um arrependimento longo.",
-          prayer: "Senhor, dá-me sabedoria para as decisões de hoje. Guia as minhas palavras e os meus passos. Amém.",
+          reading: "Tiago 1:2-8",
+          highlight: "Uma oração curta pode livrar de um arrependimento longo.",
+          story: "Salomão, ao assumir o trono jovem e inexperiente, poderia ter pedido riqueza, fama ou vitória sobre os inimigos. Ele pediu sabedoria para governar o povo. Deus se agradou tanto do pedido que deu sabedoria e ainda acrescentou o resto. Quem pede a coisa certa recebe mais do que pediu.",
+          text: [
+            "Tiago escreve para cristãos em provação, que precisavam decidir bem no meio da pressão. A primeira orientação dele não é “seja forte”, é “peça sabedoria”. Muita provação fica maior porque a gente decide no impulso, fala sem pensar ou age pela emoção do momento. Sabedoria é o freio e a direção ao mesmo tempo.",
+            "Repare como Deus dá: liberalmente, ou seja, com generosidade, sem mesquinharia. E “não lança em rosto”: Deus não humilha quem pede, não joga na cara os erros passados, não diz “de novo você?”. Quem tem vergonha de pedir a Deus por causa do passado precisa ouvir isso: o Pai dá sabedoria sem constranger o filho.",
+            "Sabedoria não é só conhecimento; é saber aplicar a verdade na hora certa, do jeito certo, com a palavra certa. Há gente que sabe muito e decide mal. A sabedoria que vem de Deus enxerga consequências, guarda a língua, escolhe o momento e protege a família de decisões apressadas.",
+            "Tiago também ensina a pedir com fé, sem duvidar, sem ficar dividido entre confiar e desconfiar. Quem pede e já sai decidindo do próprio jeito não deu espaço para Deus responder. Pedir sabedoria inclui disposição para obedecer à direção recebida, mesmo que ela seja diferente do plano inicial.",
+            "Antes da decisão de hoje — uma compra, uma conversa, uma resposta, um compromisso — pare e peça sabedoria em oração. Uma oração curta e sincera pode livrar você de um arrependimento longo. Deus prometeu dar; peça com fé e caminhe com direção."
+          ],
+          prayer: "Senhor, dá-me sabedoria para as decisões de hoje. Guia as minhas palavras, os meus passos e o meu coração, e livra-me de decidir no impulso. Amém.",
           reflect: "Qual decisão de hoje precisa de sabedoria pedida em oração antes do impulso?",
           phrase: "Deus dá sabedoria liberalmente, sem jogar nada na sua cara." },
         { title: "Coração puro", ref: "Salmos 51:10",
           verse: "Cria em mim, ó Deus, um coração puro, e renova em mim um espírito reto.",
-          text: "Davi não pediu só perdão; pediu um coração novo. Deus não conserta só o comportamento: ele transforma por dentro. Se algo em você precisa mudar, peça a Deus que crie — ele é especialista em fazer novo.",
-          prayer: "Ó Deus, cria em mim um coração puro. Renova o meu espírito e afasta-me do que te entristece. Amém.",
+          reading: "Salmos 51:1-12",
+          highlight: "Deus não conserta só o comportamento: cria coração novo.",
+          story: "Davi era o homem segundo o coração de Deus, mas caiu feio: adultério, mentira e morte entraram na história dele. Quando o profeta Natã o confrontou, Davi não arrumou desculpas; ele se quebrantou. O Salmo 51 é a oração de um rei arrependido. Se Deus restaurou Davi, há restauração para quem se arrepende de verdade.",
+          text: [
+            "Davi não pediu só perdão; pediu um coração novo. Ele entendeu que o problema não era só o que ele fez, era o que ele tinha se tornado por dentro. Muita gente quer que Deus limpe a consequência, mas não quer que ele mexa na raiz. Davi pediu a obra completa: coração puro e espírito reto, renovados por Deus.",
+            "A palavra “cria” é a mesma usada na criação do mundo. Davi sabia que só o Criador pode fazer coração novo; esforço humano sozinho só maquia o velho. Deus não conserta só o comportamento por fora; ele transforma por dentro, nos desejos, nos pensamentos e nas intenções que ninguém vê.",
+            "Um coração puro não é coração perfeito sem luta; é coração limpo pela graça, que volta rápido para Deus quando tropeça. A pureza que Deus cria produz alegria da salvação, vontade de obedecer e até desejo de ensinar outros a voltarem para Deus, como Davi promete no mesmo salmo.",
+            "Talvez haja algo em você que precisa mudar na raiz: um hábito escondido, uma mágoa guardada, um pensamento que volta sempre. Não tente só administrar o problema; peça a Deus que crie o novo. Ele é especialista em fazer novo o que a gente já deu por perdido.",
+            "Hoje, faça a oração de Davi com sinceridade: confesse, peça coração puro e espírito reto, e receba a alegria de volta. Quem se quebranta diante de Deus não sai da oração envergonhado; sai restaurado. O Pai não despreza um coração contrito."
+          ],
+          prayer: "Ó Deus, cria em mim um coração puro e renova em mim um espírito reto. Afasta-me do que te entristece e devolve-me a alegria da tua salvação. Amém.",
           reflect: "O que em você Deus precisa criar novo, e não só consertar?",
           phrase: "Deus não muda só o comportamento: Ele cria um coração novo." },
         { title: "Permanece na videira", ref: "João 15:5",
           verse: "Eu sou a videira, vós as varas; quem está em mim, e eu nele, esse dá muito fruto; porque sem mim nada podeis fazer.",
-          text: "O ramo não produz fruto se esforçando sozinho; produz permanecendo ligado à videira. Vida cristã não é correria sem Jesus: é intimidade com ele. Separe hoje um tempo de oração e Palavra — é daí que vem o fruto.",
-          prayer: "Jesus, quero permanecer em ti. Liga o meu coração ao teu e faz a minha vida dar fruto. Amém.",
+          reading: "João 15:1-8",
+          highlight: "Fruto vem de permanecer nEle, não de correria sem Ele.",
+          story: "Jesus falou essas palavras na última noite com os discípulos, provavelmente passando perto de videiras que todos conheciam bem. Um ramo cortado da videira pode até parecer vivo por algumas horas, mas logo seca. Todo mundo entendia a imagem: sem ligação com a planta, não há fruto, por mais bonito que o ramo pareça no começo.",
+          text: [
+            "O ramo não produz fruto se esforçando sozinho; produz permanecendo ligado à videira. A seiva vem da planta, não do ramo. Na vida cristã é igual: amor, paciência, santidade e fruto para o reino nascem da intimidade com Jesus, não da correria religiosa. Atividade sem presença seca a alma; presença gera fruto com naturalidade.",
+            "Jesus é direto: “sem mim nada podeis fazer”. Nada que tenha valor eterno se faz desligado dele. A gente pode até fazer muita coisa, encher a agenda e cansar o corpo, mas fruto de verdade só vem da ligação. Antes de perguntar “o que eu devo fazer?”, pergunte “como está a minha ligação com Jesus?”.",
+            "Permanecer é palavra de constância, não de visita ocasional. É oração diária, Palavra diária, obediência diária. Como o ramo recebe seiva o tempo todo, o discípulo recebe vida de Cristo o tempo todo. Um culto por semana não sustenta uma semana inteira de lutas; a ligação precisa ser diária, como o café da manhã que você está tomando agora.",
+            "Jesus também fala da poda: o Pai corta o que impede o fruto. Às vezes Deus tira um hábito, uma amizade, um plano ou uma distração que estava roubando a seiva. Poda dói, mas é cuidado de agricultor que quer mais fruto, não menos. Confie na mão que poda; ela sabe o que está fazendo.",
+            "Separe hoje um tempo de verdade com Jesus: ore sem pressa, leia a Palavra com atenção e obedeça ao que ele mostrar. Quem permanece na videira não precisa forçar fruto; o fruto aparece. E a sua vida, ligada a Cristo, vai alimentar muita gente ao redor."
+          ],
+          prayer: "Jesus, quero permanecer em ti todos os dias. Liga o meu coração ao teu, poda o que impede o fruto e faz a minha vida produzir para a tua glória. Amém.",
           reflect: "Quanto tempo de intimidade com Jesus você vai separar hoje?",
           phrase: "Fruto não vem de correria sem Jesus, mas de permanecer nEle." },
         { title: "Não é espírito de temor", ref: "2 Timóteo 1:7",
           verse: "Porque Deus não nos deu o espírito de temor, mas de fortaleza, e de amor, e de moderação.",
-          text: "Timidez e medo não são a sua identidade em Cristo. Deus deu fortaleza para agir, amor para servir e moderação para pensar com clareza. Hoje, dê o passo que o temor estava adiando.",
-          prayer: "Pai, enche-me do teu Espírito de fortaleza e amor. Que o temor não governe as minhas decisões. Amém.",
+          reading: "2 Timóteo 1:3-10",
+          highlight: "Medo não é a sua identidade em Cristo.",
+          story: "Timóteo era jovem, tímido por natureza e estava liderando uma igreja em meio a pressões e perseguição. Paulo, preso e perto do fim, escreveu para encorajá-lo a não se envergonhar do evangelho e a reacender o dom que tinha recebido. A palavra de um pai na fé pode reacender o que o medo tentou apagar.",
+          text: [
+            "Paulo afirma uma verdade libertadora: o espírito de temor não veio de Deus. Timidez paralisante, medo de falar, vergonha de testemunhar — isso não é a sua identidade em Cristo. Deus não te chamou para viver escondido. Se o medo tem governado as suas decisões, ele está ocupando um lugar que não pertence a ele.",
+            "Em lugar do temor, Deus deu três coisas: fortaleza, amor e moderação. Fortaleza para agir mesmo tremendo. Amor para servir pessoas em vez de fugir delas. Moderação — mente equilibrada e clara — para pensar com lucidez em vez de decidir pelo pânico. É o kit completo para quem precisa dar um passo de coragem.",
+            "Repare que Paulo não manda Timóteo “deixar de ser tímido” na força da vontade. Ele lembra o que Deus já deu. A coragem cristã não nasce de temperamento; nasce do Espírito Santo que habita em nós. Você pode ser naturalmente reservado e, ainda assim, ser ousado quando o Espírito te move.",
+            "Talvez o temor tenha adiado um passo importante: falar de Jesus para alguém, aceitar um compromisso na igreja, pedir perdão, começar algo que Deus colocou no seu coração. Cada adiamento alimenta o medo. Cada passo de obediência, mesmo pequeno, alimenta a fé e enfraquece o temor.",
+            "Hoje, dê o passo que o temor estava adiando. Ore pedindo fortaleza, aja com amor e pense com a mente renovada pela Palavra. Deus não te deu espírito de temor; ele te deu o Espírito dele. E quem tem o Espírito de Deus não foi feito para viver acorrentado ao medo."
+          ],
+          prayer: "Pai, enche-me do teu Espírito de fortaleza, amor e moderação. Que o temor não governe as minhas decisões, e reacende em mim o dom que me deste. Amém.",
           reflect: "Qual passo o temor tem adiado na sua vida?",
           phrase: "Medo não é a sua identidade: Deus te deu fortaleza, amor e moderação." },
         { title: "Conta os teus dias", ref: "Salmos 90:12",
           verse: "Ensina-nos a contar os nossos dias, de tal maneira que alcancemos corações sábios.",
-          text: "Quem sabe que o tempo é curto não desperdiça o dia com o que não importa. Moisés pediu coração sábio, não vida longa apenas. Use hoje para amar, perdoar, orar e fazer o bem — o dia de hoje é um presente que não volta.",
-          prayer: "Senhor, ensina-me a valorizar cada dia. Dá-me um coração sábio para viver para ti. Amém.",
+          reading: "Salmos 90",
+          highlight: "Quem conta os dias não desperdiça o dia.",
+          story: "Moisés viveu cento e vinte anos e viu uma geração inteira passar no deserto. No Salmo 90, ele reflete sobre como a vida é breve: mil anos para Deus são como o dia de ontem. Quem viu tanta gente partir aprendeu a valorizar cada dia. A sabedoria de Moisés pode ensinar a gente a não desperdiçar o presente chamado hoje.",
+          text: [
+            "Contar os dias não é viver com medo da morte; é viver com consciência do valor do tempo. Quem sabe que os dias são contados não gasta a vida com o que não importa: briga boba, mágoa guardada, horas perdidas em distrações que não edificam. O tempo é o único bem que, depois de gasto, nunca volta.",
+            "Moisés pediu coração sábio, não apenas vida longa. De nada adianta viver muitos anos sem sabedoria para usar bem cada um deles. Coração sábio sabe priorizar: Deus em primeiro lugar, família cuidada, trabalho com excelência, descanso sem culpa e eternidade em vista. A agenda revela o que o coração realmente valoriza.",
+            "Muita gente adia o essencial esperando o momento ideal: “quando sobrar tempo, eu oro; quando a vida acalmar, eu cuido da família; quando eu tiver mais, eu ajudo”. Mas o dia ideal é hoje. O salmo chama Deus de nossa habitação de geração em geração — é nele, e não nas circunstâncias perfeitas, que a vida encontra sentido.",
+            "Contar os dias também é perdoar rápido, amar sem economia e fazer o bem sem adiar. Há palavras que precisam ser ditas hoje, abraços que não podem esperar e reconciliações que o orgulho vem adiando há meses. Quem conta os dias não deixa para amanhã o amor que cabe no dia de hoje.",
+            "Use bem este dia que Deus te deu: ore, trabalhe com alegria, cuide de quem você ama e faça algo que tenha valor eterno. À noite, ao deitar, você vai perceber que dia bem contado é dia bem vivido. E amanhã, se Deus permitir, haverá um novo presente para administrar com sabedoria."
+          ],
+          prayer: "Senhor, ensina-me a contar os meus dias e a valorizar cada um deles. Dá-me um coração sábio para viver para ti, amar a minha família e não desperdiçar o tempo. Amém.",
           reflect: "Como você vai usar bem o presente chamado hoje?",
           phrase: "Quem conta os dias aprende a não desperdiçar o dia." },
         { title: "Buscai primeiro o reino", ref: "Mateus 6:33",
           verse: "Mas, buscai primeiro o reino de Deus, e a sua justiça, e todas estas coisas vos serão acrescentadas.",
-          text: "Jesus inverte a ordem da preocupação: primeiro o reino, depois as coisas. Quem coloca Deus em primeiro lugar não fica desamparado nas necessidades. Antes de correr atrás de tudo, corra para Deus em oração.",
-          prayer: "Pai, quero buscar primeiro o teu reino. Cuida das minhas necessidades enquanto eu cuido de te servir. Amém.",
+          reading: "Mateus 6:25-34",
+          highlight: "Primeiro o reino, depois as coisas: a ordem de Jesus.",
+          story: "Jesus pregou o Sermão do Monte para gente simples, que trabalhava para comer no mesmo dia. Ele falou de comida, roupa e preocupação com o amanhã — assuntos bem reais para quem ouvia. E, no meio dessa conversa sobre necessidades, ele inverteu a ordem que todo mundo seguia. A lição continua atual para quem acorda pensando nas contas.",
+          text: [
+            "Jesus não disse que as necessidades não importam. Ele disse que elas não devem ocupar o primeiro lugar. Comida, roupa e sustento são coisas que o Pai conhece e cuida. O problema é quando a preocupação com as coisas rouba o lugar de Deus e passa a governar o coração, a agenda e até a fé.",
+            "Buscar primeiro o reino é colocar Deus no topo das prioridades práticas: oração antes da correria, culto antes do compromisso que pode esperar, honestidade antes do lucro fácil, família e igreja antes do excesso de trabalho. Prioridade não é o que a gente diz; é o que a agenda mostra quando tudo aperta.",
+            "A promessa é que as demais coisas serão acrescentadas. “Acrescentadas” é palavra de quem recebe de presente, não de quem conquista na ansiedade. Quem coloca Deus em primeiro lugar não fica desamparado nas necessidades. O Pai que alimenta as aves e veste os lírios sabe cuidar dos filhos dele.",
+            "Buscar a justiça do reino também é viver do jeito de Deus nas relações: perdoar, ser justo, falar a verdade, ajudar quem precisa. Reino não é só assunto de igreja; é estilo de vida em casa, no trabalho e na rua. Quem busca o reino vira sinal dele por onde passa.",
+            "Hoje, reorganize a ordem: antes de correr atrás de tudo, corra para Deus em oração. Entregue as necessidades ao Pai, faça a sua parte com fidelidade e confie no acréscimo dele. Quem busca primeiro o reino descobre que Deus cuida do resto com um cuidado que a ansiedade nunca conseguiria."
+          ],
+          prayer: "Pai, quero buscar primeiro o teu reino e a tua justiça. Cuida das minhas necessidades enquanto eu cuido de te servir com fidelidade. Amém.",
           reflect: "O que tem ocupado o primeiro lugar que pertence ao reino de Deus?",
           phrase: "Primeiro o reino, depois as coisas: essa é a ordem de Jesus." },
         { title: "Fé que enxerga o invisível", ref: "Hebreus 11:1",
           verse: "Ora, a fé é o firme fundamento das coisas que se esperam, e a prova das coisas que não se veem.",
-          text: "Fé não é fingir que o problema não existe; é ter certeza de que Deus existe e age, mesmo sem ver ainda. O fundamento é firme porque quem prometeu é fiel. Continue crendo: o invisível de hoje é o testemunho de amanhã.",
-          prayer: "Senhor, fortalece a minha fé. Ajuda-me a crer na tua promessa mesmo sem ver a resposta ainda. Amém.",
+          reading: "Hebreus 11:1-12",
+          highlight: "O invisível de hoje é o testemunho de amanhã.",
+          story: "Abraão saiu da sua terra sem saber para onde ia, apenas crendo na palavra de Deus. Noé construiu uma arca longe do mar, debaixo de zombaria. Moisés enfrentou o faraó confiando no Deus invisível. Hebreus 11 é a galeria de gente comum que enxergou pela fé o que os olhos ainda não viam — e a história deles sustenta a nossa fé hoje.",
+          text: [
+            "Fé, segundo a Bíblia, não é sentimento vago nem pensamento positivo. É fundamento firme: aquilo sobre o que a vida se apoia enquanto a promessa não se cumpre. Quem tem fé não está flutuando em esperança incerta; está firmado na palavra de um Deus que não mente. O fundamento é firme porque quem prometeu é fiel.",
+            "Fé também é “prova das coisas que não se veem”. Ou seja: para quem crê, a promessa de Deus já é evidência suficiente, mesmo antes de aparecer. O mundo pede para ver para crer; a fé crê para depois ver. É assim que o invisível de hoje se torna o testemunho de amanhã.",
+            "Isso não significa fingir que o problema não existe. Abraão sabia que era velho, Noé ouvia a zombaria, Moisés conhecia o poder do Egito. Fé não nega a realidade; ela enxerga uma realidade maior por trás dela: Deus agindo, cumprindo, abrindo caminho onde os olhos só veem parede.",
+            "Talvez você esteja esperando algo que ainda não se vê: uma conversão na família, uma cura, uma porta de trabalho, uma restauração. A demora não é negação. Deus trabalha no invisível enquanto a gente aprende a confiar no visível do dia a dia, obedecendo passo a passo, como os heróis da fé fizeram.",
+            "Continue crendo e agindo pela fé hoje: ore pela promessa, obedeça ao que Deus já mostrou e não desista no meio do caminho. O Deus de Abraão, Noé e Moisés é o mesmo Deus da sua história. O que hoje é invisível, amanhã será contado como testemunho."
+          ],
+          prayer: "Senhor, fortalece a minha fé. Ajuda-me a crer na tua promessa mesmo sem ver a resposta ainda, e a obedecer passo a passo até o cumprimento. Amém.",
           reflect: "Em qual promessa você precisa continuar crendo, mesmo sem ver ainda?",
           phrase: "O invisível de hoje é o testemunho de amanhã." },
         { title: "A quem temerei?", ref: "Salmos 27:1",
           verse: "O Senhor é a minha luz e a minha salvação; a quem temerei? O Senhor é a força da minha vida; de quem me recearei?",
-          text: "Quando Deus é a luz, a escuridão perde o poder de assustar. Davi fez perguntas que o medo não soube responder. Faça as mesmas perguntas hoje: se o Senhor é a força da minha vida, de quem terei medo?",
-          prayer: "Senhor, sê a minha luz e a minha força. Que o medo não tenha a última palavra sobre mim. Amém.",
+          reading: "Salmos 27",
+          highlight: "Quando Deus é a luz, a escuridão perde o poder de assustar.",
+          story: "Davi enfrentou leões, gigantes, exércitos e até a perseguição do próprio rei. Ele conhecia o medo de perto, mas aprendeu a conversar com ele usando perguntas. No Salmo 27, ele não nega o perigo; ele coloca o perigo diante de Deus e pergunta: “a quem temerei?”. Pergunta certa, feita na presença certa, enfraquece o medo.",
+          text: [
+            "Davi chama Deus de luz, salvação e força da vida. Luz para enxergar o caminho quando tudo parece confuso. Salvação para livrar quando o perigo aperta. Força para continuar quando as próprias forças acabam. Com um Deus assim, o medo perde o argumento. Ele pode até aparecer, mas não tem a última palavra.",
+            "Repare que Davi faz perguntas que o medo não sabe responder. “Se o Senhor é a minha luz, a quem temerei?” É uma forma de pregar para a própria alma. Muita gente só ouve a voz do medo o dia inteiro; Davi ensina a responder ao medo com a verdade da Palavra, em voz alta, com convicção.",
+            "O salmo continua com um desejo lindo: morar na casa do Senhor e contemplar a formosura dele. A maior segurança de Davi não era uma estratégia de guerra; era a presença de Deus. Quem cultiva intimidade com Deus no tempo de paz tem refúgio pronto no tempo da batalha. Não deixe para buscar a presença só na emergência.",
+            "Davi também declara que, mesmo que pai e mãe o abandonassem, o Senhor o recolheria. Há medos que nascem de abandono, rejeição e solidão. Deus responde a todos eles com acolhimento. Você pode ter sido deixado por pessoas, mas nunca será deixado por Deus. Ele recolhe quem o mundo descarta.",
+            "Faça hoje as perguntas de Davi diante do seu medo: se o Senhor é a minha luz e a minha força, de quem terei medo? Declare a resposta com fé, busque a presença de Deus e siga o dia de cabeça erguida. O medo pode bater à porta, mas quem mora na casa é a confiança."
+          ],
+          prayer: "Senhor, sê a minha luz, a minha salvação e a força da minha vida. Que o medo não tenha a última palavra sobre mim nem sobre a minha casa. Amém.",
           reflect: "Qual medo perde a força quando você lembra quem é a sua luz?",
           phrase: "Se o Senhor é a força da minha vida, de quem terei medo?" },
         { title: "Pensamentos de paz", ref: "Jeremias 29:11",
           verse: "Porque eu bem sei os pensamentos que tenho a vosso respeito, diz o Senhor; pensamentos de paz, e não de mal, para vos dar o fim que esperais.",
-          text: "Essa promessa foi dada a um povo no exílio, longe de casa. Mesmo no lugar difícil, Deus tinha pensamentos de paz. O seu momento atual não é o fim da história: Deus sabe o que está fazendo com você.",
-          prayer: "Pai, confio nos teus pensamentos de paz para mim. Sustenta a minha esperança até o fim que preparaste. Amém.",
+          reading: "Jeremias 29:4-14",
+          highlight: "O seu momento atual não é o fim da história.",
+          story: "Essa promessa tão conhecida foi escrita numa carta para um povo exilado, longe de casa, vivendo numa terra estranha e sem previsão de volta. Deus não falou de paz quando tudo estava resolvido; falou de paz no meio do exílio. E ainda mandou o povo construir casas, plantar e orar pela cidade onde estava. Deus tem plano até no lugar onde a gente não queria estar.",
+          text: [
+            "Deus diz: “eu bem sei os pensamentos que tenho a vosso respeito”. Enquanto o povo só enxergava exílio, Deus enxergava futuro. A gente costuma avaliar a vida pelo momento atual; Deus avalia pelo propósito completo. O seu momento de hoje — por mais difícil que seja — não é o fim da história que ele está escrevendo.",
+            "Os pensamentos de Deus são de paz, e não de mal. Isso não significa ausência de processo; o exílio ainda duraria anos. Significa que, mesmo no processo, a intenção de Deus é boa. Ele não está te punindo com silêncio nem te esquecendo na espera. Ele está preparando um fim que vale a espera: “para vos dar o fim que esperais”.",
+            "Na mesma carta, Deus ensina a viver bem durante a espera: construir, plantar, formar família e buscar a paz da cidade. Esperar em Deus não é parar a vida; é florescer onde ele te plantou, mesmo que o lugar não seja o dos seus sonhos. Quem só vive esperando o futuro perde o presente que Deus também está abençoando.",
+            "Logo depois vem outra promessa preciosa: “Buscar-me-eis, e me achareis, quando me buscardes de todo o vosso coração”. O exílio virou lugar de encontro com Deus. Às vezes, é justamente na estação difícil que a gente busca a Deus como nunca buscou na estação fácil — e o encontra de um jeito mais profundo.",
+            "Hoje, descanse nos pensamentos de paz de Deus a seu respeito. Faça a sua parte onde você está, ore pela sua cidade e pela sua família, e busque a Deus de todo o coração. O fim que ele preparou é melhor do que o começo que você imaginou."
+          ],
+          prayer: "Pai, confio nos teus pensamentos de paz para mim e para a minha família. Sustenta a minha esperança durante a espera e ajuda-me a te buscar de todo o coração. Amém.",
           reflect: "Como muda o seu dia saber que Deus tem pensamentos de paz a seu respeito?",
           phrase: "O seu momento atual não é o fim da história." },
         { title: "O maior é o amor", ref: "1 Coríntios 13:13",
           verse: "Agora, pois, permanecem a fé, a esperança e o amor, estes três, mas o maior destes é o amor.",
-          text: "Fé move montanhas e esperança sustenta a alma, mas é o amor que mostra quem Deus é. Hoje, alguém perto de você precisa de uma palavra, um perdão ou uma ajuda. Ame de forma prática: é assim que a fé aparece.",
-          prayer: "Senhor, enche o meu coração do teu amor. Usa-me hoje para abençoar alguém. Amém.",
+          reading: "1 Coríntios 13",
+          highlight: "É o amor que mostra quem Deus é.",
+          story: "A igreja de Corinto tinha dons, conhecimento e entusiasmo, mas também tinha brigas, vaidade e falta de amor. Paulo escreveu o capítulo mais bonito sobre o amor justamente para uma igreja que precisava dele. Dons impressionam, mas é o amor que transforma. Sem amor, até o serviço mais bonito vira barulho.",
+          text: [
+            "Paulo coloca três virtudes lado a lado: fé, esperança e amor. A fé move montanhas e agrada a Deus. A esperança sustenta a alma na espera. Mas o maior é o amor, porque ele permanece para sempre e revela o caráter de Deus. Um dia a fé virará vista e a esperança virará realidade; o amor continuará, porque Deus é amor.",
+            "O capítulo descreve o amor de forma prática: paciente, benigno, sem inveja, sem orgulho, que não busca os próprios interesses e tudo suporta. Não é sentimento passageiro; é decisão diária de tratar o outro como Cristo nos tratou. Amar dentro de casa, com quem convive todo dia, é o teste mais verdadeiro desse capítulo.",
+            "Muita gente quer ser conhecida pela fé forte ou pelo conhecimento, mas Jesus disse que os discípulos seriam conhecidos pelo amor. É o amor que mostra quem Deus é para quem ainda não crê. Uma palavra gentil, um perdão oferecido e uma ajuda prática pregam mais alto do que muitos discursos.",
+            "Hoje, alguém perto de você precisa de amor em forma de atitude: uma ligação, uma visita, um prato de comida, uma oração feita junto, um perdão que você vem adiando. Não espere sentir vontade para amar; ame por decisão, e o sentimento acompanha. O amor de Deus derramado no coração é para transbordar.",
+            "Peça a Deus que encha o seu coração do amor dele e use você hoje para abençoar alguém. Fé e esperança são preciosas, mas é amando que a gente mais se parece com o Pai. Que a sua casa e a sua rua vejam, nas suas atitudes, o maior de todos: o amor."
+          ],
+          prayer: "Senhor, enche o meu coração do teu amor. Usa-me hoje para abençoar alguém com palavras e atitudes, e ensina-me a amar como tu me amaste. Amém.",
           reflect: "Quem perto de você precisa hoje de amor em forma de atitude?",
           phrase: "É o amor que mostra quem Deus é." },
         { title: "Palavras agradáveis", ref: "Salmos 19:14",
           verse: "Sejam agradáveis as palavras da minha boca e a meditação do meu coração perante a tua face, Senhor, Rocha minha e Redentor meu!",
-          text: "Antes de falar com as pessoas, Davi quis agradar a Deus com as palavras e com os pensamentos. Palavra tem poder de curar ou ferir dentro de casa. Peça a Deus que guarde a sua boca e o seu coração neste dia.",
-          prayer: "Senhor, guarda as palavras da minha boca e os pensamentos do meu coração. Que tudo em mim te agrade. Amém.",
+          reading: "Salmos 19",
+          highlight: "Palavra tem poder de curar ou ferir dentro de casa.",
+          story: "O Salmo 19 começa falando dos céus que declaram a glória de Deus e da perfeição da lei do Senhor. Depois de contemplar tanta grandeza, Davi termina com uma oração bem pessoal sobre a própria boca e o próprio coração. Quem enxerga a santidade de Deus passa a cuidar do que fala e do que pensa.",
+          text: [
+            "Antes de falar com as pessoas, Davi quis agradar a Deus com as palavras e com os pensamentos. A ordem importa: primeiro a meditação do coração, depois as palavras da boca. A boca só fala do que o coração está cheio. Quem alimenta o coração com a Palavra tem palavras que curam; quem alimenta com mágoa e reclamação, fere sem perceber.",
+            "Palavra tem poder dentro de casa. Uma frase dura no café da manhã pode estragar o dia de todo mundo; uma palavra de ânimo pode levantar quem estava desanimado. Marido, esposa, filhos e pais guardam por anos coisas ditas em segundos. Davi sabia disso e pediu a Deus que guardasse a sua boca e o seu coração.",
+            "Repare que Davi chama Deus de Rocha e Redentor. Rocha é firmeza: quem se apoia em Deus não fala no impulso da emoção. Redentor é quem resgata: até as palavras erradas do passado podem ser redimidas com arrependimento e pedido de perdão. Não há boca que Deus não possa transformar.",
+            "Cuidar das palavras não é ficar calado sempre; é falar a verdade com amor, na hora certa e do jeito certo. Há conversas que precisam acontecer, correções que precisam ser feitas e limites que precisam ser colocados. A oração de Davi não pede silêncio; pede palavras agradáveis a Deus, mesmo nas conversas difíceis.",
+            "Hoje, antes de sair de casa, faça a oração do salmista e peça a Deus que filtre o seu coração e a sua boca. E, se ontem alguma palavra feriu alguém, peça perdão ainda hoje. Palavra agradável a Deus constrói lares onde a paz gosta de morar."
+          ],
+          prayer: "Senhor, guarda as palavras da minha boca e os pensamentos do meu coração. Que tudo em mim te agrade, e que as minhas palavras curem em vez de ferir. Amém.",
           reflect: "Quais palavras dentro de casa precisam passar pelo filtro de Deus hoje?",
           phrase: "Palavra tem poder de curar ou ferir: peça a Deus que guarde a sua boca." },
         { title: "Mente renovada", ref: "Romanos 12:2",
           verse: "E não sejais conformados com este mundo, mas sede transformados pela renovação do vosso entendimento, para que experimenteis qual seja a boa, agradável, e perfeita vontade de Deus.",
-          text: "O mundo quer moldar o seu pensamento; Deus quer transformar a sua mente pela Palavra. Quem renova o entendimento descobre que a vontade de Deus é boa, agradável e perfeita. Alimente a mente com a Bíblia, não só com notícias e telas.",
-          prayer: "Pai, renova a minha mente com a tua Palavra. Que eu viva a tua vontade boa e perfeita. Amém.",
+          reading: "Romanos 12:1-2",
+          highlight: "Mente renovada descobre a vontade boa e perfeita de Deus.",
+          story: "Uma forma de bolo molda a massa no formato dela: o que entra mole sai com o desenho da forma. Paulo usa uma imagem parecida: o mundo tenta nos colocar na forma dele, com seus valores, medos e desejos. A pergunta é quem está moldando o seu pensamento: o mundo, pelas telas e conversas, ou Deus, pela Palavra?",
+          text: [
+            "Paulo ensina que a transformação começa na mente. Antes de mudar o comportamento, Deus renova o entendimento. Quem pensa como o mundo vive como o mundo, mesmo frequentando a igreja. Quem renova a mente pela Palavra passa a enxergar a vida com os olhos de Deus — e as atitudes mudam como consequência.",
+            "O mundo molda pelo excesso: notícias o dia todo, comparação nas redes sociais, pressa, consumo e medo. Sem perceber, a gente começa a achar normal o que Deus chama de errado e estranho o que Deus chama de santo. Renovar a mente é trocar a fonte: menos ruído do mundo, mais voz da Palavra.",
+            "A promessa é linda: quem renova o entendimento experimenta a vontade de Deus como boa, agradável e perfeita. Muita gente teme a vontade de Deus achando que ela é pesada e triste. Paulo garante o contrário: a vontade de Deus é boa para você, agradável ao coração e perfeita no resultado. Só descobre isso quem se entrega.",
+            "Renovação é processo diário, como o devocional que você está lendo agora. Não acontece num culto só, nem numa decisão isolada. É Palavra todo dia, oração todo dia, obediência todo dia. A mente vai sendo lavada e os pensamentos vão ficando parecidos com os de Cristo.",
+            "Hoje, alimente a mente com a Bíblia antes de alimentar com notícias e telas. Leia, medite e obedeça a um ensinamento prático. Quem renova o entendimento não é moldado pelo mundo; é transformado por Deus — e descobre que a vontade dele é o melhor lugar para viver."
+          ],
+          prayer: "Pai, renova a minha mente com a tua Palavra. Não quero ser moldado por este mundo; quero viver a tua vontade boa, agradável e perfeita. Amém.",
           reflect: "O que tem alimentado a sua mente: a Palavra ou só notícias e telas?",
           phrase: "Mente renovada pela Palavra descobre a vontade boa e perfeita de Deus." },
         { title: "Bom ânimo, ele venceu", ref: "João 16:33",
           verse: "Tenho-vos dito isto, para que em mim tenhais paz; no mundo tereis aflições, mas tende bom ânimo, eu venci o mundo.",
-          text: "Jesus foi honesto: no mundo tereis aflições. Mas ele não parou aí: eu venci o mundo. A sua aflição é real, mas não é maior que a vitória de Cristo. Tenha bom ânimo hoje — você luta do lado de quem já venceu.",
-          prayer: "Jesus, dá-me bom ânimo no meio das aflições. A tua vitória é a minha paz. Amém.",
+          reading: "João 16:29-33",
+          highlight: "Você luta do lado de quem já venceu o mundo.",
+          story: "Na última conversa antes da cruz, Jesus não escondeu dos discípulos o que viria: eles se espalhariam, ele ficaria só e haveria aflição. Mas ele terminou a conversa com uma declaração de vitória antes mesmo da batalha da cruz. Jesus fala do futuro como quem já conhece o fim — porque conhece. E ele venceu.",
+          text: [
+            "Jesus foi honesto: “no mundo tereis aflições”. Fé não é promessa de vida sem luta. Quem segue a Cristo também adoece, perde, espera e chora. A diferença não está na ausência de aflição, mas na presença de paz no meio dela: “para que em mim tenhais paz”. A paz está em Cristo, não nas circunstâncias.",
+            "Mas ele não parou na aflição: “tende bom ânimo, eu venci o mundo”. Bom ânimo é ordem de Jesus, não sugestão para quando tudo melhorar. O ânimo do cristão não nasce de otimismo; nasce da vitória já conquistada na cruz e na ressurreição. A sua aflição é real, mas não é maior que a vitória de Cristo.",
+            "Repare no tempo do verbo: “eu venci”. Não é “eu vencerei se tudo der certo”. A vitória já está consumada. Você não luta para ver se Cristo vence; você luta porque ele já venceu. Isso muda a postura: em vez de desespero, confiança; em vez de fuga, perseverança; em vez de medo, bom ânimo.",
+            "Talvez a sua aflição de hoje tenha nome e endereço: uma luta na saúde, na família, no trabalho ou na alma. Jesus não minimiza a sua dor, mas coloca a dor dentro de uma história maior, cujo final já está decidido. A aflição tem prazo; a vitória de Cristo é eterna.",
+            "Tenha bom ânimo hoje e enfrente o dia do lado de quem já venceu. Ore, declare a vitória de Jesus sobre a sua casa e continue firme. Quem luta com Cristo pode até passar pela aflição, mas atravessa com paz — e chega do outro lado contando testemunho."
+          ],
+          prayer: "Jesus, dá-me bom ânimo no meio das aflições. A tua vitória é a minha paz, e eu confio que, em ti, eu também vencerei. Amém.",
           reflect: "Qual aflição você vai enfrentar hoje do lado de quem já venceu?",
           phrase: "Você luta do lado de quem já venceu o mundo." },
         { title: "Este é o dia do Senhor", ref: "Salmos 118:24",
           verse: "Este é o dia que fez o Senhor; regozijemo-nos, e alegremo-nos nele.",
-          text: "A alegria do salmista não dependia do dia estar perfeito; dependia de quem fez o dia. Hoje é um dia que o Senhor fez — com trabalho, família, lutas e graça. Escolha se alegrar nele, e o dia muda por dentro.",
-          prayer: "Senhor, obrigado por este dia. Enche o meu coração de alegria e gratidão. Amém.",
+          reading: "Salmos 118:19-29",
+          highlight: "A alegria depende de quem fez o dia, não do dia perfeito.",
+          story: "O Salmo 118 era cantado em festa, com o povo entrando pelas portas do templo dando graças. Mas quem canta também conhecia aperto, inimigos e noites de angústia — o salmo fala disso tudo. A alegria deles não vinha de uma vida sem problemas; vinha de saber quem fez o dia e quem os livrou até ali.",
+          text: [
+            "A alegria do salmista não dependia do dia estar perfeito; dependia de quem fez o dia. Hoje é um dia que o Senhor fez — com trabalho, família, lutas e graça misturados. Se a gente esperar o dia perfeito para se alegrar, vai passar a vida esperando. A fé ensina a se alegrar no dia real, do jeito que ele veio.",
+            "Repare que é uma decisão: “regozijemo-nos, e alegremo-nos nele”. Alegria, aqui, é escolha antes de ser sentimento. Há manhãs em que o coração acorda pesado e a vontade é reclamar de tudo. O salmista ensina a declarar a alegria pela fé, e o sentimento, aos poucos, acompanha a declaração.",
+            "Alegrar-se no dia do Senhor também é gratidão prática: agradecer pela vida, pela casa, pelo pão, pelas pessoas e até pelas lutas que estão formando o caráter. Quem agradece enxerga graça onde o reclamão só enxerga problema. A gratidão muda o dia por dentro, mesmo quando por fora nada mudou ainda.",
+            "Isso não é fingir felicidade nem negar a dor. O mesmo salmo que celebra também clama por socorro. Alegria e clamor cabem na mesma oração. Você pode chorar diante de Deus e, ainda assim, declarar que este é o dia que ele fez. Fé madura sente a dor sem perder a alegria.",
+            "Escolha se alegrar neste dia: agradeça em voz alta, cante um hino, abrace quem você ama e faça o bem com um sorriso. O dia pode não ser perfeito, mas foi feito pelo Senhor — e isso já é motivo suficiente para começar com alegria."
+          ],
+          prayer: "Senhor, obrigado por este dia que tu fizeste. Enche o meu coração de alegria e gratidão, e ajuda-me a enxergar a tua graça em cada detalhe. Amém.",
           reflect: "Pelo que você pode se alegrar hoje, antes de o dia ficar perfeito?",
           phrase: "A alegria não depende do dia perfeito, mas de quem fez o dia." },
         { title: "De todo o coração", ref: "Colossenses 3:23",
           verse: "E tudo quanto fizerdes, fazei-o de todo o coração, como ao Senhor, e não aos homens.",
-          text: "Trabalho, estudo, cuidado com a casa: tudo pode ser feito como para o Senhor. Quando o coração muda o destinatário, até a tarefa simples vira adoração. Faça o de hoje com excelência, porque o seu verdadeiro patrão é Deus.",
-          prayer: "Pai, quero fazer tudo de todo o coração para ti. Abençoa o meu trabalho e as minhas mãos. Amém.",
+          reading: "Colossenses 3:22-24",
+          highlight: "Até a tarefa simples vira adoração feita para o Senhor.",
+          story: "Paulo escreveu isso falando de trabalho comum, inclusive para servos que faziam tarefas sem reconhecimento nenhum. A ideia dele muda tudo: o valor do trabalho não está em quem vê, mas para quem é feito. Quem varre, atende, cozinha, conserta ou cuida de alguém pode fazer tudo isso como oferta a Deus.",
+          text: [
+            "“Tudo quanto fizerdes” não deixa nada de fora: trabalho, estudo, cuidado com a casa, criação dos filhos, serviço na igreja e até as tarefas que ninguém agradece. Quando o coração muda o destinatário, até a tarefa simples vira adoração. O que era obrigação pesada ganha sentido novo.",
+            "Fazer “de todo o coração” é o contrário de fazer de qualquer jeito, só para cumprir tabela ou impressionar pessoas. Deus enxerga o esforço escondido, a honestidade sem plateia e o capricho que ninguém notou. Quem trabalha para o Senhor não depende de aplauso para fazer bem feito; a recompensa vem dele.",
+            "Isso também liberta da comparação e da mágoa com chefes, colegas ou familiares que não reconhecem o seu esforço. Se o trabalho é para o Senhor, a ingratidão dos homens não rouba a alegria de servir. O seu verdadeiro patrão é Deus, e ele nunca deixa de ver nem de recompensar.",
+            "Claro que isso não significa aceitar injustiça calado nem trabalhar sem descanso. Significa fazer a sua parte com excelência e coração inteiro, confiando que Deus cuida do reconhecimento e do futuro. Excelência com humildade é um testemunho poderoso em qualquer lugar de trabalho.",
+            "Hoje, escolha fazer tudo de todo o coração: atenda bem, capriche no detalhe, cuide da casa com amor e sirva a Deus nas pequenas coisas. À noite, você vai deitar com a consciência tranquila de quem trabalhou para o Senhor — e isso vale mais que qualquer elogio."
+          ],
+          prayer: "Pai, quero fazer tudo de todo o coração para ti. Abençoa o meu trabalho, as minhas mãos e a minha casa, e recebe cada tarefa como adoração. Amém.",
           reflect: "Qual tarefa simples de hoje pode virar adoração se for feita para o Senhor?",
           phrase: "Até a tarefa simples vira adoração quando é feita de todo o coração." }
       ];
@@ -3933,11 +4278,14 @@
         var now = churchNow();
         var start = Date.UTC(now.year, 0, 0);
         var dayOfYear = Math.floor((Date.UTC(now.year, now.month - 1, now.day) - start) / 86400000);
-        var item = DEVOCIONAIS[(dayOfYear - 1) % DEVOCIONAIS.length];
+        var index = (dayOfYear - 1) % DEVOCIONAIS.length;
+        var item = DEVOCIONAIS[index];
         var weekdays = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];
         var months = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
         return {
           item: item,
+          index: index,
+          total: DEVOCIONAIS.length,
           dateLabel: weekdays[now.weekday] + ", " + now.day + " de " + months[now.month - 1] + " de " + now.year
         };
       }
@@ -3977,13 +4325,45 @@
         verse.appendChild(el("span", "ref", item.ref + " · Almeida Revista e Corrigida"));
         sheet.appendChild(verse);
 
+        // Leitura bíblica indicada: a passagem inteira, para ler na
+        // Bíblia do app antes ou depois da reflexão.
+        if (item.reading) {
+          var readingBtn = el("button", "devocional-reading"); readingBtn.type = "button";
+          readingBtn.setAttribute("aria-label", "Leitura bíblica de hoje: " + item.reading + ". Abrir na Bíblia do app");
+          readingBtn.appendChild(icon("bookOpen", 18));
+          readingBtn.appendChild(document.createTextNode("Leitura bíblica de hoje: " + item.reading));
+          readingBtn.appendChild(el("span", "go", "Ler na Bíblia"));
+          readingBtn.addEventListener("click", function () {
+            var parsed = parseReference(item.reading);
+            if (parsed) openBibleAt(parsed.bookIndex, parsed.chapter, parsed.verse);
+            else go("biblia");
+          });
+          sheet.appendChild(readingBtn);
+        }
+
         var talkLabel = el("p", "devocional-label");
         talkLabel.appendChild(icon("messageCircle", 19));
         talkLabel.appendChild(document.createTextNode("Uma conversa com o Pai"));
         sheet.appendChild(talkLabel);
         sheet.appendChild(el("p", "devocional-talk",
           "Filho, filha: pega seu café e fica aqui um instante. Ouve o que o Pai quer te lembrar hoje —"));
-        sheet.appendChild(el("p", "devocional-text", item.text));
+
+        // Corpo da página: frase de destaque lateral (margem do
+        // livro), história de abertura com capitular e a reflexão.
+        var body = el("div", "devocional-body");
+        if (item.highlight) {
+          var aside = el("aside", "devocional-aside");
+          aside.appendChild(el("p", "highlight", item.highlight));
+          var meta = el("p", "meta", "Devocional " + (today.index + 1) + " de " + today.total);
+          if (item.reading) meta.appendChild(el("span", "reading-ref", "Leitura: " + item.reading));
+          aside.appendChild(meta);
+          body.appendChild(aside);
+        }
+        if (item.story) body.appendChild(el("p", "devocional-text devocional-story", item.story));
+        (Array.isArray(item.text) ? item.text : [item.text]).forEach(function (paragraph) {
+          body.appendChild(el("p", "devocional-text", paragraph));
+        });
+        sheet.appendChild(body);
 
         if (item.reflect) {
           var reflect = el("div", "devocional-reflect");
@@ -4016,10 +4396,47 @@
           sheet.appendChild(phrase);
         }
 
+        // Anotações pautadas no fim da página, salvas neste aparelho
+        // (mesmo padrão do progresso de leitura e do quiz): cada
+        // devocional guarda a sua anotação para reler depois.
+        var notes = el("div", "devocional-notes");
+        var notesLabel = el("label", "devocional-label");
+        notesLabel.htmlFor = "devocional-notes-field";
+        notesLabel.appendChild(icon("pencil", 19));
+        notesLabel.appendChild(document.createTextNode("Minhas anotações"));
+        notes.appendChild(notesLabel);
+        var notesField = document.createElement("textarea");
+        notesField.id = "devocional-notes-field";
+        notesField.rows = 5;
+        notesField.placeholder = "Escreve aqui o que Deus falou com você hoje…";
+        notesField.setAttribute("aria-describedby", "devocional-notes-status");
+        var notesKey = "oliveira-devocional-nota-" + today.index;
+        var savedNote = "";
+        try { savedNote = window.localStorage.getItem(notesKey) || ""; } catch (e) { /* aparelho sem armazenamento */ }
+        notesField.value = savedNote;
+        notes.appendChild(notesField);
+        var notesStatus = el("p", "notes-status",
+          savedNote ? "Anotação salva neste aparelho." : "Fica salvo neste aparelho, só para você.");
+        notesStatus.id = "devocional-notes-status";
+        notesStatus.setAttribute("aria-live", "polite");
+        notes.appendChild(notesStatus);
+        notesField.addEventListener("input", function () {
+          try {
+            if (notesField.value) window.localStorage.setItem(notesKey, notesField.value);
+            else window.localStorage.removeItem(notesKey);
+            notesStatus.textContent = notesField.value
+              ? "Salvo neste aparelho."
+              : "Fica salvo neste aparelho, só para você.";
+          } catch (e) {
+            notesStatus.textContent = "Este aparelho não guardou a anotação.";
+          }
+        });
+        sheet.appendChild(notes);
+
         var actions = el("div", "devocional-actions");
         var readBtn = pillBtn("Ler na Bíblia do app", "bookMarked");
         readBtn.addEventListener("click", function () {
-          var parsed = parseReference(item.ref);
+          var parsed = parseReference(item.reading || item.ref);
           if (parsed) openBibleAt(parsed.bookIndex, parsed.chapter, parsed.verse);
           else go("biblia");
         });
