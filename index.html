@@ -1292,6 +1292,83 @@
       @media (min-width: 560px) {
         .study-actions { grid-template-columns: 1fr 1fr; }
       }
+      /* Caminhozinho da série na página Estudos: círculos numerados
+         azul royal ligados por uma linha vertical, com um cartão
+         arredondado ao lado de cada capítulo — um chamando o próximo.
+         Publicado é clicável; os que ainda vêm ficam só como convite. */
+      .series-path { margin-top: 2rem; }
+      .series-path h3 {
+        margin: 0; font-family: Georgia, "Times New Roman", Times, serif;
+        font-size: 1.375rem; font-weight: 700; line-height: 1.25;
+        color: var(--heading);
+      }
+      .series-path-sub { margin: 0.25rem 0 0; font-size: 0.875rem; line-height: 1.5; color: var(--dim); }
+      .series-steps { margin: 1.25rem 0 0; padding: 0; list-style: none; }
+      .series-step {
+        position: relative; display: flex; align-items: flex-start;
+        gap: 1rem; padding-bottom: 1rem;
+      }
+      .series-step:last-child { padding-bottom: 0; }
+      /* Linha vertical ligando um círculo ao seguinte. */
+      .series-step:not(:last-child)::before {
+        content: ""; position: absolute; left: calc(1.625rem - 1px);
+        top: 3.25rem; bottom: 0; width: 2px;
+        background: linear-gradient(to bottom, var(--cyan-bright), var(--accent));
+        opacity: 0.45;
+      }
+      .series-num {
+        position: relative; z-index: 1; flex-shrink: 0;
+        display: flex; height: 3.25rem; width: 3.25rem;
+        align-items: center; justify-content: center;
+        border-radius: 9999px; background: var(--accent-grad);
+        color: #ffffff; font-size: 1.25rem; font-weight: 800; line-height: 1;
+        box-shadow: 0 6px 16px rgba(0, 87, 255, 0.32);
+      }
+      .series-step.is-published .series-num {
+        box-shadow: 0 0 0 4px var(--accent-soft), 0 6px 16px rgba(0, 87, 255, 0.32);
+      }
+      .series-step.is-next .series-num {
+        box-shadow: 0 0 0 4px rgba(25, 181, 254, 0.22), 0 6px 16px rgba(0, 87, 255, 0.32);
+      }
+      .series-card {
+        flex: 1 1 auto; min-width: 0; width: 100%;
+        padding: 1rem 1.125rem; text-align: left;
+        background: var(--surface); border: 1px solid var(--border);
+        border-radius: 1rem; box-shadow: 0 8px 24px rgba(16, 42, 77, 0.06);
+      }
+      button.series-card { font: inherit; cursor: pointer; }
+      button.series-card:active { filter: brightness(0.985); }
+      button.series-card:focus-visible {
+        outline: 3px solid var(--cyan-bright); outline-offset: 2px;
+      }
+      .series-step.is-published .series-card { border-color: rgba(0, 87, 255, 0.35); }
+      .series-step.is-upcoming .series-card {
+        background: var(--surface-alt); box-shadow: none;
+      }
+      .series-chapter {
+        display: block; font-size: 0.75rem; font-weight: 800;
+        letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-ink);
+      }
+      .series-step.is-upcoming .series-chapter { color: var(--dim); }
+      .series-title {
+        display: block; margin-top: 0.25rem;
+        font-family: Georgia, "Times New Roman", Times, serif;
+        font-size: 1.125rem; font-weight: 700; line-height: 1.35;
+        color: var(--heading);
+      }
+      .series-teaser {
+        display: block; margin-top: 0.375rem;
+        font-size: 0.875rem; line-height: 1.55; color: var(--dim);
+      }
+      .series-badge {
+        display: inline-flex; align-items: center; gap: 0.375rem;
+        margin-top: 0.75rem; max-width: 100%;
+        padding: 0.3125rem 0.75rem; border-radius: 9999px;
+        font-size: 0.75rem; font-weight: 800; line-height: 1.4;
+      }
+      .series-badge.is-available { background: var(--accent-grad); color: #ffffff; }
+      .series-badge.is-next { background: var(--accent-soft); color: var(--accent-ink); }
+      .series-badge.is-soon { background: #e8eef6; color: var(--dim); }
       .study-whats {
         background: #128c4b; color: #ffffff;
         box-shadow: 0 8px 20px rgba(18, 140, 75, 0.28);
@@ -3255,6 +3332,65 @@
         card.appendChild(body);
         return card;
       }
+      // Caminhozinho da série João Jonas: os 5 capítulos em linha do
+      // tempo vertical, um chamando o próximo. Ao publicar um capítulo
+      // novo em ESTUDOS, trocar o status dele aqui para "published"
+      // (com o studyId) e o do seguinte para "next".
+      var SERIES_PATH = [
+        { n: 1, title: "O homem que atravessou o mundo para pregar no sertão",
+          status: "published", studyId: "joao-jonas-1",
+          badge: "Disponível — toque para ler" },
+        { n: 2, title: "A chegada ao sertão",
+          status: "next", badge: "Amanhã, terça",
+          teaser: "A chegada ao interior do Maranhão, os primeiros cultos e a consagração em Coroatá." },
+        { n: 3, title: "O pregador a pé e a cavalo",
+          status: "upcoming", badge: "Em breve — um por semana, às terças" },
+        { n: 4, title: "O pai de obreiros",
+          status: "upcoming", badge: "Em breve — um por semana, às terças" },
+        { n: 5, title: "O legado",
+          status: "upcoming", badge: "Em breve — um por semana, às terças" }
+      ];
+      function buildSeriesPath() {
+        var wrap = el("section", "series-path");
+        wrap.setAttribute("aria-label", "Capítulos da série João Jonas, o Apóstolo dos Sertões");
+        wrap.appendChild(el("h3", null, "Os 5 capítulos"));
+        wrap.appendChild(el("p", "series-path-sub",
+          "João Jonas, o Apóstolo dos Sertões — um capítulo novo toda terça. Comece pelo primeiro e siga o caminho."));
+
+        var steps = el("ol", "series-steps");
+        SERIES_PATH.forEach(function (item) {
+          var study = null;
+          if (item.studyId) {
+            ESTUDOS.forEach(function (s) { if (s.id === item.studyId) study = s; });
+          }
+          var published = item.status === "published" && study;
+          var li = el("li", "series-step " +
+            (published ? "is-published" : item.status === "next" ? "is-next" : "is-upcoming"));
+          li.appendChild(el("span", "series-num", String(item.n)));
+
+          var card = el(published ? "button" : "div", "series-card");
+          if (published) {
+            card.type = "button";
+            card.setAttribute("aria-label",
+              "Ler o Capítulo " + item.n + ": " + item.title);
+            card.addEventListener("click", function () { openStudy(study); });
+          }
+          card.appendChild(el("span", "series-chapter", "Capítulo " + item.n));
+          card.appendChild(el("span", "series-title", item.title));
+          var teaser = item.teaser ||
+            (study ? study.date + " · " + study.readingTime : "");
+          if (teaser) card.appendChild(el("span", "series-teaser", teaser));
+          var badge = el("span", "series-badge " +
+            (published ? "is-available" : item.status === "next" ? "is-next" : "is-soon"));
+          badge.appendChild(document.createTextNode(item.badge));
+          if (published) badge.appendChild(icon("chevR", 14));
+          card.appendChild(badge);
+          li.appendChild(card);
+          steps.appendChild(li);
+        });
+        wrap.appendChild(steps);
+        return wrap;
+      }
       // Página completa do blog (aba Estudos): todos os cartões.
       function buildStudiesSection() {
         var section = el("section", "band band-white");
@@ -3276,6 +3412,7 @@
           grid.appendChild(buildStudyCard(study, i === 0));
         });
         section.appendChild(grid);
+        section.appendChild(buildSeriesPath());
         return section;
       }
       // Chamada curta dos Estudos no Início: só o convite, o estudo
