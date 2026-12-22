@@ -2179,6 +2179,37 @@
         .quiz-question { font-size: 1.3125rem; }
       }
 
+      /* Botão de voltar igual ao do celular, como Ronaldo pediu:
+         círculo azul royal com seta branca no canto superior esquerdo,
+         logo abaixo do cabeçalho, em toda página menos no Início.
+         A fileira reserva o espaço (não cobre título nem conteúdo) e
+         gruda no topo ao rolar, para a setinha estar sempre à mão sem
+         precisar da barra de baixo. A fileira em si não recebe toque
+         (pointer-events: none) — só o círculo —, para não bloquear o
+         conteúdo que passa por baixo dela durante a rolagem. */
+      .back-row {
+        position: sticky; top: env(safe-area-inset-top, 0px); z-index: 35;
+        padding-top: 0.75rem; pointer-events: none;
+      }
+      .back-row[hidden] { display: none; }
+      .back-fab {
+        pointer-events: auto;
+        display: flex; align-items: center; justify-content: center;
+        height: 2.875rem; width: 2.875rem; border-radius: 9999px;
+        background: var(--accent-grad); color: #ffffff;
+        box-shadow: 0 8px 20px rgba(0, 87, 255, 0.38), 0 0 0 2px #ffffff;
+        transition: transform 0.15s ease;
+      }
+      .back-fab svg { stroke-width: 2.6; }
+      .back-fab:active { transform: scale(0.94); }
+      .back-fab:focus-visible { outline: 3px solid var(--cyan-bright); outline-offset: 2px; }
+      @media (prefers-reduced-motion: reduce) {
+        .back-fab { transition: none; }
+        .back-fab:active { transform: none; }
+      }
+      /* Com a setinha visível, o conteúdo começa logo abaixo dela. */
+      body.has-back main { padding-top: 0.75rem; }
+
       /* Navegação inferior: barra branca, mas nada apagadinho — ícones e
          rótulos em azul vivo saturado, traço grosso; aba ativa com
          pílula azul cheia, ícone branco e rótulo em negrito azul forte.
@@ -2318,6 +2349,12 @@
         </div>
       </div>
     </header>
+
+    <div class="wrap back-row" id="backRow" hidden>
+      <button type="button" class="back-fab" id="backFab" aria-label="Voltar para a página anterior" title="Voltar">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+      </button>
+    </div>
 
     <main class="wrap" id="app" tabindex="-1"></main>
 
@@ -2914,21 +2951,61 @@
           else b.removeAttribute("aria-current");
         });
       }
-      function go(tab) {
+      /* Histórico interno do app para a setinha de voltar: cada vez que
+         a pessoa sai de uma página para outra, a página de onde ela saiu
+         (com a posição da rolagem) entra na pilha. Tocar na setinha
+         desempilha e volta de verdade para onde ela estava, igual ao
+         botão voltar do celular. Sem página anterior (ex.: abriu direto
+         por um link #visitar), a setinha leva ao Início. */
+      var navHistory = [];
+      var backRow = document.getElementById("backRow");
+      var backFab = document.getElementById("backFab");
+      function paintBackBtn() {
+        var show = currentTab !== "inicio";
+        backRow.hidden = !show;
+        document.body.classList.toggle("has-back", show);
+      }
+      function pushHistory() {
+        navHistory.push({ tab: currentTab, scrollY: window.scrollY || 0 });
+        if (navHistory.length > 50) navHistory.shift();
+      }
+      function navigate(tab, restoreScrollY) {
         stopSpeech();
         currentTab = tab;
         paintTabbar();
+        paintBackBtn();
         render();
-        window.scrollTo({ top: 0 });
+        window.scrollTo({ top: restoreScrollY || 0 });
+        if (restoreScrollY) {
+          // Repete no quadro seguinte, depois que imagens e cartões da
+          // página anterior assentarem a altura, para cair no mesmo ponto.
+          window.requestAnimationFrame(function () { window.scrollTo({ top: restoreScrollY }); });
+        }
         // Marca a página no endereço (ex.: #visitar) para o link poder
         // apontar direto para ela, como nos stories do Instagram.
         try { window.history.replaceState(null, "", tab === "inicio" ? window.location.pathname + window.location.search : "#" + tab); } catch (e) { /* sem histórico no quadro incorporado */ }
       }
+      function go(tab) {
+        if (tab !== currentTab) pushHistory();
+        navigate(tab, 0);
+      }
+      function goBack() {
+        var prev = null;
+        while (navHistory.length) {
+          prev = navHistory.pop();
+          if (prev.tab !== currentTab) break;
+          prev = null;
+        }
+        navigate(prev ? prev.tab : "inicio", prev ? prev.scrollY : 0);
+      }
+      backFab.addEventListener("click", goBack);
       function openBibleAt(bookIndex, chapter, verse) {
         stopSpeech();
+        if (currentTab !== "biblia") pushHistory();
         bibleTarget = { bookIndex: bookIndex, chapter: chapter, verse: verse || null };
         currentTab = "biblia";
         paintTabbar();
+        paintBackBtn();
         render();
       }
       function render() {
@@ -3665,13 +3742,6 @@
       function renderEstudo() {
         var study = selectedStudy || ESTUDOS[0];
         var root = el("div", "tab-panel gap-lg");
-        var back = el("button", "news-back"); back.type = "button";
-        back.setAttribute("aria-label", "Voltar para Estudos");
-        back.appendChild(icon("chevL", 18));
-        back.appendChild(document.createTextNode("Voltar para Estudos"));
-        back.addEventListener("click", function () { go("estudos"); });
-        var backRow = el("div"); backRow.appendChild(back);
-        root.appendChild(backRow);
 
         var article = el("article", "news-reader");
         article.appendChild(buildStudyMedia(study));
@@ -4546,12 +4616,6 @@
         var item = today.item;
         var root = el("div", "tab-panel gap-lg");
 
-        var back = el("button", "back-btn"); back.type = "button";
-        back.appendChild(icon("arrowLeft", 16));
-        back.appendChild(document.createTextNode("Início"));
-        back.addEventListener("click", function () { go("inicio"); });
-        root.appendChild(back);
-
         // A folha do dia: café/creme, como página de livro devocional.
         var sheet = el("article", "devocional-sheet");
         sheet.setAttribute("aria-label", "Devocional de hoje: " + item.title);
@@ -4772,12 +4836,6 @@
         var root = el("div", "tab-panel gap-lg");
         var platform = devicePlatform();
 
-        var back = el("button", "back-btn"); back.type = "button";
-        back.appendChild(icon("arrowLeft", 16));
-        back.appendChild(document.createTextNode("Início"));
-        back.addEventListener("click", function () { go("inicio"); });
-        root.appendChild(back);
-
         var head = el("div");
         head.appendChild(el("p", "gold-kicker", "No teu celular"));
         var title = sectionTitle("Instalar o app");
@@ -4919,12 +4977,6 @@
       // "Como chegar".
       function renderVisitar() {
         var root = el("div", "tab-panel gap-lg");
-
-        var back = el("button", "back-btn"); back.type = "button";
-        back.appendChild(icon("arrowLeft", 16));
-        back.appendChild(document.createTextNode("Início"));
-        back.addEventListener("click", function () { go("inicio"); });
-        root.appendChild(back);
 
         var head = el("div");
         head.appendChild(el("p", "gold-kicker", "Seja bem-vindo"));
@@ -5094,12 +5146,6 @@
       }
       function renderJuventude() {
         var root = el("div", "tab-panel gap-lg");
-
-        var back = el("button", "back-btn"); back.type = "button";
-        back.appendChild(icon("arrowLeft", 16));
-        back.appendChild(document.createTextNode("Início"));
-        back.addEventListener("click", function () { go("inicio"); });
-        root.appendChild(back);
 
         var head = el("div");
         head.appendChild(el("p", "gold-kicker", "Espaço da juventude"));
@@ -5728,12 +5774,6 @@
         var rankingFailed = false;
         var syncing = false;
 
-        var back = el("button", "back-btn"); back.type = "button";
-        back.appendChild(icon("arrowLeft", 16));
-        back.appendChild(document.createTextNode("Início"));
-        back.addEventListener("click", function () { go("inicio"); });
-        root.appendChild(back);
-
         var hero = el("section", "reading-hero");
         hero.appendChild(el("p", "kicker", "Plano de leitura bíblica"));
         hero.appendChild(el("h3", null, "Leia a Bíblia com a igreja, um dia de cada vez"));
@@ -6354,12 +6394,6 @@
       }
       function renderQuiz() {
         var root = el("div", "tab-panel gap-lg");
-
-        var back = el("button", "back-btn"); back.type = "button";
-        back.appendChild(icon("arrowLeft", 16));
-        back.appendChild(document.createTextNode("Início"));
-        back.addEventListener("click", function () { go("inicio"); });
-        root.appendChild(back);
 
         var hero = el("section", "quiz-hero");
         hero.appendChild(el("p", "kicker", "Quiz bíblico"));
@@ -7227,6 +7261,7 @@
       if (startHash === "noticia") startHash = "estudo";
       if (startHash === "visitar" || startHash === "juventude" || startHash === "quiz" || startHash === "instalar" || startHash === "devocional" || startHash === "estudo" || TABS.some(function (t) { return t.id === startHash; })) currentTab = startHash;
       paintTabbar();
+      paintBackBtn();
       render();
     </script>
   </body>
