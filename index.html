@@ -2448,6 +2448,56 @@
       .stack { display: flex; flex-direction: column; gap: 1rem; }
       .stack-sm { display: flex; flex-direction: column; gap: 0.75rem; }
       .mt { margin-top: 0.75rem; }
+
+      /* Saudação "A paz do Senhor!": cartão que aparece no primeiro
+         toque do dia, junto com o sininho suave, e some sozinho.
+         Fica no topo, acima do conteúdo, sem travar a navegação. */
+      .paz-toast {
+        position: fixed; z-index: 60;
+        top: calc(env(safe-area-inset-top, 0px) + 0.75rem);
+        left: 50%; transform: translate(-50%, -0.75rem);
+        width: min(92vw, 26rem);
+        display: flex; align-items: center; gap: 0.75rem;
+        padding: 0.75rem 0.875rem;
+        border-radius: 1.125rem;
+        background:
+          radial-gradient(90% 170% at 108% -20%, rgba(25, 181, 254, 0.55), rgba(25, 181, 254, 0) 55%),
+          linear-gradient(120deg, #0033a0 0%, #0057ff 60%, #0080ff 100%);
+        color: #ffffff;
+        box-shadow: 0 16px 36px rgba(0, 38, 110, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.25) inset;
+        opacity: 0; pointer-events: none;
+        transition: opacity 0.35s ease, transform 0.35s ease;
+      }
+      .paz-toast.is-show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+      .paz-toast .paz-bell {
+        display: flex; align-items: center; justify-content: center;
+        height: 2.625rem; width: 2.625rem; flex-shrink: 0;
+        border-radius: 9999px; background: rgba(255, 255, 255, 0.18);
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35) inset;
+        color: #ffffff;
+      }
+      .paz-toast .paz-text { min-width: 0; flex: 1; }
+      .paz-toast .paz-title {
+        margin: 0; font-family: Georgia, "Times New Roman", Times, serif;
+        font-size: 1.1875rem; font-weight: 700; line-height: 1.2; color: #ffffff;
+      }
+      .paz-toast .paz-sub { margin: 0.125rem 0 0; font-size: 0.8125rem; line-height: 1.35; color: var(--cyan-on-royal); }
+      .paz-toast .paz-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 0.125rem; flex-shrink: 0; }
+      .paz-toast .paz-close {
+        display: flex; align-items: center; justify-content: center;
+        height: 2rem; width: 2rem; border-radius: 9999px; color: #ffffff;
+      }
+      .paz-toast .paz-close:hover, .paz-toast .paz-close:focus-visible { background: rgba(255, 255, 255, 0.2); }
+      .paz-toast .paz-mute {
+        padding: 0.25rem 0.5rem; border-radius: 9999px;
+        font-size: 0.75rem; font-weight: 600; line-height: 1.2;
+        color: var(--cyan-on-royal); text-decoration: underline; text-underline-offset: 2px;
+        white-space: nowrap;
+      }
+      .paz-toast .paz-mute:hover, .paz-toast .paz-mute:focus-visible { color: #ffffff; background: rgba(255, 255, 255, 0.16); }
+      @media (prefers-reduced-motion: reduce) {
+        .paz-toast { transition: opacity 0.15s ease; transform: translate(-50%, 0); }
+      }
     </style>
   </head>
   <body>
@@ -7541,6 +7591,158 @@
       paintTabbar();
       paintBackBtn();
       render();
+    </script>
+    <script>
+      /* ============ Saudação "A paz do Senhor!" ============
+         Ao abrir o app, no primeiro toque/clique/tecla da pessoa
+         (o navegador bloqueia som automático sem interação), toca
+         um sininho suave gerado na hora pelo WebAudio — sem arquivo
+         externo — e mostra o cartão "A paz do Senhor!", que some
+         sozinho. Só uma vez por dia em cada aparelho (a data fica
+         guardada no localStorage) e quem tocar em "Não mostrar
+         mais" não recebe a saudação de novo neste aparelho. */
+      (function () {
+        "use strict";
+        var DAY_KEY = "oliveira-paz-do-senhor-dia";
+        var MUTE_KEY = "oliveira-paz-do-senhor-silenciado";
+
+        function storageGet(key) {
+          try { return window.localStorage.getItem(key); } catch (e) { return null; }
+        }
+        function storageSet(key, value) {
+          try { window.localStorage.setItem(key, value); } catch (e) { /* aparelho sem armazenamento */ }
+        }
+        function todayKey() {
+          var now = new Date();
+          var month = String(now.getMonth() + 1);
+          var day = String(now.getDate());
+          if (month.length < 2) month = "0" + month;
+          if (day.length < 2) day = "0" + day;
+          return now.getFullYear() + "-" + month + "-" + day;
+        }
+
+        if (storageGet(MUTE_KEY) === "1") return;
+        if (storageGet(DAY_KEY) === todayKey()) return;
+
+        var done = false;
+
+        function bellTone(ctx, freq, startAt, peak, decay) {
+          // Um toque de sino: nota principal + harmônicos que apagam
+          // rápido, com volume baixo para ser suave.
+          var partials = [
+            { ratio: 1, gain: 1 },
+            { ratio: 2, gain: 0.45 },
+            { ratio: 2.99, gain: 0.18 },
+            { ratio: 4.16, gain: 0.07 }
+          ];
+          partials.forEach(function (p) {
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.value = freq * p.ratio;
+            gain.gain.setValueAtTime(0.0001, startAt);
+            gain.gain.exponentialRampToValueAtTime(Math.max(peak * p.gain, 0.0002), startAt + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, startAt + decay);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(startAt);
+            osc.stop(startAt + decay + 0.05);
+          });
+        }
+
+        function playBell() {
+          var AudioCtor = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtor) return;
+          try {
+            var ctx = new AudioCtor();
+            if (ctx.state === "suspended") ctx.resume();
+            var t = ctx.currentTime + 0.02;
+            // Dois toques suaves, como sino de igreja ao longe.
+            bellTone(ctx, 659.25, t, 0.14, 1.6);
+            bellTone(ctx, 880, t + 0.38, 0.11, 1.9);
+            window.setTimeout(function () {
+              try { ctx.close(); } catch (e) { /* já fechado */ }
+            }, 2800);
+          } catch (e) { /* sem som neste aparelho: o cartão aparece mesmo assim */ }
+        }
+
+        function showToast() {
+          var toast = document.createElement("div");
+          toast.className = "paz-toast";
+          toast.setAttribute("role", "status");
+          toast.setAttribute("aria-live", "polite");
+
+          var bell = document.createElement("span");
+          bell.className = "paz-bell";
+          bell.setAttribute("aria-hidden", "true");
+          bell.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>';
+
+          var text = document.createElement("div");
+          text.className = "paz-text";
+          var title = document.createElement("p");
+          title.className = "paz-title";
+          title.textContent = "A paz do Senhor!";
+          var sub = document.createElement("p");
+          sub.className = "paz-sub";
+          sub.textContent = "Uma igreja viva para um Deus vivo!";
+          text.appendChild(title);
+          text.appendChild(sub);
+
+          var actions = document.createElement("div");
+          actions.className = "paz-actions";
+          var closeBtn = document.createElement("button");
+          closeBtn.type = "button";
+          closeBtn.className = "paz-close";
+          closeBtn.setAttribute("aria-label", "Fechar a saudação");
+          closeBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+          var muteBtn = document.createElement("button");
+          muteBtn.type = "button";
+          muteBtn.className = "paz-mute";
+          muteBtn.textContent = "Não mostrar mais";
+          actions.appendChild(closeBtn);
+          actions.appendChild(muteBtn);
+
+          toast.appendChild(bell);
+          toast.appendChild(text);
+          toast.appendChild(actions);
+          document.body.appendChild(toast);
+
+          var hideTimer = null;
+          function hide() {
+            if (hideTimer) window.clearTimeout(hideTimer);
+            toast.classList.remove("is-show");
+            window.setTimeout(function () {
+              if (toast.parentNode) toast.parentNode.removeChild(toast);
+            }, 400);
+          }
+          closeBtn.addEventListener("click", hide);
+          muteBtn.addEventListener("click", function () {
+            storageSet(MUTE_KEY, "1");
+            hide();
+          });
+
+          // Entra com um respiro depois do toque e some sozinho.
+          window.requestAnimationFrame(function () {
+            window.requestAnimationFrame(function () { toast.classList.add("is-show"); });
+          });
+          hideTimer = window.setTimeout(hide, 6500);
+        }
+
+        function greet() {
+          if (done) return;
+          done = true;
+          document.removeEventListener("pointerdown", greet, true);
+          document.removeEventListener("keydown", greet, true);
+          // Marca o dia antes de tocar: recarregar a página no mesmo
+          // dia não repete a saudação.
+          storageSet(DAY_KEY, todayKey());
+          playBell();
+          showToast();
+        }
+
+        document.addEventListener("pointerdown", greet, true);
+        document.addEventListener("keydown", greet, true);
+      })();
     </script>
   </body>
 </html>
