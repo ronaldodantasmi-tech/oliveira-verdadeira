@@ -2046,6 +2046,61 @@
       .devocional-nav-today:active { filter: brightness(1.15); }
       .devocional-nav-today:focus-visible { outline: 3px solid #c08552; outline-offset: 2px; }
       .devocional-nav-bottom { margin-top: 1.75rem; }
+      /* Marcador de livro: quando a pessoa marca "Li este
+         devocional", uma fitinha verde-oliva (a oliveira da casa)
+         desce do topo da folha, como marcador de Bíblia, e o dia
+         ganha o ✓ verde na lista dos últimos dias. */
+      .devocional-sheet { position: relative; }
+      .devocional-bookmark {
+        position: absolute; top: -1px; right: 1.125rem; z-index: 2;
+        display: flex; justify-content: center; pointer-events: none;
+        width: 2.375rem; height: 4.75rem; padding-top: 0.625rem;
+        color: #fff8ec;
+        background: linear-gradient(180deg, #5a8731 0%, #3f6212 100%);
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.875rem), 0 100%);
+        filter: drop-shadow(0 4px 6px rgba(63, 98, 18, 0.35));
+        animation: devocional-bookmark-in 0.45s ease-out;
+      }
+      .devocional-bookmark[hidden] { display: none; }
+      @keyframes devocional-bookmark-in {
+        from { transform: translateY(-105%); }
+        to { transform: translateY(0); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .devocional-bookmark { animation: none; }
+      }
+      .devocional-date .read-chip {
+        display: inline-flex; align-items: center; gap: 0.25rem;
+        padding: 0.1875rem 0.625rem; border-radius: 9999px;
+        background: #4f772d; color: #ffffff;
+        font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.02em;
+      }
+      .devocional-date .read-chip[hidden] { display: none; }
+      .devocional-read-wrap { margin-top: 1.75rem; }
+      .devocional-read-btn {
+        display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+        width: 100%; min-height: 3.375rem; padding: 0.75rem 1rem;
+        border-radius: 9999px; border: 2px solid #a44f24; background: #fffdf8;
+        font-size: 1rem; font-weight: 800; line-height: 1.3; color: #a44f24;
+        text-align: center;
+      }
+      .devocional-read-btn:active { background: #f7ead7; }
+      .devocional-read-btn:focus-visible { outline: 3px solid #c08552; outline-offset: 2px; }
+      .devocional-read-btn.is-read {
+        border-color: #3f6212; background: #4f772d; color: #ffffff;
+        box-shadow: 0 8px 20px rgba(63, 98, 18, 0.30);
+      }
+      .devocional-read-btn.is-read:active { filter: brightness(1.08); background: #4f772d; }
+      .devocional-read-status {
+        margin: 0.5rem 0 0; text-align: center;
+        font-size: 0.875rem; font-weight: 600; line-height: 1.5; color: #8a5a33;
+      }
+      .devocional-history-item .read-mark {
+        display: flex; flex-shrink: 0; align-items: center; justify-content: center;
+        height: 2rem; width: 2rem; border-radius: 9999px;
+        background: #4f772d; color: #ffffff;
+      }
+      .devocional-history-item .read-mark[hidden] { display: none; }
       /* Virada de folha ao trocar de dia: a página nova entra girando
          a partir da lombada, no sentido da navegação. */
       @keyframes devocional-turn-next {
@@ -4786,6 +4841,7 @@
           offset: offset,
           day: day,
           monthShort: monthsShort[month - 1],
+          dateKey: year + "-" + (month < 10 ? "0" : "") + month + "-" + (day < 10 ? "0" : "") + day,
           dateLabel: weekdays[target.getUTCDay()] + ", " + day + " de " + months[month - 1] + " de " + year,
           shortDateLabel: weekdaysShort[target.getUTCDay()] + ", " + day + " de " + months[month - 1] +
             (year !== now.year ? " de " + year : "")
@@ -4850,6 +4906,22 @@
         nav.appendChild(nextBtn);
         return nav;
       }
+      // "Li este devocional": a marcação fica salva neste aparelho
+      // pela data do dia (mesmo padrão das anotações), então cada
+      // dia guarda o seu ✓ — e quando o mesmo texto volta no ciclo
+      // seguinte, ele vem limpinho para ler de novo.
+      function devocionalLidoKey(day) { return "oliveira-devocional-lido-" + day.dateKey; }
+      function devocionalEstaLido(day) {
+        try { return window.localStorage.getItem(devocionalLidoKey(day)) === "1"; }
+        catch (e) { return false; }
+      }
+      function marcarDevocionalLido(day, lido) {
+        try {
+          if (lido) window.localStorage.setItem(devocionalLidoKey(day), "1");
+          else window.localStorage.removeItem(devocionalLidoKey(day));
+          return true;
+        } catch (e) { return false; }
+      }
       // Lista dos últimos dias, cada um com sua data: hoje e os dias
       // anteriores. Começa mostrando a última semana e abre para os
       // 31 do banco (um ciclo inteiro), para reler qualquer um.
@@ -4858,7 +4930,7 @@
         section.setAttribute("aria-label", "Devocionais dos últimos dias");
         section.appendChild(el("h3", null, "Devocionais dos últimos dias"));
         section.appendChild(el("p", "history-sub",
-          "Perdeu algum café? Toca num dia para reler — cada um com a sua data, o seu versículo e as suas anotações."));
+          "Perdeu algum café? Toca num dia para reler — cada um com a sua data, o seu versículo e as suas anotações. Os que você já leu ganham o ✓ verde."));
         var list = el("ul", "devocional-history-list");
         var total = DEVOCIONAIS.length;
         var visibleCount = 7;
@@ -4867,12 +4939,16 @@
           var isCurrent = day.offset === currentOffset;
           var li = el("li");
           if (back >= visibleCount) li.hidden = true;
-          var btn = el("button", "devocional-history-item" + (isCurrent ? " current" : ""));
+          var lido = devocionalEstaLido(day);
+          var btn = el("button", "devocional-history-item" + (isCurrent ? " current" : "") + (lido ? " is-read" : ""));
           btn.type = "button";
+          btn.setAttribute("data-devocional-offset", String(day.offset));
           if (isCurrent) btn.setAttribute("aria-current", "true");
           btn.setAttribute("aria-label",
             "Abrir o devocional " + devocionalDayPhrase(day) + ", " + day.dateLabel +
-            ": “" + day.item.title + "”, " + day.item.ref + (isCurrent ? ". É o que você está lendo agora" : ""));
+            ": “" + day.item.title + "”, " + day.item.ref +
+            (lido ? ". Já marcado como lido" : "") +
+            (isCurrent ? ". É o que você está lendo agora" : ""));
           var chip = el("span", "date-chip");
           chip.appendChild(el("span", "d", String(day.day)));
           chip.appendChild(el("span", "m", day.monthShort));
@@ -4880,10 +4956,15 @@
           var mid = el("span", "mid");
           mid.appendChild(el("span", "when",
             devocionalDayWord(day.offset) + " · " + day.shortDateLabel +
-            (isCurrent ? " · lendo agora" : "")));
+            (isCurrent ? " · lendo agora" : "") + (lido ? " · lido" : "")));
           mid.appendChild(el("span", "ttl", day.item.title));
           mid.appendChild(el("span", "ref", day.item.ref));
           btn.appendChild(mid);
+          var readMark = el("span", "read-mark");
+          readMark.setAttribute("aria-hidden", "true");
+          readMark.appendChild(icon("check", 16));
+          readMark.hidden = !lido;
+          btn.appendChild(readMark);
           var chev = el("span", "chev"); chev.appendChild(icon("chevR", 20));
           btn.appendChild(chev);
           (function (targetOffset) {
@@ -4934,6 +5015,13 @@
         sheet.setAttribute("aria-label",
           "Devocional " + devocionalDayPhrase(today) + ", " + today.dateLabel + ": " + item.title);
 
+        var lido = devocionalEstaLido(today);
+        var bookmark = el("div", "devocional-bookmark");
+        bookmark.setAttribute("aria-hidden", "true");
+        bookmark.appendChild(icon("check", 20));
+        bookmark.hidden = !lido;
+        sheet.appendChild(bookmark);
+
         var cup = el("div", "devocional-cup");
         cup.appendChild(icon("coffee", 32));
         sheet.appendChild(cup);
@@ -4946,6 +5034,11 @@
         dateLine.appendChild(el("span", "day-word", devocionalDayWord(today.offset)));
         dateLine.appendChild(icon("calendar", 17));
         dateLine.appendChild(document.createTextNode(today.shortDateLabel));
+        var readChip = el("span", "read-chip");
+        readChip.appendChild(icon("check", 14));
+        readChip.appendChild(document.createTextNode("Lido"));
+        readChip.hidden = !lido;
+        dateLine.appendChild(readChip);
         sheet.appendChild(dateLine);
         sheet.appendChild(buildDevocionalNav(today.offset));
 
@@ -5030,6 +5123,61 @@
           phrase.appendChild(el("p", "phrase-ref", item.title + " · " + item.ref));
           sheet.appendChild(phrase);
         }
+
+        // Marcar como lido, como quem põe o marcador na página do
+        // livro: o botão marca/desmarca, a fitinha desce na folha,
+        // o selo "Lido" aparece junto da data e o dia ganha o ✓ na
+        // lista dos últimos dias — tudo salvo neste aparelho.
+        var readWrap = el("div", "devocional-read-wrap");
+        var markBtn = el("button", "devocional-read-btn"); markBtn.type = "button";
+        var markStatus = el("p", "devocional-read-status");
+        markStatus.setAttribute("aria-live", "polite");
+        function paintMarkBtn() {
+          markBtn.classList.toggle("is-read", lido);
+          markBtn.setAttribute("aria-pressed", lido ? "true" : "false");
+          markBtn.setAttribute("aria-label", lido
+            ? "Devocional " + devocionalDayPhrase(today) + " marcado como lido. Toque para desmarcar"
+            : "Marcar o devocional " + devocionalDayPhrase(today) + " como lido");
+          markBtn.innerHTML = "";
+          markBtn.appendChild(icon("check", 20));
+          markBtn.appendChild(el("span", null, lido ? "Devocional lido" : "Li este devocional"));
+          bookmark.hidden = !lido;
+          readChip.hidden = !lido;
+          var historyItem = document.querySelector(
+            '.devocional-history-item[data-devocional-offset="' + today.offset + '"]');
+          if (historyItem) {
+            historyItem.classList.toggle("is-read", lido);
+            var mark = historyItem.querySelector(".read-mark");
+            if (mark) mark.hidden = !lido;
+            historyItem.setAttribute("aria-label",
+              "Abrir o devocional " + devocionalDayPhrase(today) + ", " + today.dateLabel +
+              ": “" + item.title + "”, " + item.ref +
+              (lido ? ". Já marcado como lido" : "") +
+              ". É o que você está lendo agora");
+            var when = historyItem.querySelector(".when");
+            if (when) when.textContent = devocionalDayWord(today.offset) + " · " +
+              today.shortDateLabel + " · lendo agora" + (lido ? " · lido" : "");
+          }
+        }
+        paintMarkBtn();
+        markStatus.textContent = lido
+          ? "Você já marcou este devocional como lido neste aparelho. Toque no botão para desmarcar."
+          : "Terminou de ler? Marca aqui, como quem põe o marcador no livro.";
+        markBtn.addEventListener("click", function () {
+          var next = !lido;
+          if (!marcarDevocionalLido(today, next)) {
+            markStatus.textContent = "Este aparelho não guardou a marcação.";
+            return;
+          }
+          lido = next;
+          paintMarkBtn();
+          markStatus.textContent = lido
+            ? "✓ Marcado como lido. Deus te abençoe!"
+            : "Marcação retirada. Quando ler, é só marcar de novo.";
+        });
+        readWrap.appendChild(markBtn);
+        readWrap.appendChild(markStatus);
+        sheet.appendChild(readWrap);
 
         // Anotações pautadas no fim da página, salvas neste aparelho
         // (mesmo padrão do progresso de leitura e do quiz): cada
