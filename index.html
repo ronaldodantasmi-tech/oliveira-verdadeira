@@ -4211,32 +4211,17 @@
         var avisos = el("section"); avisos.setAttribute("aria-label", "Avisos");
         avisos.appendChild(buildCarousel());
         root.appendChild(avisos);
+        // Versículo do dia acima da imagem da igreja, como Ronaldo
+        // pediu em 23/12 (preenchido mais abaixo).
+        var verseBand = el("section", "band band-white");
+        verseBand.setAttribute("aria-label", "Versículo do dia");
+        root.appendChild(verseBand);
         // Abertura visual: foto grande da fachada com véu azul e onda.
         root.appendChild(buildHomeHero());
-        // Faixa branca logo depois da foto azul: versículo do dia e o
-        // convite "Quero visitar" (preenchida mais abaixo).
-        var verseBand = el("section", "band band-white");
-        verseBand.setAttribute("aria-label", "Versículo do dia e convite para visitar");
-        root.appendChild(verseBand);
         // Contagem regressiva para o próximo culto — entra no Início
         // logo abaixo do carrossel de avisos, como Ronaldo pediu
         // (carrossel acima do culto com o cronômetro).
         var countdownSec = buildCountdown();
-
-        // Quero visitar — acesso em destaque para quem ainda não conhece
-        var visitCta = el("button", "visit-row"); visitCta.type = "button";
-        visitCta.setAttribute("aria-label", "Quero visitar: endereço, horários dos cultos e como chegar");
-        var visitPin = el("span", "pin"); visitPin.appendChild(icon("mapPin", 24));
-        visitCta.appendChild(visitPin);
-        var visitMid = el("span"); visitMid.style.cssText = "min-width:0;flex:1";
-        visitMid.appendChild(el("span", "ttl", "Quero visitar"));
-        visitMid.appendChild(el("span", "sub", CHURCH_STREET + " · Centro"));
-        visitMid.appendChild(el("span", "visit-map-tag", "Ver no mapa e como chegar"));
-        visitCta.appendChild(visitMid);
-        var visitChev = el("span", "chev"); visitChev.appendChild(icon("chevR", 22));
-        visitCta.appendChild(visitChev);
-        visitCta.addEventListener("click", function () { go("visitar"); });
-        // entra na faixa branca, abaixo do versículo (ver adiante)
 
         // Cronômetro do próximo culto (o carrossel subiu para
         // entre a faixa em loop e a abertura).
@@ -4375,7 +4360,6 @@
         vb.appendChild(verseRef); vb.appendChild(verseCredit); vb.appendChild(readBtn);
         verseSection.appendChild(vb);
         verseBand.appendChild(verseSection);
-        verseBand.appendChild(visitCta);
 
         function showVerse(v) {
           verseText.textContent = "“" + v.text + "”";
