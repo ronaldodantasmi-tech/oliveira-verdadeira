@@ -1203,6 +1203,15 @@
         text-transform: uppercase; letter-spacing: 0.12em; color: var(--cyan-on-royal);
       }
       .countdown .cd-note { margin: 0.875rem 0 0; font-size: 0.875rem; line-height: 1.5; color: #eaf6ff; }
+      /* Aviso de exceção (sem culto / a confirmar) dentro da contagem:
+         caixa clara pra pessoa bater o olho e entender na hora. */
+      .countdown .cd-notice {
+        margin: 0.875rem 0 0; padding: 0.75rem 0.875rem; border-radius: 0.875rem;
+        background: rgba(255, 255, 255, 0.92); color: var(--royal-deep);
+        font-size: 0.9375rem; font-weight: 700; line-height: 1.45;
+      }
+      .countdown .cd-notice[hidden] { display: none; }
+      .countdown .cd-grid[hidden] { display: none; }
       .countdown .cd-btn {
         display: inline-flex; align-items: center; gap: 0.4375rem; margin-top: 1rem;
         min-height: 2.75rem; border-radius: 9999px; padding: 0.5625rem 1.125rem;
@@ -1267,6 +1276,15 @@
         font-size: 0.6875rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
       }
       .tl-today-badge.is-live { background: #ff5a5a; color: #ffffff; }
+      /* Selo de exceção da semana (Natal, a confirmar, entrega de cargos) */
+      .tl-exc-badge {
+        border-radius: 9999px; padding: 0.125rem 0.5625rem;
+        background: #fde68a; color: #92400e;
+        font-size: 0.6875rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
+        white-space: nowrap;
+      }
+      .tl-exc-badge.is-special { background: var(--cyan-bright); color: var(--royal-deep); }
+      .tl-item.is-cancelled .tl-name { color: var(--dim); }
       @media (max-width: 380px) {
         .tl-item { gap: 0.6875rem; }
         .tl-day { height: 2.625rem; width: 2.625rem; font-size: 0.6875rem; }
@@ -2954,28 +2972,99 @@
         5: [[19, 30, 21, 0, "Culto de Ensino"]],
         6: [[19, 30, 21, 0, "Culto de Mocidade"]]
       };
+      /* ============ Exceções de culto (editar aqui) ============
+         Quando Ronaldo disser "hoje não tem culto" (ou "sábado está a
+         confirmar", "domingo é entrega de cargos"), é só acrescentar
+         uma linha nesta lista com a data daquela semana:
+           date:  "AAAA-MM-DD" do dia do culto
+           type:  "cancelado"   -> sem culto; contagem pula esse dia
+                  "a-confirmar" -> não promete; contagem pula e avisa
+                  "especial"    -> tem culto, com nome de destaque
+           name:  nome do culto na grade (ex.: "Culto de Mocidade").
+                  Sem name, a exceção vale pra todos os cultos do dia.
+           label: texto que aparece na programação/faixa de avisos
+           reason: motivo curto ("véspera de Natal", "Natal")
+         Exceção de data passada some sozinha da tela — não precisa
+         apagar, mas pode limpar de vez em quando. Confirmou um
+         "a-confirmar"? Troca o type pra "especial" (ou apaga a linha
+         se for culto normal); cancelou de vez? Troca pra "cancelado". */
+      var SERVICE_EXCEPTIONS = [
+        { date: "2026-12-24", type: "cancelado", name: "Círculo de Oração",
+          label: "Sem culto — véspera de Natal", reason: "véspera de Natal" },
+        { date: "2026-12-25", type: "cancelado", name: "Culto de Ensino",
+          label: "Sem culto — Natal", reason: "Natal" },
+        { date: "2026-12-26", type: "a-confirmar", name: "Culto de Mocidade",
+          label: "Culto de Mocidade — a confirmar" },
+        { date: "2026-12-27", type: "especial", name: "Culto Evangelístico",
+          label: "Culto Evangelístico — Entrega de Cargos" }
+      ];
+      function serviceDateKey(year, month, day) {
+        var dt = new Date(Date.UTC(year, month - 1, day, 12, 0));
+        return dt.getUTCFullYear() + "-" +
+          String(dt.getUTCMonth() + 1).padStart(2, "0") + "-" +
+          String(dt.getUTCDate()).padStart(2, "0");
+      }
+      function exceptionFor(dateKey, name) {
+        for (var i = 0; i < SERVICE_EXCEPTIONS.length; i++) {
+          var e = SERVICE_EXCEPTIONS[i];
+          if (e.date === dateKey && (!e.name || e.name === name)) return e;
+        }
+        return null;
+      }
+      // Exceções de hoje em diante (vencida some sozinha), em ordem.
+      function upcomingExceptions(now) {
+        now = now || churchNow();
+        var todayKey = serviceDateKey(now.year, now.month, now.day);
+        return SERVICE_EXCEPTIONS.filter(function (e) { return e.date >= todayKey; })
+          .sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+      }
+      function exceptionDateLabel(dateKey) {
+        var parts = dateKey.split("-");
+        var dt = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]), 12, 0));
+        return dt.toLocaleDateString("pt-BR", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" });
+      }
       var WEEKDAY_SHORT = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"];
       // Programação da semana em linha do tempo, com o dia de hoje
       // destacado (e "Agora" quando o culto está acontecendo).
       function buildScheduleList() {
         var now = churchNow();
         var state = serviceState(now);
+        var todayKey = serviceDateKey(now.year, now.month, now.day);
         var ul = el("ul", "timeline");
         SERVICE_SCHEDULE.forEach(function (s) {
           var isToday = s.weekday === now.weekday;
-          var li = el("li", "tl-item" + (isToday ? " is-today" : "") + (s.times ? "" : " is-muted"));
+          // Data deste dia na semana atual (domingo a sábado): é ela
+          // que casa com a lista de exceções. Exceção vencida não entra.
+          var dateKey = serviceDateKey(now.year, now.month, now.day + (s.weekday - now.weekday));
+          var exc = dateKey >= todayKey ? exceptionFor(dateKey, s.name) : null;
+          var li = el("li", "tl-item" + (isToday ? " is-today" : "") + (s.times ? "" : " is-muted") +
+            (exc && exc.type === "cancelado" ? " is-cancelled" : ""));
           if (isToday) li.setAttribute("aria-current", "date");
           li.appendChild(el("span", "tl-day", WEEKDAY_SHORT[s.weekday]));
           var main = el("span", "tl-main");
-          main.appendChild(el("span", "tl-name", s.name));
-          main.appendChild(el("span", "tl-fullday", s.day + (s.times ? "" : " · sem horário fixo")));
+          main.appendChild(el("span", "tl-name", exc ? exc.label : s.name));
+          var fullday = s.day;
+          if (exc) {
+            fullday = exceptionDateLabel(dateKey);
+            if (exc.type === "cancelado") fullday += " · " + s.name + " cancelado";
+            else if (exc.type === "a-confirmar") fullday += " · aguardando confirmação do pastor";
+          } else if (!s.times) fullday += " · sem horário fixo";
+          main.appendChild(el("span", "tl-fullday", fullday));
           li.appendChild(main);
           var side = el("span", "tl-side");
           if (isToday) {
-            var liveHere = state && state.live && state.weekday === s.weekday && state.name === s.name;
+            var liveHere = state && state.live && state.weekday === s.weekday &&
+              (state.baseName || state.name) === s.name && state.dateKey === dateKey;
             side.appendChild(el("span", "tl-today-badge" + (liveHere ? " is-live" : ""), liveHere ? "Agora" : "Hoje"));
           }
-          if (s.times) side.appendChild(el("span", "tl-time", s.times));
+          if (exc) {
+            side.appendChild(el("span", "tl-exc-badge" + (exc.type === "especial" ? " is-special" : ""),
+              exc.type === "cancelado" ? "Sem culto" :
+              exc.type === "a-confirmar" ? "A confirmar" : "Especial"));
+          }
+          if (s.times && !(exc && exc.type === "cancelado")) {
+            side.appendChild(el("span", "tl-time", s.times));
+          }
           if (side.children.length) li.appendChild(side);
           ul.appendChild(li);
         });
@@ -3609,21 +3698,40 @@
       // começar (ou, se já começou, para terminar).
       function serviceState(now) {
         now = now || churchNow();
-        for (var off = 0; off < 8; off++) {
+        // Culto "a confirmar" que vem antes do próximo confirmado:
+        // a contagem pula pra ele não prometer o que não está certo,
+        // mas guarda aqui pra avisar na tela.
+        var pending = null;
+        for (var off = 0; off < 21; off++) {
           var day = (now.weekday + off) % 7;
           var times = SERVICE_TIMES[day];
           if (!times) continue;
+          var dateKey = serviceDateKey(now.year, now.month, now.day + off);
           for (var i = 0; i < times.length; i++) {
             var t = times[i];
             var start = Date.UTC(now.year, now.month - 1, now.day + off, t[0], t[1], 0);
             var end = Date.UTC(now.year, now.month - 1, now.day + off, t[2], t[3], 0);
             if (now.pseudo >= end) continue;
+            var exc = exceptionFor(dateKey, t[4]);
+            if (exc && exc.type === "cancelado") continue;
+            if (exc && exc.type === "a-confirmar") {
+              if (!pending) pending = {
+                dateKey: dateKey, weekday: day, name: t[4], label: exc.label,
+                time: timeLabel(t[0], t[1]),
+                full: exceptionDateLabel(dateKey)
+              };
+              continue;
+            }
             var live = now.pseudo >= start;
             var dt = new Date(Date.UTC(now.year, now.month - 1, now.day + off, 12, 0));
             return {
               live: live,
               weekday: day,
-              name: t[4],
+              dateKey: dateKey,
+              baseName: t[4],
+              name: exc && exc.type === "especial" ? exc.label : t[4],
+              exception: exc || null,
+              pending: pending,
               time: timeLabel(t[0], t[1]),
               endTime: timeLabel(t[2], t[3]),
               diffSec: Math.max(0, Math.floor(((live ? end : start) - now.pseudo) / 1000)),
@@ -3634,6 +3742,43 @@
           }
         }
         return null;
+      }
+      // Avisos de exceção pra mostrar agora: hoje/amanhã sem culto e
+      // culto a confirmar antes do próximo confirmado.
+      function exceptionNotices(now, st) {
+        now = now || churchNow();
+        var todayKey = serviceDateKey(now.year, now.month, now.day);
+        var tomorrowKey = serviceDateKey(now.year, now.month, now.day + 1);
+        var notices = [];
+        SERVICE_EXCEPTIONS.forEach(function (e) {
+          if (e.type !== "cancelado") return;
+          if (e.date === todayKey) {
+            notices.push({ date: e.date, text: "Hoje não teremos culto" + (e.reason ? " — " + e.reason : "") + "." });
+          } else if (e.date === tomorrowKey) {
+            notices.push({ date: e.date, text: "Amanhã não teremos culto" + (e.reason ? " — " + e.reason : "") + "." });
+          }
+        });
+        // Culto especial próximo (ex.: Entrega de Cargos) entra no
+        // aviso mesmo quando o próximo confirmado é outro encontro
+        // antes dele (ex.: EBD de manhã).
+        upcomingExceptions(now).forEach(function (e) {
+          if (e.type !== "especial") return;
+          if (st && st.exception === e) return;
+          var ahead = Math.round((Date.parse(e.date + "T12:00:00Z") -
+            Date.parse(todayKey + "T12:00:00Z")) / 86400000);
+          if (ahead < 0 || ahead > 7) return;
+          var label = exceptionDateLabel(e.date);
+          notices.push({ date: e.date, text: label.charAt(0).toUpperCase() + label.slice(1) + ": " + e.label + "." });
+        });
+        if (st && st.pending) {
+          var p = st.pending;
+          var whenWord = p.dateKey === todayKey ? "Hoje" :
+            p.dateKey === tomorrowKey ? "Amanhã" :
+            p.full.charAt(0).toUpperCase() + p.full.slice(1);
+          notices.push({ date: p.dateKey, text: whenWord + ": " + p.name + " — a confirmar." });
+        }
+        return notices.sort(function (a, b) { return a.date < b.date ? -1 : 1; })
+          .map(function (n) { return n.text; });
       }
       function nextService() {
         var st = serviceState();
@@ -3665,6 +3810,9 @@
         var kickerText = el("span", null, "Próximo culto em");
         kicker.appendChild(kickerText);
         sec.appendChild(kicker);
+        var notice = el("p", "cd-notice", "");
+        notice.hidden = true;
+        sec.appendChild(notice);
         var title = el("h3", null, "");
         sec.appendChild(title);
         var when = el("p", "cd-when", "");
@@ -3695,7 +3843,11 @@
           var st = serviceState();
           if (!st) return;
           sec.classList.toggle("is-live", st.live);
-          kickerText.textContent = st.live ? "Acontecendo agora" : "Próximo culto em";
+          var notices = exceptionNotices(null, st);
+          notice.hidden = !notices.length;
+          notice.textContent = notices.join(" ");
+          kickerText.textContent = st.live ? "Acontecendo agora" :
+            notices.length ? "Próximo culto confirmado em" : "Próximo culto em";
           title.textContent = st.name;
           when.textContent = st.live
             ? st.full + " · começou às " + st.time + " e vai até às " + st.endTime
@@ -3723,6 +3875,32 @@
       // Faixa em loop infinito no topo do Início: frases da congregação
       // passando sem parar (lista duplicada; a cópia é só visual).
       function buildHomeMarquee() {
+        // Avisos de exceção vigente entram na frente da faixa, e a
+        // frase genérica daquele culto sai enquanto durar a exceção
+        // (pra faixa não prometer quinta/sábado que não vai ter).
+        var now = churchNow();
+        var todayKey = serviceDateKey(now.year, now.month, now.day);
+        var tomorrowKey = serviceDateKey(now.year, now.month, now.day + 1);
+        var excPhrases = [];
+        var hideGeneric = [];
+        upcomingExceptions(now).forEach(function (e) {
+          var ahead = Math.round((Date.parse(e.date + "T12:00:00Z") -
+            Date.parse(todayKey + "T12:00:00Z")) / 86400000);
+          if (ahead > 7) return;
+          if (e.type === "cancelado") {
+            if (e.date === todayKey) excPhrases.push("Hoje não teremos culto" + (e.reason ? " — " + e.reason : ""));
+            else if (e.date === tomorrowKey) excPhrases.push("Amanhã não teremos culto" + (e.reason ? " — " + e.reason : ""));
+            else excPhrases.push(exceptionDateLabel(e.date) + ": " + e.label.toLowerCase());
+            if (e.name) hideGeneric.push(e.name);
+          } else if (e.type === "a-confirmar") {
+            var wd = exceptionDateLabel(e.date).split(",")[0];
+            excPhrases.push(wd.charAt(0).toUpperCase() + wd.slice(1) + ": " + e.label);
+            if (e.name) hideGeneric.push(e.name);
+          } else if (e.type === "especial") {
+            var wd2 = exceptionDateLabel(e.date).split(",")[0];
+            excPhrases.push(wd2.charAt(0).toUpperCase() + wd2.slice(1) + ": " + e.label);
+          }
+        });
         var phrases = [
           "Uma igreja viva para um Deus vivo!",
           "Culto de Mocidade · sábado 19h30",
@@ -3734,7 +3912,10 @@
           "Devocional diário · uma palavra pra começar o dia",
           "Qual assunto você quer no devocional? Vota na Juventude",
           "Instala o app da igreja no teu celular"
-        ];
+        ].filter(function (phrase) {
+          return !hideGeneric.some(function (name) { return phrase.indexOf(name) === 0; });
+        });
+        phrases = excPhrases.concat(phrases);
         var bar = el("div", "home-marquee");
         bar.setAttribute("aria-label", "Avisos da congregação");
         var track = el("div", "home-marquee-track");
@@ -4528,12 +4709,23 @@
         // foto de jovens ao fundo e véu azul (os jovens são muito
         // visuais), e a enquete do devocional dentro dela (sem oitava aba).
         var youthCta = el("button", "visit-cta youth-cta"); youthCta.type = "button";
-        youthCta.setAttribute("aria-label", "Juventude: enquete do tema do devocional, Quiz bíblico e convite para o Culto de Mocidade, sábado às 19h30");
+        var youthExc = upcomingExceptions().filter(function (e) {
+          return e.name === "Culto de Mocidade" && e.type !== "especial";
+        })[0];
+        youthCta.setAttribute("aria-label", youthExc && youthExc.type === "a-confirmar"
+          ? "Juventude: enquete do tema do devocional, Quiz bíblico e Culto de Mocidade de sábado a confirmar"
+          : youthExc
+          ? "Juventude: enquete do tema do devocional, Quiz bíblico e aviso de que neste sábado não teremos Culto de Mocidade"
+          : "Juventude: enquete do tema do devocional, Quiz bíblico e convite para o Culto de Mocidade, sábado às 19h30");
         var youthPin = el("span", "pin"); youthPin.appendChild(icon("flame", 30));
         youthCta.appendChild(youthPin);
         var youthMid = el("span"); youthMid.style.cssText = "min-width:0;flex:1";
         youthMid.appendChild(el("span", "ttl", "Juventude"));
-        youthMid.appendChild(el("span", "sub", "Qual assunto você quer no devocional? Vota aí · Quiz bíblico · Sábado, Culto de Mocidade às 19h30"));
+        youthMid.appendChild(el("span", "sub", youthExc && youthExc.type === "a-confirmar"
+          ? "Qual assunto você quer no devocional? Vota aí · Quiz bíblico · Sábado, Culto de Mocidade a confirmar"
+          : youthExc
+          ? "Qual assunto você quer no devocional? Vota aí · Quiz bíblico · Neste sábado não teremos Culto de Mocidade"
+          : "Qual assunto você quer no devocional? Vota aí · Quiz bíblico · Sábado, Culto de Mocidade às 19h30"));
         youthCta.appendChild(youthMid);
         var youthChev = el("span", "youth-chev"); youthChev.appendChild(icon("chevR", 26));
         youthCta.appendChild(youthChev);
@@ -5964,7 +6156,10 @@
           var nextText = el("span");
           var strong = el("strong", null, "Próximo encontro: ");
           nextText.appendChild(strong);
-          nextText.appendChild(document.createTextNode(ns.name + " — " + ns.full + ", às " + ns.time + "."));
+          var visitNotices = exceptionNotices(null, ns);
+          nextText.appendChild(document.createTextNode(
+            (visitNotices.length ? visitNotices.join(" ") + " " : "") +
+            ns.name + " — " + ns.full + ", às " + ns.time + "."));
           nextBox.appendChild(nextText);
           schedSec.appendChild(nextBox);
         }
@@ -6100,14 +6295,35 @@
         var VOU_SERVER_OPTION = "ansiedade";
         var VOU_KEY = "oliveira-mocidade-vou-sabado-2026";
 
+        // Exceção do próximo sábado (a confirmar / cancelado): a
+        // contagem não promete e a confirmação de presença fecha
+        // até o pastor confirmar.
+        var youthNow = churchNow();
+        var satOffset = (6 - youthNow.weekday + 7) % 7;
+        if (satOffset === 0 && youthNow.hour >= 21) satOffset = 7;
+        var youthSatKey = serviceDateKey(youthNow.year, youthNow.month, youthNow.day + satOffset);
+        var youthExc = exceptionFor(youthSatKey, "Culto de Mocidade");
+        var youthPending = !!(youthExc && youthExc.type === "a-confirmar");
+        var youthCancelled = !!(youthExc && youthExc.type === "cancelado");
+
         var cdSec = el("section", "countdown youth-countdown");
-        cdSec.setAttribute("aria-label", "Contagem regressiva para o Culto de Mocidade de sábado");
+        cdSec.setAttribute("aria-label", youthPending
+          ? "Culto de Mocidade de sábado a confirmar"
+          : youthCancelled
+          ? "Neste sábado não teremos Culto de Mocidade"
+          : "Contagem regressiva para o Culto de Mocidade de sábado");
         var cdKicker = el("p", "cd-kicker");
         cdKicker.appendChild(el("span", "live-dot"));
-        var cdKickerText = el("span", null, "Culto de Mocidade em");
+        var cdKickerText = el("span", null, youthPending ? "A confirmar" :
+          youthCancelled ? "Aviso" : "Culto de Mocidade em");
         cdKicker.appendChild(cdKickerText);
         cdSec.appendChild(cdKicker);
-        cdSec.appendChild(el("h3", null, "Sábado, às 19h30"));
+        var cdTitle = el("h3", null, youthPending
+          ? "Sábado: Culto de Mocidade — a confirmar"
+          : youthCancelled
+          ? "Neste sábado não teremos culto"
+          : "Sábado, às 19h30");
+        cdSec.appendChild(cdTitle);
         var cdWhen = el("p", "cd-when", "");
         cdSec.appendChild(cdWhen);
         var cdGrid = el("div", "cd-grid");
@@ -6122,6 +6338,7 @@
           cdGrid.appendChild(cell);
           cdCells[c[0]] = num;
         });
+        if (youthPending || youthCancelled) cdGrid.hidden = true;
         cdSec.appendChild(cdGrid);
 
         var vouConfirmed = false;
@@ -6139,14 +6356,26 @@
           vouBtn.innerHTML = "";
           vouBtn.appendChild(icon(vouConfirmed ? "check" : "flame", 19));
           vouBtn.appendChild(document.createTextNode(
+            youthPending ? "Aguardando confirmação" :
+            youthCancelled ? "Sem culto neste sábado" :
             vouSending ? "Confirmando…" : (vouConfirmed ? "Você vai sábado" : "Vou sábado")));
-          vouBtn.classList.toggle("is-confirmed", vouConfirmed);
-          vouBtn.disabled = vouConfirmed || vouSending;
+          vouBtn.classList.toggle("is-confirmed", vouConfirmed && !youthPending && !youthCancelled);
+          vouBtn.disabled = vouConfirmed || vouSending || youthPending || youthCancelled;
           vouBtn.setAttribute("aria-pressed", vouConfirmed ? "true" : "false");
-          vouBtn.setAttribute("aria-label", vouConfirmed
+          vouBtn.setAttribute("aria-label", youthPending
+            ? "Culto de Mocidade de sábado a confirmar: a confirmação de presença abre quando o pastor confirmar"
+            : youthCancelled
+            ? "Neste sábado não teremos Culto de Mocidade"
+            : vouConfirmed
             ? "Você já confirmou presença no Culto de Mocidade de sábado, às 19h30"
             : "Confirmar presença no Culto de Mocidade de sábado, às 19h30");
-          if (vouCount === null) {
+          if (youthPending) {
+            vouCountEl.textContent = vouConfirmed
+              ? "Você já tinha confirmado — assim que o pastor confirmar o culto, tua presença continua valendo."
+              : "Assim que o pastor confirmar, a confirmação de presença abre aqui.";
+          } else if (youthCancelled) {
+            vouCountEl.textContent = "Te esperamos no próximo Culto de Mocidade.";
+          } else if (vouCount === null) {
             vouCountEl.textContent = "Carregando as confirmações…";
           } else if (vouCount === 0) {
             vouCountEl.textContent = "Ninguém confirmou ainda — seja o primeiro!";
@@ -6169,7 +6398,7 @@
           paintVou();
         }
         vouBtn.addEventListener("click", function () {
-          if (vouConfirmed || vouSending) return;
+          if (vouConfirmed || vouSending || youthPending || youthCancelled) return;
           vouSending = true;
           vouStatus.textContent = "";
           paintVou();
@@ -6209,6 +6438,7 @@
           .then(function (data) { if (cdSec.isConnected) applyVouData(data); })
           .catch(function () {
             if (!cdSec.isConnected || vouCount !== null) return;
+            if (youthPending || youthCancelled) { paintVou(); return; }
             vouCountEl.textContent = vouConfirmed
               ? "Você já confirmou que vai sábado"
               : "Toca em “Vou sábado” pra confirmar tua presença";
@@ -6239,7 +6469,22 @@
             return;
           }
           var st = saturdayState(new Date());
-          cdSec.classList.toggle("is-live", st.live);
+          cdSec.classList.toggle("is-live", st.live && !youthPending && !youthCancelled);
+          if (youthPending || youthCancelled) {
+            var nextConfirmed = serviceState();
+            cdKickerText.textContent = youthPending ? "A confirmar" : "Aviso";
+            cdWhen.textContent = (youthPending
+              ? "Ainda estamos confirmando com o pastor se haverá Culto de Mocidade neste sábado (" +
+                exceptionDateLabel(youthSatKey) + "). Assim que confirmar, avisamos aqui."
+              : "Neste sábado (" + exceptionDateLabel(youthSatKey) + ") não teremos Culto de Mocidade" +
+                (youthExc.reason ? " — " + youthExc.reason : "") + ".") +
+              (nextConfirmed
+                ? " Próximo encontro confirmado: " + nextConfirmed.name + ", " +
+                  nextConfirmed.full + ", às " + nextConfirmed.time + "."
+                : "");
+            cdGrid.setAttribute("aria-label", cdTitle.textContent + ". " + cdWhen.textContent);
+            return;
+          }
           cdKickerText.textContent = st.live ? "Acontecendo agora" : "Culto de Mocidade em";
           cdWhen.textContent = st.live
             ? "O culto já começou e vai até às 21h — ainda dá tempo de chegar: " + CHURCH_STREET + ", Centro."
