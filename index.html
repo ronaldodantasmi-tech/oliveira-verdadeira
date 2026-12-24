@@ -2993,8 +2993,8 @@
           label: "Sem culto — véspera de Natal", reason: "véspera de Natal" },
         { date: "2026-12-25", type: "cancelado", name: "Culto de Ensino",
           label: "Sem culto — Natal", reason: "Natal" },
-        { date: "2026-12-26", type: "a-confirmar", name: "Culto de Mocidade",
-          label: "Culto de Mocidade — a confirmar" },
+        { date: "2026-12-26", type: "cancelado", name: "Culto de Mocidade",
+          label: "Sem culto — recesso de Natal", reason: "recesso de Natal" },
         { date: "2026-12-27", type: "especial", name: "Culto Evangelístico",
           label: "Culto Evangelístico — Entrega de Cargos" }
       ];
@@ -3743,8 +3743,9 @@
         }
         return null;
       }
-      // Avisos de exceção pra mostrar agora: hoje/amanhã sem culto e
-      // culto a confirmar antes do próximo confirmado.
+      // Avisos de exceção pra mostrar agora: sem culto hoje, amanhã e
+      // nos dias seguintes até o próximo confirmado (ex.: sábado do
+      // recesso), e culto a confirmar antes do próximo confirmado.
       function exceptionNotices(now, st) {
         now = now || churchNow();
         var todayKey = serviceDateKey(now.year, now.month, now.day);
@@ -3756,6 +3757,10 @@
             notices.push({ date: e.date, text: "Hoje não teremos culto" + (e.reason ? " — " + e.reason : "") + "." });
           } else if (e.date === tomorrowKey) {
             notices.push({ date: e.date, text: "Amanhã não teremos culto" + (e.reason ? " — " + e.reason : "") + "." });
+          } else if (e.date > tomorrowKey && st && e.date < st.dateKey) {
+            var label = exceptionDateLabel(e.date);
+            notices.push({ date: e.date, text: label.charAt(0).toUpperCase() + label.slice(1) +
+              " também não teremos culto" + (e.reason ? " — " + e.reason : "") + "." });
           }
         });
         // Culto especial próximo (ex.: Entrega de Cargos) entra no
