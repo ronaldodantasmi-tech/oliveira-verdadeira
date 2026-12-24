@@ -125,7 +125,14 @@
               if (/onesignal/i.test(w.scriptURL)) hasOneSignal = true;
               if (/\/sw\.js($|\?)/.test(w.scriptURL)) hasAppWorker = true;
             });
-            if (hasOneSignal || hasAppWorker) return null;
+            /* Com push ativo, o worker do OneSignal importa o /sw.js
+               (cache offline) — registrar outro no mesmo escopo
+               substituiria o do push. Sem push, o /sw.js assume. */
+            if (hasOneSignal) return null;
+            if (hasAppWorker) {
+              regs.forEach(function (r) { if (r.update) r.update().catch(function () {}); });
+              return null;
+            }
             return navigator.serviceWorker.register("/sw.js", { scope: "/" });
           }).catch(function () { /* sem service worker, o app segue abrindo normal */ });
         });
@@ -448,6 +455,11 @@
       .verses { margin-top: 1rem; line-height: 1.9; }
       .verses sup { margin-right: 0.25rem; font-size: 0.62em; font-weight: 700; color: var(--cyan); }
       .verses .hl { background: var(--accent-soft); border-radius: 0.25rem; padding: 0 0.25rem; }
+      .verses .verse { cursor: pointer; border-radius: 0.25rem; padding: 0.125rem 0.25rem; margin: 0 -0.25rem; -webkit-tap-highlight-color: transparent; }
+      .verses .verse.marked { background: #fff3a3; box-shadow: inset 0 -0.35em 0 #ffe45e; }
+      .verses .verse.hl.marked { background: #ffe98a; }
+      .bible-hint { margin: 0.75rem 0 0; font-size: 0.8125rem; color: var(--dim); line-height: 1.5; }
+      .bible-hint .swatch { display: inline-block; width: 0.9em; height: 0.9em; border-radius: 0.2em; background: #fff3a3; box-shadow: inset 0 -0.35em 0 #ffe45e; vertical-align: -0.1em; margin-right: 0.3em; }
       .reader-foot { margin-top: 1.25rem; border-top: 1px solid var(--border); padding-top: 0.75rem; font-size: 0.75rem; color: var(--dim); }
       .chapter-select {
         border-radius: 0.5rem; border: 1px solid var(--border); background: var(--surface);
@@ -3200,6 +3212,7 @@
       var app = document.getElementById("app");
       var currentTab = "inicio";
       var bibleTarget = null; // {bookIndex, chapter, verse}
+      var bibleResumePending = true; // 1ª abertura da Bíblia volta onde parou
 
       var TABS = [
         { id: "inicio", label: "Início", icon: "house" },
@@ -3255,6 +3268,7 @@
       }
       function navigate(tab, restoreScrollY) {
         stopSpeech();
+        if (tab === "biblia" && currentTab !== "biblia" && !bibleTarget) bibleResumePending = true;
         currentTab = tab;
         paintTabbar();
         paintBackBtn();
@@ -7628,12 +7642,51 @@
         return { bookIndex: book.i, chapter: chapter, verse: verse, label: book.n + " " + chapter + (verse ? ":" + verse : "") };
       }
 
+      /* Marcação de versículos e última leitura, guardadas no aparelho
+         (localStorage): funcionam offline e persistem ao fechar o app. */
+      var BIBLE_MARKS_KEY = "oliveira-versiculos-marcados";
+      var BIBLE_LAST_KEY = "oliveira-biblia-ultima-leitura";
+      function bibleMarks() {
+        try { return JSON.parse(window.localStorage.getItem(BIBLE_MARKS_KEY) || "{}") || {}; }
+        catch (e) { return {}; }
+      }
+      function bibleMarkKey(b, c, v) { return b + ":" + c + ":" + v; }
+      function toggleBibleMark(b, c, v) {
+        var marks = bibleMarks();
+        var key = bibleMarkKey(b, c, v);
+        if (marks[key]) delete marks[key]; else marks[key] = 1;
+        try { window.localStorage.setItem(BIBLE_MARKS_KEY, JSON.stringify(marks)); } catch (e) { /* aparelho sem armazenamento */ }
+        return !!marks[key];
+      }
+      function saveBiblePosition(b, c, v) {
+        try {
+          window.localStorage.setItem(BIBLE_LAST_KEY, JSON.stringify({ bookIndex: b, chapter: c, verse: v || null }));
+        } catch (e) { /* aparelho sem armazenamento */ }
+      }
+      function savedBiblePosition() {
+        try {
+          var pos = JSON.parse(window.localStorage.getItem(BIBLE_LAST_KEY) || "null");
+          if (!pos || typeof pos.bookIndex !== "number" || typeof pos.chapter !== "number") return null;
+          var book = BOOKS[pos.bookIndex];
+          if (!book || pos.chapter < 1 || pos.chapter > book.c) return null;
+          return pos;
+        } catch (e) { return null; }
+      }
+
       var bibleState = { view: { kind: "books" }, fontStep: 1, query: "", submitted: "", searching: false, searchRef: null, searchHits: null, searchError: false };
       function renderBiblia() {
         if (bibleTarget) {
           bibleState.view = { kind: "reader", bookIndex: bibleTarget.bookIndex, chapter: bibleTarget.chapter, highlight: bibleTarget.verse };
           bibleState.query = ""; bibleState.submitted = ""; bibleState.searchRef = null; bibleState.searchHits = null;
           bibleTarget = null;
+          bibleResumePending = false;
+        } else if (bibleResumePending) {
+          bibleResumePending = false;
+          var lastPos = savedBiblePosition();
+          if (lastPos) {
+            bibleState.view = { kind: "reader", bookIndex: lastPos.bookIndex, chapter: lastPos.chapter, highlight: lastPos.verse || null };
+            bibleState.query = ""; bibleState.submitted = ""; bibleState.searchRef = null; bibleState.searchHits = null;
+          }
         }
         app.innerHTML = "";
         if (bibleState.view.kind === "reader") { renderBibleReader(); return; }
@@ -7641,7 +7694,7 @@
         var root = el("div", "tab-panel");
         var head = el("div");
         head.appendChild(sectionTitle("Bíblia Sagrada"));
-        var intro = el("p", "small dim", "Almeida Corrigida Fiel (ACF), a tradução usada no culto. Escolha o livro e o capítulo, ou busque por uma referência, como João 3:16.");
+        var intro = el("p", "small dim", "Almeida Corrigida Fiel (ACF), a tradução usada no culto. Escolha o livro e o capítulo, ou busque por uma referência, como João 3:16. Funciona sem internet depois da primeira abertura, e tocando num versículo você marca ele de amarelo.");
         intro.style.cssText = "margin:0.25rem 0 0;line-height:1.6";
         head.appendChild(intro);
         root.appendChild(head);
@@ -7860,6 +7913,7 @@
         bar.appendChild(right);
         root.appendChild(bar);
 
+        saveBiblePosition(view.bookIndex, view.chapter, view.highlight || null);
         var content = el("div", "stack");
         content.appendChild(el("p", "small dim", "Carregando o capítulo…"));
         root.appendChild(content);
@@ -7892,14 +7946,33 @@
             titleRow.appendChild(sel);
           }
           article.appendChild(titleRow);
+          var hint = el("p", "bible-hint");
+          hint.appendChild(el("span", "swatch"));
+          hint.appendChild(document.createTextNode("Toque num versículo para marcar de amarelo. Toque de novo para desmarcar. Fica guardado no aparelho, mesmo sem internet."));
+          article.appendChild(hint);
           var vp = el("p", "verses");
           vp.style.fontSize = FONT_SIZES[st.fontStep] + "px";
+          var marks = bibleMarks();
           verses.forEach(function (text, i) {
-            var span = el("span", view.highlight === i + 1 ? "hl" : null);
-            if (view.highlight === i + 1) span.id = "biblia-v" + (i + 1);
-            var sup = el("sup", null, String(i + 1));
+            var verseNum = i + 1;
+            var isMarked = !!marks[bibleMarkKey(view.bookIndex, view.chapter, verseNum)];
+            var cls = "verse" + (view.highlight === verseNum ? " hl" : "") + (isMarked ? " marked" : "");
+            var span = el("span", cls);
+            if (view.highlight === verseNum) span.id = "biblia-v" + verseNum;
+            span.title = (isMarked ? "Desmarcar " : "Marcar ") + book.n + " " + view.chapter + ":" + verseNum;
+            var sup = el("sup", null, String(verseNum));
             span.appendChild(sup);
             span.appendChild(document.createTextNode(text + " "));
+            (function (spanEl, num) {
+              spanEl.addEventListener("click", function () {
+                var sel = window.getSelection && window.getSelection();
+                if (sel && String(sel).length > 0) return; /* seleção de texto não marca */
+                var nowMarked = toggleBibleMark(view.bookIndex, view.chapter, num);
+                spanEl.classList.toggle("marked", nowMarked);
+                spanEl.title = (nowMarked ? "Desmarcar " : "Marcar ") + book.n + " " + view.chapter + ":" + num;
+                saveBiblePosition(view.bookIndex, view.chapter, num);
+              });
+            })(span, verseNum);
             vp.appendChild(span);
           });
           article.appendChild(vp);
