@@ -573,6 +573,14 @@
 .radio2-oracao{background:linear-gradient(90deg,#c084fc,#a855f7);color:#fff}
 .radio2-insta{display:flex;justify-content:center;padding-bottom:.8rem}
 .radio2-insta a{width:3rem;height:3rem;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:1.4rem;text-decoration:none}
+
+body.radio-lock{overflow:hidden}
+body.radio-lock header,body.radio-lock footer,body.radio-lock .site-footer{display:none!important}
+.radio2{height:calc(100dvh - 6.2rem)}
+.radio2-arte{animation:radioRespira 9s ease-in-out infinite alternate}
+@keyframes radioRespira{from{transform:scale(1)}to{transform:scale(1.06)}}
+.radio2-play{animation:radioPulso 2.2s ease-in-out infinite}
+@keyframes radioPulso{0%,100%{box-shadow:0 8px 24px rgba(0,40,140,.5),0 0 0 0 rgba(47,123,255,.55)}50%{box-shadow:0 8px 24px rgba(0,40,140,.5),0 0 0 14px rgba(47,123,255,0)}}
 /* Agenda — horários */
       .schedule { list-style: none; margin: 0; padding: 0.5rem 1.25rem; }
       .schedule li { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
@@ -3650,7 +3658,7 @@
       var backRow = document.getElementById("backRow");
       var backFab = document.getElementById("backFab");
       function paintBackBtn() {
-        var show = currentTab !== "inicio";
+        var show = currentTab !== "inicio" && currentTab !== "radio";
         backRow.hidden = !show;
         document.body.classList.toggle("has-back", show);
       }
@@ -3703,7 +3711,7 @@
         paintBackBtn();
         render();
       }
-      function render() {
+      function render() { document.body.classList.toggle("radio-lock", currentTab==="radio");
         stopCountdown();
         app.innerHTML = "";
         if (currentTab === "inicio") renderHome();
