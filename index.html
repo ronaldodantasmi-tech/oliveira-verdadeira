@@ -534,6 +534,19 @@
 .maratona .barra{height:.6rem;background:rgba(255,255,255,.2);border-radius:999px;overflow:hidden;margin:.5rem 0}
 .maratona .barra i{display:block;height:100%;background:#f5b921}
 #maratona-pill{position:fixed;left:50%;transform:translateX(-50%);bottom:5.2rem;z-index:9998;background:#071a4d;color:#fff;border:2px solid #f5b921;border-radius:999px;padding:.55rem 1rem;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.4);cursor:pointer}
+
+#maratona-festa{position:fixed;inset:0;z-index:10000;background:rgba(4,18,55,.88);display:flex;align-items:center;justify-content:center;padding:1rem}
+#maratona-festa .cartao{background:linear-gradient(160deg,#071a4d,#0057d9 60%,#6d28d9);color:#fff;border-radius:1.6rem;padding:1.6rem 1.2rem;text-align:center;max-width:20rem;width:100%;position:relative;overflow:hidden}
+#maratona-festa .trofeu{font-size:4.5rem;animation:trofeuPulso 1s ease-in-out infinite alternate;filter:drop-shadow(0 0 18px gold)}
+@keyframes trofeuPulso{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.15) rotate(3deg)}}
+#maratona-festa .confete{position:absolute;top:-10px;width:9px;height:14px;animation:confeteCai linear forwards}
+@keyframes confeteCai{to{transform:translateY(120vh) rotate(720deg)}}
+#maratona-festa button{width:100%;padding:.9rem;border:0;border-radius:999px;font-weight:900;margin-top:.6rem;cursor:pointer}
+#maratona-festa .prox{background:#f5b921;color:#3a2a00}
+#maratona-festa .comp{background:transparent;color:#ffd95e;border:2px dashed #f5b921}
+#maratona-festa .fechar{background:transparent;color:#cfe8ff}
+.maratona .selos{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
+.maratona .selos span{background:rgba(245,185,33,.25);border:1px solid #f5b921;border-radius:999px;padding:.3rem .7rem;font-size:.8rem;font-weight:800}
 /* Agenda — horários */
       .schedule { list-style: none; margin: 0; padding: 0.5rem 1.25rem; }
       .schedule li { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
@@ -6324,7 +6337,35 @@
       function maratonaEstado(){ try{return JSON.parse(localStorage.getItem("oliveira-maratona")||"{}")}catch(e){return{}} }
       function maratonaSalvar(e){ try{localStorage.setItem("oliveira-maratona",JSON.stringify(e))}catch(x){} }
       function maratonaSequencia(trilha){ var seq=[]; trilha.livros.forEach(function(bi){ for(var c=1;c<=BOOKS[bi].c;c++) seq.push({bi:bi,cap:c}); }); return seq; }
-      function buildMaratona(root){
+      
+      function maratonaFesta(opts){
+        var velho=document.getElementById("maratona-festa"); if(velho)velho.remove();
+        var ov=el("div"); ov.id="maratona-festa";
+        var cartao=el("div","cartao");
+        var cores=["#f5b921","#00c2ff","#ff5e8a","#7CFC00","#ff8c00","#c084fc"];
+        var n=opts.grande?90:45;
+        for(var i=0;i<n;i++){ var c=el("span","confete"); c.style.left=(Math.random()*100)+"%";
+          c.style.background=cores[i%cores.length]; c.style.animationDuration=(1.6+Math.random()*1.8)+"s";
+          c.style.animationDelay=(Math.random()*.5)+"s"; cartao.appendChild(c); }
+        cartao.appendChild(el("div","trofeu",opts.grande?"👑":"🏆"));
+        cartao.appendChild(el("h3",null,opts.titulo));
+        cartao.appendChild(el("p",null,opts.texto));
+        var prox=el("button","prox",opts.grande?"Ver minha conquista":"▶ Próximo capítulo"); prox.type="button";
+        prox.addEventListener("click",function(){ ov.remove(); go("juventude"); });
+        var comp=el("button","comp","📣 Compartilhar conquista"); comp.type="button";
+        comp.addEventListener("click",function(){
+          var txt=opts.share;
+          if(navigator.share)navigator.share({title:"Maratona da Bíblia",text:txt,url:"https://oliveira-verdadeira.pages.dev/#juventude"}).catch(function(){});
+          else if(navigator.clipboard)navigator.clipboard.writeText(txt+" https://oliveira-verdadeira.pages.dev/#juventude");
+        });
+        var fechar=el("button","fechar","Fechar"); fechar.type="button";
+        fechar.addEventListener("click",function(){ ov.remove(); });
+        cartao.appendChild(prox); cartao.appendChild(comp); cartao.appendChild(fechar);
+        ov.appendChild(cartao); document.body.appendChild(ov);
+        if(navigator.vibrate)navigator.vibrate(opts.grande?[300,150,300,150,500]:[300,150,300]);
+      }
+
+function buildMaratona(root){
         var estado=maratonaEstado(); estado.trilhas=estado.trilhas||{}; estado.atual=estado.atual||"joao"; estado.mins=estado.mins||5;
         var sec=el("section","maratona"); sec.setAttribute("aria-label","Maratona da Bíblia");
         sec.appendChild(el("span","selo","🔥 JUVENTUDE · NOVIDADE"));
@@ -6380,6 +6421,8 @@
           info.innerHTML="";
           info.appendChild(el("p",null,"Trilha atual: "+t.nome+" · "+pos+" de "+seq.length+" capítulos ("+pct+"%) · "+(prog.minutos||0)+" min · 🔥 "+(prog.sessoes||0)+" sessões"));
           var barra=el("div","barra"); var fill=el("i"); fill.style.width=pct+"%"; barra.appendChild(fill); info.appendChild(barra);
+          var selos=(estado.selos||[]); if(selos.length){ var sd=el("div","selos");
+            selos.forEach(function(x){ sd.appendChild(el("span",null,x)); }); info.appendChild(sd); }
           var atual=seq[Math.min(pos,seq.length-1)];
           if(pos>=seq.length){ comecar.textContent="Trilha concluída! Glória a Deus! 🔥"; }
           else comecar.textContent="▶ Começar "+BOOKS[atual.bi].n+" "+atual.cap;
@@ -6410,6 +6453,20 @@
               pill.textContent="🔥 Capítulo concluído. Glória a Deus! Tocar p/ próximo";
               maratonaTimer=null;
               if(msg.isConnected)msg.textContent="Capítulo concluído. Glória a Deus! 🔥 Toque em Começar para o próximo capítulo.";
+              var seq2=maratonaSequencia(trilhaAtual()), capFeito=seq2[Math.min(pr.pos-1,seq2.length-1)];
+              var nomeCap=BOOKS[capFeito.bi].n+" "+capFeito.cap;
+              var pct2=Math.round(pr.pos/seq2.length*100);
+              if(pr.pos>=seq2.length){
+                var selo="🏆 Vencedor de "+trilhaAtual().nome;
+                e2.selos=e2.selos||[]; if(e2.selos.indexOf(selo)<0)e2.selos.push(selo); maratonaSalvar(e2);
+                maratonaFesta({grande:true,titulo:"TRILHA CONCLUÍDA! 👑",
+                  texto:"Você venceu "+trilhaAtual().nome+" inteiro: "+pr.pos+" capítulos, "+pr.minutos+" minutos de Palavra. Glória a Deus! 🔥 Selo conquistado: "+selo,
+                  share:"👑 Concluí "+trilhaAtual().nome+" inteiro na Maratona da Bíblia! "+pr.pos+" capítulos lidos. Jovens fortes, Palavra viva! 🔥"});
+              } else {
+                maratonaFesta({grande:false,titulo:"Parabéns! 🏆",
+                  texto:nomeCap+" concluído · "+m.mins+" min de leitura · "+pr.pos+" de "+seq2.length+" capítulos ("+pct2+"% da trilha). Glória a Deus! 🔥",
+                  share:"🔥 Concluí "+nomeCap+" na Maratona da Bíblia! Já li "+pr.pos+" capítulos. Jovens fortes, Palavra viva!"});
+              }
               pintar(); return;
             }
             if(!m.pausado)m.restante--;
