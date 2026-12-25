@@ -547,6 +547,11 @@
 #maratona-festa .fechar{background:transparent;color:#cfe8ff}
 .maratona .selos{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
 .maratona .selos span{background:rgba(245,185,33,.25);border:1px solid #f5b921;border-radius:999px;padding:.3rem .7rem;font-size:.8rem;font-weight:800}
+
+.maratona .leitura{background:#fff;color:#16233f;border-radius:1rem;padding:1rem;margin:1rem 0;max-height:22rem;overflow:auto;text-align:left}
+.maratona .leitura h4{margin:0 0 .6rem;color:#071a4d}
+.maratona .leitura p{line-height:1.6;margin:.45rem 0}
+.maratona .leitura .v{color:#b8860b;font-weight:800;font-size:.72rem;vertical-align:super;margin-right:.25rem}
 /* Agenda — horários */
       .schedule { list-style: none; margin: 0; padding: 0.5rem 1.25rem; }
       .schedule li { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
@@ -6391,6 +6396,7 @@ function buildMaratona(root){
         busca.addEventListener("input",pintarLivros);
         escolher.addEventListener("click",function(){ lista.style.display=lista.style.display==="none"?"block":"none"; pintarLivros(); });
         var info=el("div"); sec.appendChild(info);
+        var leitura=el("div","leitura"); leitura.style.display="none"; sec.appendChild(leitura);
         var tempos=el("div","tempos"); sec.appendChild(tempos);
         [5,10,25].forEach(function(m){ var b=el("button","tempo"+(estado.mins===m?" sel":""),m+" min"); b.type="button";
           b.addEventListener("click",function(){ estado.mins=m; maratonaSalvar(estado); pintar(); }); tempos.appendChild(b); });
@@ -6472,7 +6478,17 @@ function buildMaratona(root){
             if(!m.pausado)m.restante--;
           }
           maratonaTimer._int=setInterval(tick,1000); tick();
-          openBibleAt(atual.bi,atual.cap,null,null,null,{tab:"juventude",scrollY:0});
+          leitura.style.display="block"; leitura.innerHTML="";
+          leitura.appendChild(el("h4",null,BOOKS[atual.bi].n+" "+atual.cap+" — ACF"));
+          leitura.appendChild(el("p",null,"Carregando o capítulo…"));
+          loadBook(atual.bi).then(function(chapters){
+            var verses=chapters[atual.cap-1]||[];
+            leitura.innerHTML=""; leitura.appendChild(el("h4",null,BOOKS[atual.bi].n+" "+atual.cap+" — ACF"));
+            verses.forEach(function(txt,vi){ var par=el("p"); par.appendChild(el("span","v",String(vi+1)));
+              par.appendChild(document.createTextNode(txt)); leitura.appendChild(par); });
+            leitura.scrollTop=0;
+          }).catch(function(){ leitura.innerHTML=""; leitura.appendChild(el("p",null,"Não consegui carregar o capítulo agora. Confere a internet e toca em Começar de novo.")); });
+          sec.scrollIntoView({behavior:"smooth",block:"start"});
         });
         pintar();
       }
