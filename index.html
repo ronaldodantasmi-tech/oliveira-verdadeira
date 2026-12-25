@@ -499,20 +499,20 @@
 
       /* Rádio Amarante Gospel */
       .radio-hero { position:relative; border-radius:1.25rem; overflow:hidden; }
-      .radio-hero img { width:100%; display:block; }
+      .radio-hero img.main { width:100%; display:block; animation:radioZoom 18s ease-in-out infinite alternate; } @keyframes radioZoom{from{transform:scale(1)}to{transform:scale(1.07)}} .radio-logo{position:absolute;top:.7rem;right:.7rem;width:5.2rem;height:5.2rem;border-radius:50%;object-fit:cover;border:2px solid #f5a623} .radio-onair{animation:radioPulse 1.6s ease-in-out infinite} @keyframes radioPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
       .radio-onair { position:absolute; top:.9rem; left:.9rem; background:#d92323; color:#fff; font-weight:800; padding:.35rem .9rem; border-radius:999px; font-size:.9rem; letter-spacing:.05em; }
-      .radio-title { text-align:center; margin:1.2rem 0 .2rem; font-size:1.7rem; }
-      .radio-slogan { text-align:center; color:#0057d9; font-weight:700; margin:0 0 1.2rem; }
-      .radio-now { background:#fff; border:1px solid #dbe6f5; border-radius:1rem; padding:1rem 1.1rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; }
-      .radio-now small { color:#64748b; font-weight:800; letter-spacing:.08em; }
+      .radio-page{background:linear-gradient(160deg,#003b9e,#0057d9 35%,#6d28d9 70%,#00a9ce);background-size:200% 200%;animation:radioBg 16s ease infinite;border-radius:1.4rem;padding:0 1rem 1.6rem;position:relative;overflow:hidden} @keyframes radioBg{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}} .radio-note{position:absolute;color:rgba(255,210,90,.75);animation:radioFloat 7s ease-in-out infinite;pointer-events:none} @keyframes radioFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}} .radio-title { text-align:center; margin:1.2rem 0 .2rem; font-size:1.7rem; color:#fff; }
+      .radio-slogan { text-align:center; color:#bfe9ff; font-weight:700; margin:0 0 1.2rem; }
+      .radio-now { background:rgba(255,255,255,.14); color:#fff; backdrop-filter:blur(4px); border:1px solid #dbe6f5; border-radius:1rem; padding:1rem 1.1rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+      .radio-now small { color:#cfe8ff; font-weight:800; letter-spacing:.08em; }
       .radio-now strong { display:block; font-size:1.25rem; margin-top:.25rem; }
       .radio-eq { display:flex; gap:4px; align-items:center; }
-      .radio-eq i { width:6px; border-radius:3px; background:#00b7eb; display:block; }
+      .radio-eq i { animation:radioEq 1s ease-in-out infinite alternate; width:6px; border-radius:3px; background:#00b7eb; display:block; }
       .radio-eq i:nth-child(odd){background:#f5a623}
-      .radio-play { width:9.5rem; height:9.5rem; border-radius:50%; border:0; background:#0057d9; color:#fff; font-size:3.2rem; margin:1.6rem auto .6rem; display:block; cursor:pointer; box-shadow:0 12px 28px rgba(0,87,217,.35); }
-      .radio-hint { text-align:center; font-weight:700; margin:.4rem 0 1.4rem; }
+      @keyframes radioEq{from{transform:scaleY(.55)}to{transform:scaleY(1.15)}} .radio-play { box-shadow:0 0 0 0 rgba(0,183,235,.55); animation:radioWaves 2.2s ease-out infinite; width:9.5rem; border:3px solid #fff; height:9.5rem; border-radius:50%; border:0; background:#0057d9; color:#fff; font-size:3.2rem; margin:1.6rem auto .6rem; display:block; cursor:pointer; box-shadow:0 12px 28px rgba(0,87,217,.35); }
+      .radio-hint { color:#fff; text-align:center; font-weight:700; margin:.4rem 0 1.4rem; }
       .radio-actions { display:flex; gap:.8rem; }
-      .radio-actions button { flex:1; padding:.9rem; border-radius:999px; border:2px solid #0057d9; background:#fff; color:#0057d9; font-weight:800; font-size:1rem; cursor:pointer; }
+      @keyframes radioWaves{0%{box-shadow:0 0 0 0 rgba(0,183,235,.5)}100%{box-shadow:0 0 0 34px rgba(0,183,235,0)}} @media (prefers-reduced-motion: reduce){.radio-hero img.main,.radio-onair,.radio-page,.radio-note,.radio-eq i,.radio-play{animation:none!important}} .radio-actions button { flex:1; padding:.9rem; border-radius:999px; border:2px solid #0057d9; background:#fff; color:#0057d9; font-weight:800; font-size:1rem; cursor:pointer; }
       /* Agenda — horários */
       .schedule { list-style: none; margin: 0; padding: 0.5rem 1.25rem; }
       .schedule li { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
@@ -6910,21 +6910,23 @@
       /* ============ Rádio Amarante Gospel ============ */
       var radioAudio = null, radioMeta = null;
       function renderRadio() {
-        var root = el("div", "tab-panel gap-lg");
+        var root = el("div", "tab-panel"); var page = el("div","radio-page"); root.appendChild(page);
+        ["♪","♫","♪","♫"].forEach(function(n,i){var sp=el("span","radio-note",n); sp.style.left=(8+i*26)+"%"; sp.style.top=(46+i*11)+"%"; sp.style.animationDelay=(i*1.3)+"s"; page.appendChild(sp);});
         var hero = el("div", "radio-hero");
-        var img = el("img"); img.src = "/capa-radio-amarante-gospel.jpg"; img.alt = "Rádio Amarante Gospel — Louvor, Palavra, Avivamento";
+        var img = el("img"); img.src = "/radio-jovens.jpg"; img.className="main"; img.alt = "Jovens felizes louvando na Rádio Amarante Gospel";
         hero.appendChild(img);
         hero.appendChild(el("span", "radio-onair", "● NO AR"));
-        root.appendChild(hero);
-        root.appendChild(el("h2", "radio-title font-display", "Rádio Amarante Gospel"));
-        root.appendChild(el("p", "radio-slogan", "Louvor • Palavra • Avivamento"));
+        var logo=el("img","radio-logo"); logo.src="/logo-radio.png"; logo.alt="Logo Rádio Amarante Gospel"; hero.appendChild(logo);
+        page.appendChild(hero);
+        page.appendChild(el("h2", "radio-title font-display", "Rádio Amarante Gospel"));
+        page.appendChild(el("p", "radio-slogan", "Louvor • Palavra • Avivamento"));
         var now = el("div", "radio-now");
         var nowTxt = el("div"); nowTxt.appendChild(el("small", null, "TOCANDO AGORA"));
         var nowName = el("strong", null, "Louvor e Palavra, 24 horas");
         nowTxt.appendChild(nowName); now.appendChild(nowTxt);
         var eq = el("div", "radio-eq");
         [18,34,24,40,26,34,18].forEach(function(h){ var i=el("i"); i.style.height=h+"px"; eq.appendChild(i); });
-        now.appendChild(eq); root.appendChild(now);
+        now.appendChild(eq); page.appendChild(now);
         var play = el("button", "radio-play", "▶"); play.type="button"; play.setAttribute("aria-label","Ouvir a Rádio Amarante Gospel");
         var hint = el("p", "radio-hint", "Toque para ouvir");
         function paint(){ var on = radioAudio && !radioAudio.paused; play.textContent = on ? "❚❚" : "▶"; hint.textContent = on ? "Tocando agora — toque para pausar" : "Toque para ouvir"; }
@@ -6935,7 +6937,7 @@
           else radioAudio.pause();
           paint();
         });
-        root.appendChild(play); root.appendChild(hint); paint();
+        page.appendChild(play); page.appendChild(hint); paint();
         var acts = el("div", "radio-actions");
         var share = el("button", null, "Compartilhar"); share.type="button";
         share.addEventListener("click", function(){
@@ -6945,7 +6947,7 @@
         });
         var pray = el("button", null, "Pedir oração"); pray.type="button";
         pray.addEventListener("click", function(){ go("oracoes"); });
-        acts.appendChild(share); acts.appendChild(pray); root.appendChild(acts);
+        pray.style.background="#f5b921"; pray.style.borderColor="#f5b921"; pray.style.color="#3a2a00"; acts.appendChild(share); acts.appendChild(pray); page.appendChild(acts); var foot=el("p",null,"Jovens fortes, Palavra viva"); foot.style.cssText="text-align:center;color:#fff;font-weight:700;margin:1.3rem 0 0"; page.appendChild(foot);
         app.appendChild(root);
         try {
           if (radioMeta) radioMeta.close();
@@ -9026,5 +9028,24 @@
         document.addEventListener("keydown", greet, true);
       })();
     </script>
-  </body>
+  
+<script>
+(function(){
+ try{
+  if((location.hash||"").replace("#","")==="radio") return;
+  var hoje=new Date().toDateString();
+  if(localStorage.getItem("oliveira-radio-convite-dia")===hoje) return;
+  setTimeout(function(){
+   if(document.getElementById("radio-convite")) return;
+   var ov=document.createElement("div"); ov.id="radio-convite";
+   ov.style.cssText="position:fixed;inset:0;background:rgba(0,20,60,.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:1.2rem";
+   ov.innerHTML='<div style="background:linear-gradient(160deg,#003b9e,#0057d9 45%,#6d28d9);color:#fff;border-radius:1.4rem;padding:1.6rem 1.3rem;max-width:22rem;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)"><img src="/logo-radio.png" alt="" style="width:5rem;height:5rem;border-radius:50%;object-fit:cover;border:2px solid #f5a623"><h3 style="margin:.8rem 0 .3rem;font-size:1.35rem">Quer ouvir a Rádio Amarante Gospel?</h3><p style="margin:0 0 1.2rem;color:#cfe8ff">Louvor • Palavra • Avivamento, 24 horas</p><button id="radio-sim" style="width:100%;padding:.95rem;border:0;border-radius:999px;background:#f5b921;color:#3a2a00;font-weight:800;font-size:1.05rem;cursor:pointer">▶ Ouvir agora</button><button id="radio-nao" style="width:100%;padding:.8rem;margin-top:.6rem;border:2px solid rgba(255,255,255,.7);border-radius:999px;background:transparent;color:#fff;font-weight:700;cursor:pointer">Agora não</button></div>';
+   document.body.appendChild(ov);
+   document.getElementById("radio-nao").onclick=function(){ try{localStorage.setItem("oliveira-radio-convite-dia",hoje)}catch(e){} ov.remove(); };
+   document.getElementById("radio-sim").onclick=function(){ try{localStorage.setItem("oliveira-radio-convite-dia",hoje)}catch(e){} ov.remove(); var b=document.querySelector('[data-tab="radio"]'); if(b)b.click(); setTimeout(function(){var p=document.querySelector(".radio-play"); if(p)p.click();},350); };
+  },2500);
+ }catch(e){}
+})();
+</script>
+</body>
 </html>
