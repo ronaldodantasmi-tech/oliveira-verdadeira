@@ -4740,14 +4740,6 @@
         youthBand.appendChild(youthCta);
         root.appendChild(youthBand);
 
-        // Quiz bíblico — chamada lilás para a página #quiz, logo depois
-        // da Juventude: 10 perguntas por rodada, com referência de cada
-        // resposta, pra atrair os jovens e desafiar todo mundo.
-        var quizBand = el("section", "band band-white");
-        quizBand.setAttribute("aria-label", "Quiz bíblico");
-        quizBand.appendChild(buildQuizCta());
-        root.appendChild(quizBand);
-
         // Plano de leitura bíblica — chamada para a página #leitura
         // (aba "Meus planos") com os seis planos, incluindo os menores
         // Evangelhos + Atos e Epístolas, e o ranking de quem está na
@@ -4848,6 +4840,16 @@
         weekCard.appendChild(buildScheduleList());
         weekSec.appendChild(weekCard);
         root.appendChild(weekSec);
+
+        // Quiz bíblico — chamada lilás para a página #quiz, logo abaixo
+        // da Programação da semana (pedido do Ronaldo em 24/12/2026):
+        // 10 perguntas por rodada, com referência de cada resposta,
+        // pra atrair os jovens e desafiar todo mundo.
+        var quizBand = el("section", "band band-white");
+        quizBand.setAttribute("aria-label", "Quiz bíblico");
+        quizBand.appendChild(buildQuizCta());
+        root.appendChild(quizBand);
+
         if (lastSec) root.appendChild(lastSec);
 
         // Atalhos
