@@ -513,7 +513,28 @@
       .radio-hint { color:#fff; text-align:center; font-weight:700; margin:.4rem 0 1.4rem; }
       .radio-actions { display:flex; gap:.8rem; }
       @keyframes radioWaves{0%{box-shadow:0 0 0 0 rgba(0,183,235,.5)}100%{box-shadow:0 0 0 34px rgba(0,183,235,0)}} @media (prefers-reduced-motion: reduce){.radio-hero img.main,.radio-onair,.radio-page,.radio-note,.radio-eq i,.radio-play{animation:none!important}} .radio-actions button { flex:1; padding:.9rem; border-radius:999px; border:2px solid #0057d9; background:#fff; color:#0057d9; font-weight:800; font-size:1rem; cursor:pointer; }
-      /* Agenda — horários */
+      
+.maratona{background:linear-gradient(150deg,#071a4d,#0057d9 55%,#6d28d9);color:#fff;border-radius:1.4rem;padding:1.2rem 1rem}
+.maratona .selo{background:#f5b921;color:#3a2a00;font-weight:800;border-radius:999px;padding:.25rem .7rem;font-size:.75rem;letter-spacing:.06em}
+.maratona h3{font-size:1.6rem;margin:.6rem 0 .3rem}
+.maratona .trilhas{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:1rem 0}
+.maratona .trilha{background:rgba(255,255,255,.12);border:2px solid transparent;color:#fff;border-radius:.9rem;padding:.7rem;text-align:left;cursor:pointer}
+.maratona .trilha.sel{border-color:#f5b921;background:rgba(245,185,33,.22)}
+.maratona .trilha b{display:block}.maratona .trilha span{font-size:.8rem;color:#cfe8ff}
+.maratona .escolher{width:100%;padding:.85rem;border:2px dashed #f5b921;background:transparent;color:#ffd95e;border-radius:.9rem;font-weight:800;cursor:pointer}
+.maratona .livros{max-height:16rem;overflow:auto;background:rgba(0,0,0,.25);border-radius:.9rem;padding:.6rem;margin-top:.6rem}
+.maratona .livros input{width:100%;padding:.65rem;border-radius:.6rem;border:0;margin-bottom:.5rem;box-sizing:border-box}
+.maratona .livro{display:flex;justify-content:space-between;width:100%;background:transparent;border:0;color:#fff;padding:.55rem .4rem;cursor:pointer;text-align:left}
+.maratona .tempos{display:flex;gap:.6rem;justify-content:center;margin:1rem 0}
+.maratona .tempo{padding:.55rem 1.1rem;border-radius:999px;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;font-weight:800;cursor:pointer}
+.maratona .tempo.sel{background:#f5b921;border-color:#f5b921;color:#3a2a00}
+.maratona .anel{width:9rem;height:9rem;margin:.4rem auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.7rem;font-weight:800;background:conic-gradient(#f5b921 var(--p,100%),rgba(255,255,255,.18) 0)}
+.maratona .anel i{background:#0a2a6e;width:7.4rem;height:7.4rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal}
+.maratona .comecar{width:100%;padding:1rem;border:0;border-radius:999px;background:#f5b921;color:#3a2a00;font-weight:900;font-size:1.05rem;cursor:pointer}
+.maratona .barra{height:.6rem;background:rgba(255,255,255,.2);border-radius:999px;overflow:hidden;margin:.5rem 0}
+.maratona .barra i{display:block;height:100%;background:#f5b921}
+#maratona-pill{position:fixed;left:50%;transform:translateX(-50%);bottom:5.2rem;z-index:9998;background:#071a4d;color:#fff;border:2px solid #f5b921;border-radius:999px;padding:.55rem 1rem;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.4);cursor:pointer}
+/* Agenda — horários */
       .schedule { list-style: none; margin: 0; padding: 0.5rem 1.25rem; }
       .schedule li { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
       .schedule li:last-child { border-bottom: none; }
@@ -6289,7 +6310,117 @@
               isFinite(Number(o.votes)) && isFinite(Number(o.percent));
           }) && isFinite(Number(data.total_votes));
       }
-      function renderJuventude() {
+      
+      /* ============ Maratona da Bíblia (Juventude) ============ */
+      var MARATONA_TRILHAS=[
+        {id:"paulinas",nome:"Cartas Paulinas",desc:"Romanos a Filemom · 87 capítulos",livros:[44,45,46,47,48,49,50,51,52,53,54,55,56]},
+        {id:"joao",nome:"Evangelho de João",desc:"21 capítulos",livros:[42]},
+        {id:"apocalipse",nome:"Apocalipse",desc:"22 capítulos",livros:[65]},
+        {id:"proverbios",nome:"Provérbios",desc:"31 capítulos · 1 por dia",livros:[19]},
+        {id:"salmos",nome:"Salmos",desc:"150 capítulos",livros:[18]},
+        {id:"nt",nome:"Novo Testamento",desc:"260 capítulos",livros:[39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65]}
+      ];
+      var maratonaTimer=null;
+      function maratonaEstado(){ try{return JSON.parse(localStorage.getItem("oliveira-maratona")||"{}")}catch(e){return{}} }
+      function maratonaSalvar(e){ try{localStorage.setItem("oliveira-maratona",JSON.stringify(e))}catch(x){} }
+      function maratonaSequencia(trilha){ var seq=[]; trilha.livros.forEach(function(bi){ for(var c=1;c<=BOOKS[bi].c;c++) seq.push({bi:bi,cap:c}); }); return seq; }
+      function buildMaratona(root){
+        var estado=maratonaEstado(); estado.trilhas=estado.trilhas||{}; estado.atual=estado.atual||"joao"; estado.mins=estado.mins||5;
+        var sec=el("section","maratona"); sec.setAttribute("aria-label","Maratona da Bíblia");
+        sec.appendChild(el("span","selo","🔥 JUVENTUDE · NOVIDADE"));
+        sec.appendChild(el("h3",null,"Maratona da Bíblia"));
+        sec.appendChild(el("p",null,"Escolhe uma trilha pronta ou qualquer livro ou carta da Bíblia. Poucos, mas em chamas!"));
+        var grid=el("div","trilhas"); sec.appendChild(grid);
+        var escolher=el("button","escolher","📚 Escolher qualquer livro ou carta"); escolher.type="button"; sec.appendChild(escolher);
+        var lista=el("div","livros"); lista.style.display="none"; sec.appendChild(lista);
+        var busca=el("input"); busca.placeholder="Buscar livro... (ex.: Daniel, Tiago)"; lista.appendChild(busca);
+        var listaItens=el("div"); lista.appendChild(listaItens);
+        function pintarLivros(){
+          listaItens.innerHTML=""; var q=normalizeSearch(busca.value||"");
+          [["AT","Antigo Testamento"],["NT","Novo Testamento"]].forEach(function(g){
+            var itens=BOOKS.filter(function(b){return b.t===g[0]&&(!q||normalizeSearch(b.n).indexOf(q)>=0)});
+            if(!itens.length)return;
+            listaItens.appendChild(el("p",null,g[1]));
+            itens.forEach(function(b){ var btn=el("button","livro"); btn.type="button";
+              btn.appendChild(el("span",null,b.n)); btn.appendChild(el("span",null,b.c+(b.c===1?" capítulo":" capítulos")));
+              btn.addEventListener("click",function(){ estado.atual="livro-"+b.i; maratonaSalvar(estado); lista.style.display="none"; pintar(); });
+              listaItens.appendChild(btn); });
+          });
+        }
+        busca.addEventListener("input",pintarLivros);
+        escolher.addEventListener("click",function(){ lista.style.display=lista.style.display==="none"?"block":"none"; pintarLivros(); });
+        var info=el("div"); sec.appendChild(info);
+        var tempos=el("div","tempos"); sec.appendChild(tempos);
+        [5,10,25].forEach(function(m){ var b=el("button","tempo"+(estado.mins===m?" sel":""),m+" min"); b.type="button";
+          b.addEventListener("click",function(){ estado.mins=m; maratonaSalvar(estado); pintar(); }); tempos.appendChild(b); });
+        var anel=el("div","anel"); var anelTxt=el("i",null,"05:00"); anel.appendChild(anelTxt); sec.appendChild(anel);
+        var comecar=el("button","comecar","Começar"); comecar.type="button"; sec.appendChild(comecar);
+        var msg=el("p",null,""); msg.style.textAlign="center"; sec.appendChild(msg);
+        var pausar=el("button","escolher","⏸ Pausar / continuar cronômetro"); pausar.type="button"; pausar.style.marginTop=".6rem";
+        pausar.addEventListener("click",function(){ if(maratonaTimer)maratonaTimer.pausado=!maratonaTimer.pausado; });
+        sec.appendChild(pausar);
+        sec.appendChild(el("p",null,"Jovens fortes, Palavra viva. 1 João 2:14"));
+        root.appendChild(sec);
+        function trilhaAtual(){
+          var t=MARATONA_TRILHAS.filter(function(x){return x.id===estado.atual})[0];
+          if(t)return t;
+          var bi=parseInt(String(estado.atual).replace("livro-",""),10);
+          if(isNaN(bi))bi=42;
+          return {id:"livro-"+bi,nome:BOOKS[bi].n,desc:BOOKS[bi].c+" capítulos",livros:[bi]};
+        }
+        function pintar(){
+          estado=maratonaEstado(); estado.trilhas=estado.trilhas||{}; estado.atual=estado.atual||"joao"; estado.mins=estado.mins||5;
+          grid.innerHTML="";
+          MARATONA_TRILHAS.forEach(function(t){ var b=el("button","trilha"+(estado.atual===t.id?" sel":"")); b.type="button";
+            b.appendChild(el("b",null,t.nome)); b.appendChild(el("span",null,t.desc));
+            b.addEventListener("click",function(){ estado.atual=t.id; maratonaSalvar(estado); pintar(); }); grid.appendChild(b); });
+          tempos.querySelectorAll(".tempo").forEach(function(b,i){ b.classList.toggle("sel",[5,10,25][i]===estado.mins); });
+          var t=trilhaAtual(), seq=maratonaSequencia(t), prog=estado.trilhas[t.id]||{pos:0,minutos:0,sessoes:0};
+          var pos=Math.min(prog.pos||0,seq.length), pct=seq.length?Math.round(pos/seq.length*100):0;
+          info.innerHTML="";
+          info.appendChild(el("p",null,"Trilha atual: "+t.nome+" · "+pos+" de "+seq.length+" capítulos ("+pct+"%) · "+(prog.minutos||0)+" min · 🔥 "+(prog.sessoes||0)+" sessões"));
+          var barra=el("div","barra"); var fill=el("i"); fill.style.width=pct+"%"; barra.appendChild(fill); info.appendChild(barra);
+          var atual=seq[Math.min(pos,seq.length-1)];
+          if(pos>=seq.length){ comecar.textContent="Trilha concluída! Glória a Deus! 🔥"; }
+          else comecar.textContent="▶ Começar "+BOOKS[atual.bi].n+" "+atual.cap;
+          if(!maratonaTimer){ anelTxt.textContent=String(estado.mins).padStart(2,"0")+":00"; anel.style.setProperty("--p","100%"); }
+          sec._pintar=pintar;
+        }
+        comecar.addEventListener("click",function(){
+          var t=trilhaAtual(), seq=maratonaSequencia(t), prog=estado.trilhas[t.id]||{pos:0,minutos:0,sessoes:0};
+          var pos=Math.min(prog.pos||0,seq.length); if(pos>=seq.length)return;
+          var atual=seq[pos], total=estado.mins*60;
+          if(maratonaTimer)clearInterval(maratonaTimer);
+          maratonaTimer={restante:total,total:total,pausado:false,trilha:t.id,mins:estado.mins};
+          var pill=document.getElementById("maratona-pill"); if(pill)pill.remove();
+          pill=el("button",null,""); pill.id="maratona-pill"; pill.type="button"; document.body.appendChild(pill);
+          pill.addEventListener("click",function(){ go("juventude"); });
+          function tick(){
+            var m=maratonaTimer; if(!m)return;
+            var mm=String(Math.floor(m.restante/60)).padStart(2,"0"), ss=String(m.restante%60).padStart(2,"0");
+            pill.textContent="🔥 Maratona "+mm+":"+ss+(m.pausado?" · pausado":"")+" · tocar p/ voltar";
+            if(anelTxt.isConnected){ anelTxt.textContent=mm+":"+ss; anel.style.setProperty("--p",(m.restante/m.total*100)+"%"); }
+            if(m.restante<=0){
+              clearInterval(maratonaTimer._int);
+              var e2=maratonaEstado(); e2.trilhas=e2.trilhas||{};
+              var pr=e2.trilhas[m.trilha]||{pos:0,minutos:0,sessoes:0};
+              pr.pos=(pr.pos||0)+1; pr.minutos=(pr.minutos||0)+m.mins; pr.sessoes=(pr.sessoes||0)+1;
+              e2.trilhas[m.trilha]=pr; maratonaSalvar(e2);
+              if(navigator.vibrate)navigator.vibrate([300,150,300]);
+              pill.textContent="🔥 Capítulo concluído. Glória a Deus! Tocar p/ próximo";
+              maratonaTimer=null;
+              if(msg.isConnected)msg.textContent="Capítulo concluído. Glória a Deus! 🔥 Toque em Começar para o próximo capítulo.";
+              pintar(); return;
+            }
+            if(!m.pausado)m.restante--;
+          }
+          maratonaTimer._int=setInterval(tick,1000); tick();
+          openBibleAt(atual.bi,atual.cap,null,null,null,{tab:"juventude",scrollY:0});
+        });
+        pintar();
+      }
+
+function renderJuventude() {
         var root = el("div", "tab-panel gap-lg");
 
         var head = el("div");
@@ -6324,6 +6455,7 @@
         verse.appendChild(el("span", "ref", "1 João 2:14"));
         hero.appendChild(verse);
         root.appendChild(hero);
+        buildMaratona(root);
 
         // Contagem regressiva pro Culto de Mocidade (sábado, 19h30 às
         // 21h) com o botão "Vou sábado": a confirmação é contada no
