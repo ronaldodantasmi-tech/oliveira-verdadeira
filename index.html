@@ -497,6 +497,22 @@
       .chorus p { font-weight: 500; }
       .repeat-note { text-align: center; font-size: 0.875rem; font-style: italic; color: var(--dim); margin: 0; }
 
+      /* Rádio Amarante Gospel */
+      .radio-hero { position:relative; border-radius:1.25rem; overflow:hidden; }
+      .radio-hero img { width:100%; display:block; }
+      .radio-onair { position:absolute; top:.9rem; left:.9rem; background:#d92323; color:#fff; font-weight:800; padding:.35rem .9rem; border-radius:999px; font-size:.9rem; letter-spacing:.05em; }
+      .radio-title { text-align:center; margin:1.2rem 0 .2rem; font-size:1.7rem; }
+      .radio-slogan { text-align:center; color:#0057d9; font-weight:700; margin:0 0 1.2rem; }
+      .radio-now { background:#fff; border:1px solid #dbe6f5; border-radius:1rem; padding:1rem 1.1rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+      .radio-now small { color:#64748b; font-weight:800; letter-spacing:.08em; }
+      .radio-now strong { display:block; font-size:1.25rem; margin-top:.25rem; }
+      .radio-eq { display:flex; gap:4px; align-items:center; }
+      .radio-eq i { width:6px; border-radius:3px; background:#00b7eb; display:block; }
+      .radio-eq i:nth-child(odd){background:#f5a623}
+      .radio-play { width:9.5rem; height:9.5rem; border-radius:50%; border:0; background:#0057d9; color:#fff; font-size:3.2rem; margin:1.6rem auto .6rem; display:block; cursor:pointer; box-shadow:0 12px 28px rgba(0,87,217,.35); }
+      .radio-hint { text-align:center; font-weight:700; margin:.4rem 0 1.4rem; }
+      .radio-actions { display:flex; gap:.8rem; }
+      .radio-actions button { flex:1; padding:.9rem; border-radius:999px; border:2px solid #0057d9; background:#fff; color:#0057d9; font-weight:800; font-size:1rem; cursor:pointer; }
       /* Agenda — horários */
       .schedule { list-style: none; margin: 0; padding: 0.5rem 1.25rem; }
       .schedule li { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
@@ -2875,6 +2891,7 @@
         bookOpen: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
         bookMarked: '<path d="M10 2v8l3-2.5L16 10V2"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',
         music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+        radio: '<path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/>',
         calendar: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/>',
         handHeart: '<path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.3.8-.5 1.4-.5H14c1.1 0 2.1-.4 2.8-1.1l3-3.2c.8-.8.8-2 .1-2.9l-2.4-3c-.6-.8-1.7-1-2.5-.4L12.5 8"/><path d="M4.5 13.5c-1 .5-1.7 1.5-1.7 2.7V19c0 1.1.9 2 2 2H7Z"/>',
         handCoins: '<path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 20 1.6-1.4c.3-.3.8-.5 1.4-.5h4c1.1 0 2.1-.4 2.8-1.1l3-3.2c.7-.7.8-1.9.1-2.7l-1.4-1.8"/><circle cx="16" cy="5" r="3"/>',
@@ -3536,7 +3553,7 @@
         { id: "leitura", label: "Meus planos", icon: "listChecks", aria: "Meus planos: plano de leitura bíblica com ranking" },
         { id: "hinos", label: "Hinos", icon: "music" },
         { id: "estudos", label: "Estudos", icon: "graduationCap" },
-        { id: "agenda", label: "Agenda", icon: "calendar" },
+        { id: "radio", label: "Rádio", icon: "radio" },
         { id: "oracoes", label: "Orações", icon: "handHeart" },
         { id: "doar", label: "Doar", icon: "handCoins" }
       ];
@@ -3641,6 +3658,7 @@
         else if (currentTab === "hinos") renderHinos();
         else if (currentTab === "estudos") renderEstudos();
         else if (currentTab === "estudo") renderEstudo();
+        else if (currentTab === "radio") renderRadio();
         else if (currentTab === "agenda") renderAgenda();
         else if (currentTab === "oracoes") renderOracoes();
         else if (currentTab === "doar") renderDoar();
@@ -6888,7 +6906,56 @@
         app.appendChild(root);
       }
 
-      /* ============ Agenda ============ */
+      
+      /* ============ Rádio Amarante Gospel ============ */
+      var radioAudio = null, radioMeta = null;
+      function renderRadio() {
+        var root = el("div", "tab-panel gap-lg");
+        var hero = el("div", "radio-hero");
+        var img = el("img"); img.src = "/capa-radio-amarante-gospel.jpg"; img.alt = "Rádio Amarante Gospel — Louvor, Palavra, Avivamento";
+        hero.appendChild(img);
+        hero.appendChild(el("span", "radio-onair", "● NO AR"));
+        root.appendChild(hero);
+        root.appendChild(el("h2", "radio-title font-display", "Rádio Amarante Gospel"));
+        root.appendChild(el("p", "radio-slogan", "Louvor • Palavra • Avivamento"));
+        var now = el("div", "radio-now");
+        var nowTxt = el("div"); nowTxt.appendChild(el("small", null, "TOCANDO AGORA"));
+        var nowName = el("strong", null, "Louvor e Palavra, 24 horas");
+        nowTxt.appendChild(nowName); now.appendChild(nowTxt);
+        var eq = el("div", "radio-eq");
+        [18,34,24,40,26,34,18].forEach(function(h){ var i=el("i"); i.style.height=h+"px"; eq.appendChild(i); });
+        now.appendChild(eq); root.appendChild(now);
+        var play = el("button", "radio-play", "▶"); play.type="button"; play.setAttribute("aria-label","Ouvir a Rádio Amarante Gospel");
+        var hint = el("p", "radio-hint", "Toque para ouvir");
+        function paint(){ var on = radioAudio && !radioAudio.paused; play.textContent = on ? "❚❚" : "▶"; hint.textContent = on ? "Tocando agora — toque para pausar" : "Toque para ouvir"; }
+        play.addEventListener("click", function(){
+          if (!radioAudio) { radioAudio = new Audio("https://stream.zeno.fm/emmn3mzxd48uv"); radioAudio.preload="none";
+            radioAudio.addEventListener("playing", paint); radioAudio.addEventListener("pause", paint); }
+          if (radioAudio.paused) { radioAudio.load(); radioAudio.play().catch(function(){ hint.textContent="Não consegui tocar agora — tente de novo"; }); }
+          else radioAudio.pause();
+          paint();
+        });
+        root.appendChild(play); root.appendChild(hint); paint();
+        var acts = el("div", "radio-actions");
+        var share = el("button", null, "Compartilhar"); share.type="button";
+        share.addEventListener("click", function(){
+          var data = { title:"Rádio Amarante Gospel", text:"Ouça a Rádio Amarante Gospel — Louvor, Palavra e Avivamento", url:"https://oliveira-verdadeira.pages.dev/#radio" };
+          if (navigator.share) navigator.share(data).catch(function(){});
+          else if (navigator.clipboard) { navigator.clipboard.writeText(data.url); share.textContent="Link copiado!"; }
+        });
+        var pray = el("button", null, "Pedir oração"); pray.type="button";
+        pray.addEventListener("click", function(){ go("oracoes"); });
+        acts.appendChild(share); acts.appendChild(pray); root.appendChild(acts);
+        app.appendChild(root);
+        try {
+          if (radioMeta) radioMeta.close();
+          radioMeta = new EventSource("https://api.zeno.fm/mounts/metadata/subscribe/emmn3mzxd48uv");
+          radioMeta.onmessage = function(e){ try { var d=JSON.parse(e.data); var t=d.streamTitle||d.title; if(t && nowName.isConnected) nowName.textContent=t; } catch(_){} };
+          radioMeta.onerror = function(){ if(radioMeta) radioMeta.close(); };
+        } catch(_){}
+      }
+
+/* ============ Agenda ============ */
       function renderAgenda() {
         var root = el("div", "tab-panel gap-lg");
         root.appendChild(sectionTitle("Agenda"));
