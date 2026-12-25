@@ -2071,6 +2071,9 @@
       .devocional-reading:active { background: #f7ead7; }
       .devocional-reading:focus-visible { outline: 3px solid #c08552; outline-offset: 2px; }
       .devocional-reading .go { font-weight: 800; color: #a44f24; text-decoration: underline; text-underline-offset: 0.1875rem; }
+      .devocional-audio { margin: 1rem auto 0; max-width: 32rem; text-align: center; }
+      .devocional-audio .label { font-size: 0.9375rem; font-weight: 800; color: #a44f24; margin-bottom: 0.5rem; }
+      .devocional-audio audio { width: 100%; }
       /* Frase de destaque lateral, como a margem da página do livro:
          flutua ao lado do texto no desktop e vira bloco no celular. */
       .devocional-aside {
@@ -5164,7 +5167,7 @@
           prayer: "Senhor, dá-me sabedoria para as decisões de hoje. Guia as minhas palavras, os meus passos e o meu coração, e livra-me de decidir no impulso. Amém.",
           reflect: "Qual decisão de hoje precisa de sabedoria pedida em oração antes do impulso?",
           phrase: "Deus dá sabedoria liberalmente, sem jogar nada na sua cara." },
-        { title: "Coração puro", ref: "Salmos 51:10",
+        { title: "Coração puro", ref: "Salmos 51:10", audio: "/devocional-coracao-puro.mp3",
           verse: "Cria em mim, ó Deus, um coração puro, e renova em mim um espírito reto.",
           reading: "Salmos 51:1-12",
           highlight: "Deus não conserta só o comportamento: cria coração novo.",
@@ -5678,6 +5681,21 @@
         var verse = el("blockquote", "devocional-verse", "“" + item.verse + "”");
         verse.appendChild(el("span", "ref", item.ref + " · Almeida Revista e Corrigida"));
         sheet.appendChild(verse);
+
+        // Áudio do devocional com voz humana (Roberta, ElevenLabs),
+        // quando já gerado para este texto. Fica guardado no
+        // aparelho pelo cache, então toca também sem internet.
+        if (item.audio) {
+          var audioWrap = el("div", "devocional-audio");
+          audioWrap.appendChild(el("p", "label", "🎧 Ouvir o devocional " + devocionalDayPhrase(today)));
+          var player = document.createElement("audio");
+          player.controls = true;
+          player.preload = "metadata";
+          player.src = item.audio;
+          player.setAttribute("aria-label", "Ouvir o devocional " + devocionalDayPhrase(today) + ": " + item.title);
+          audioWrap.appendChild(player);
+          sheet.appendChild(audioWrap);
+        }
 
         // Leitura bíblica indicada: a passagem inteira, para ler na
         // Bíblia do app antes ou depois da reflexão.
