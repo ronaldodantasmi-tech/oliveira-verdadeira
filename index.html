@@ -3830,10 +3830,10 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         verTodos.addEventListener("click",function(){ var aberto=gradeTodos.style.display!=="none"; gradeTodos.style.display=aberto?"none":"grid"; verTodos.textContent=aberto?("🎬 Ver todos os filmes ("+FILMES.length+")"):"Fechar catálogo"; });
         ["Filmes com pessoas","Desenhos","Pra família"].forEach(function(cat){
           var bloco=el("div"); bloco.setAttribute("data-cat-row",cat); var h=el("h3",null,cat); h.style.cssText="margin:20px 0 8px"; bloco.appendChild(h); root.appendChild(bloco);
-          var row=el("div"); row.style.cssText="display:flex;gap:12px;overflow-x:auto;padding-bottom:6px";
+          var row=el("div"); row.style.cssText="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px";
           FILMES.filter(function(f){return f.cat===cat;}).forEach(function(f){
             var card=el("button"); card.type="button";
-            card.style.cssText="flex:0 0 calc(33.333% - 8px);background:#111;color:#fff;border:0;border-radius:12px;overflow:hidden;text-align:left;cursor:pointer;padding:0";
+            card.style.cssText="background:#111;color:#fff;border:0;border-radius:12px;overflow:hidden;text-align:left;cursor:pointer;padding:0";
             var img=document.createElement("img");
             img.src=f.yt?("https://i.ytimg.com/vi/"+f.yt+"/hqdefault.jpg"):("https://image.mux.com/"+f.id+"/thumbnail.jpg?width=480&height=720&fit_mode=crop&time=60");
             img.alt="Capa do filme "+f.t; img.style.cssText="width:100%;aspect-ratio:2/3;object-fit:cover;object-position:center top;display:block";
