@@ -3751,6 +3751,16 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         root.style.cssText="background:#05070f;color:#fff;border-radius:18px;padding:64px 16px 140px;margin:8px";
         var head=el("div"); head.innerHTML='<div style="font-size:20px;font-weight:900">🕊️ OLIVEIRA<span style="color:#00a8e8">PLAY</span></div><div style="opacity:.8;font-size:13px">Filmes Gospel · Grátis · Dublados</div>';
         root.appendChild(head);
+        var chips=el("div"); chips.style.cssText="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap";
+        ["Todos","Filmes com pessoas","Desenhos","Pra família","Minha lista"].forEach(function(c){
+          var b=el("button",null,c); b.type="button";
+          b.style.cssText="background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);padding:8px 14px;border-radius:999px;font-weight:700;cursor:pointer";
+          b.addEventListener("click",function(){
+            root.querySelectorAll("[data-cat-row]").forEach(function(r){ r.style.display=(c==="Todos"||r.getAttribute("data-cat-row")===c)?"":"none"; });
+          });
+          chips.appendChild(b);
+        });
+        root.appendChild(chips);
         var playerBox=el("div"); playerBox.style.cssText="margin-top:14px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#0a0a12,#0036b8 85%,#00a8e8);padding:18px";
         playerBox.innerHTML='<div style="font-size:30px">🕊️</div><div style="font-size:44px;font-weight:900;letter-spacing:3px">JESUS</div><div style="height:6px;border-radius:99px;background:linear-gradient(90deg,#0036b8,#00a8e8,#9fdcff);margin:10px 0"></div><p style="opacity:.95">A vida, a morte e a ressurreição. Dublado em português.</p>';
         var assistir=el("button",null,"▶ Assistir agora"); assistir.type="button";
@@ -3781,7 +3791,7 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         });
         verTodos.addEventListener("click",function(){ var aberto=gradeTodos.style.display!=="none"; gradeTodos.style.display=aberto?"none":"grid"; verTodos.textContent=aberto?("🎬 Ver todos os filmes ("+FILMES.length+")"):"Fechar catálogo"; });
         ["Filmes com pessoas","Desenhos","Pra família"].forEach(function(cat){
-          var h=el("h3",null,cat); h.style.cssText="margin:20px 0 8px"; root.appendChild(h);
+          var bloco=el("div"); bloco.setAttribute("data-cat-row",cat); var h=el("h3",null,cat); h.style.cssText="margin:20px 0 8px"; bloco.appendChild(h); root.appendChild(bloco);
           var row=el("div"); row.style.cssText="display:flex;gap:12px;overflow-x:auto;padding-bottom:6px";
           FILMES.filter(function(f){return f.cat===cat;}).forEach(function(f){
             var card=el("button"); card.type="button";
@@ -3795,7 +3805,7 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
             card.addEventListener("click",function(){tocar(f);});
             row.appendChild(card);
           });
-          root.appendChild(row);
+          bloco.appendChild(row);
         });
         var nota=el("p",null,"Filmes do Jesus Film Project, grátis e autorizados para compartilhar. Mais títulos entram no catálogo aos poucos.");
         nota.style.cssText="font-size:12px;opacity:.7;margin-top:14px"; root.appendChild(nota);
