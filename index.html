@@ -545,7 +545,7 @@
 #maratona-festa .prox{background:#f5b921;color:#3a2a00}
 #maratona-festa .comp{background:transparent;color:#ffd95e;border:2px dashed #f5b921}
 #maratona-festa .fechar{background:transparent;color:#cfe8ff}
-.maratona .selos{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
+.maratona .continue{background:rgba(255,255,255,.16);border:2px solid #f5b921;border-radius:1rem;padding:1rem;margin:1rem 0}.maratona .continue button{width:100%;padding:1rem;border:0;border-radius:999px;background:#f5b921;color:#3a2a00;font-weight:900;cursor:pointer}.maratona .onb{background:rgba(0,0,0,.25);border-radius:1rem;padding:1rem;margin:1rem 0}.maratona .onb button{margin:.25rem;padding:.6rem .9rem;border-radius:999px;border:2px solid #f5b921;background:transparent;color:#fff;font-weight:800;cursor:pointer}.maratona .selos{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
 .maratona .selos span{background:rgba(245,185,33,.25);border:1px solid #f5b921;border-radius:999px;padding:.3rem .7rem;font-size:.8rem;font-weight:800}
 
 .maratona .leitura{background:#fff;color:#16233f;border-radius:1rem;padding:1rem;margin:1rem 0;max-height:22rem;overflow:auto;text-align:left}
@@ -6529,6 +6529,8 @@ function buildMaratona(root){
         sec.appendChild(el("span","selo","🔥 JUVENTUDE · NOVIDADE"));
         sec.appendChild(el("h3",null,"Maratona da Bíblia"));
         sec.appendChild(el("p",null,"Escolhe uma trilha pronta ou qualquer livro ou carta da Bíblia. Poucos, mas em chamas!"));
+        var continueCard=el("div","continue"); sec.appendChild(continueCard);
+        var onb=el("div","onb"); sec.appendChild(onb);
         var grid=el("div","trilhas"); sec.appendChild(grid);
         var escolher=el("button","escolher","📚 Escolher qualquer livro ou carta"); escolher.type="button"; sec.appendChild(escolher);
         var lista=el("div","livros"); lista.style.display="none"; sec.appendChild(lista);
@@ -6587,6 +6589,49 @@ function buildMaratona(root){
           if(pos>=seq.length){ comecar.textContent="Trilha concluída! Glória a Deus! 🔥"; }
           else comecar.textContent="▶ Começar "+BOOKS[atual.bi].n+" "+atual.cap;
           if(!maratonaTimer){ anelTxt.textContent=String(estado.mins).padStart(2,"0")+":00"; anel.style.setProperty("--p","100%"); }
+          // Continue firme + sem culpa
+          continueCard.innerHTML="";
+          var restantes=seq.length-pos;
+          if(pos>0&&restantes>0){
+            continueCard.appendChild(el("b",null,"🔥 Continue firme — de onde você parou"));
+            continueCard.appendChild(el("p",null,"Próximo: "+BOOKS[atual.bi].n+" "+atual.cap+" · "+pct+"% da trilha · faltam "+restantes+" capítulos"));
+            var bc=el("div","barra"); var fc=el("i"); fc.style.width=pct+"%"; bc.appendChild(fc); continueCard.appendChild(bc);
+            var diasEst=Math.ceil(restantes/Math.max(1,estado.mins/5));
+            var dataEst=new Date(Date.now()+diasEst*86400000);
+            continueCard.appendChild(el("p",null,"Sem culpa, sem atraso: no seu ritmo, você conclui por volta de "+dataEst.toLocaleDateString("pt-BR")+". Um capítulo de cada vez. 💛"));
+            var btnC=el("button",null,"▶ Continuar — "+estado.mins+" min"); btnC.type="button";
+            btnC.addEventListener("click",function(){ comecar.click(); }); continueCard.appendChild(btnC);
+          } else if(restantes>0){
+            continueCard.appendChild(el("b",null,"🔥 Comece hoje, sem culpa"));
+            continueCard.appendChild(el("p",null,"Primeiro capítulo: "+BOOKS[atual.bi].n+" "+atual.cap+". Só "+estado.mins+" minutos."));
+            var btnC2=el("button",null,"▶ Começar — "+estado.mins+" min"); btnC2.type="button";
+            btnC2.addEventListener("click",function(){ comecar.click(); }); continueCard.appendChild(btnC2);
+          }
+          // Onboarding 3 perguntas, só primeira vez
+          onb.innerHTML="";
+          if(!estado.onboarding){
+            onb.appendChild(el("b",null,"Monte sua trilha em 3 perguntas"));
+            var respostas={};
+            var perguntas=[["dificuldade","Qual sua maior dificuldade?",["Falta de tempo","Não entendo","Esqueço de ler"]],
+                           ["tempo","Quanto tempo por dia?",["5 min","10 min","25 min"]],
+                           ["formato","Você prefere?",["Lendo","Ouvindo"]]];
+            var qi=0;
+            function pergunta(){
+              onb.innerHTML=""; if(qi>=perguntas.length){
+                estado.onboarding=respostas; estado.mins=parseInt(respostas.tempo)||5; estado.atual="joao"; maratonaSalvar(estado);
+                onb.appendChild(el("p",null,"✅ Trilha montada: Evangelho de João, 21 capítulos, "+estado.mins+" min por dia. Bora! 🔥"));
+                setTimeout(pintar,1200); return;
+              }
+              var q=perguntas[qi]; onb.appendChild(el("p",null,(qi+1)+"/3 · "+q[1]));
+              q[2].forEach(function(op){ var b=el("button",null,op); b.type="button";
+                b.addEventListener("click",function(){ respostas[q[0]]=op; qi++; pergunta(); }); onb.appendChild(b); });
+            }
+            pergunta();
+          } else {
+            var refazer=el("button",null,"Refazer minhas respostas"); refazer.type="button";
+            refazer.addEventListener("click",function(){ delete estado.onboarding; maratonaSalvar(estado); pintar(); });
+            onb.appendChild(refazer);
+          }
           sec._pintar=pintar;
         }
         comecar.addEventListener("click",function(){
