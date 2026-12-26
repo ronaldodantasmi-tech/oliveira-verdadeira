@@ -576,6 +576,7 @@
 
 body.radio-lock{overflow:hidden}
 body.radio-lock header,body.radio-lock footer,body.radio-lock .site-footer{display:none!important}
+body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
 .radio2{height:calc(100dvh - 6.2rem)}
 .radio2-arte{animation:radioRespira 9s ease-in-out infinite alternate}
 @keyframes radioRespira{from{transform:scale(1)}to{transform:scale(1.06)}}
@@ -3713,7 +3714,7 @@ body.radio-lock header,body.radio-lock footer,body.radio-lock .site-footer{displ
         paintBackBtn();
         render();
       }
-      function render() { document.body.classList.toggle("radio-lock", currentTab==="radio");
+      function render() { document.body.classList.toggle("radio-lock", currentTab==="radio"); document.body.classList.toggle("filmes-lock", currentTab==="filmes");
         stopCountdown();
         app.innerHTML = "";
         if (currentTab === "inicio") renderHome();
@@ -3738,12 +3739,13 @@ body.radio-lock header,body.radio-lock footer,body.radio-lock .site-footer{displ
 
       function renderFilmes(){
         var FILMES=[
-         {t:"JESUS",d:"Filme completo · 128 min · Dublado",cat:"Em alta na congregação",id:"5Sv2Z4ef1ZdpPDLv9SJdQW02Neijvch0102r9E3oHryjjI"},
-         {t:"Magdalena",d:"Drama · Dublado",cat:"Em alta na congregação",id:"EE4hgV2fQtUKRFXqcjN5zM9XH402OhXNkWmVUAJKlYdM"},
-         {t:"Meu Último Dia",d:"Anime · 9 min · Juventude",cat:"Pra juventude",id:"02IEhgCvvwxTQQxSWUm8XlwyAb7X5KAckJqSrMY4Y4i00"},
+         {t:"JESUS",d:"Filme completo · 128 min · Dublado",cat:"Filmes com pessoas",id:"5Sv2Z4ef1ZdpPDLv9SJdQW02Neijvch0102r9E3oHryjjI"},
+         {t:"Magdalena",d:"Drama · Dublado",cat:"Filmes com pessoas",id:"EE4hgV2fQtUKRFXqcjN5zM9XH402OhXNkWmVUAJKlYdM"},
+         {t:"Meu Último Dia",d:"Anime · 9 min · Juventude",cat:"Desenhos",id:"02IEhgCvvwxTQQxSWUm8XlwyAb7X5KAckJqSrMY4Y4i00"},
          {t:"História de Jesus para Crianças",d:"Família · Dublado",cat:"Pra família",id:"00oLpLyUlBYqT7UGy2raIapbuavhHL01BRppZe43YS00P8"},
-         {t:"Testemunha Escolhida",d:"Animação · Maria Madalena",cat:"Pra juventude",id:"ShNfTDdIWL101DPGrxU01Znud5qI3DYR2sqxvcd3puZjE"},
-         {t:"Atos dos Apóstolos",d:"Filme · Bíblia",cat:"Em alta na congregação",id:"3ZCDGLQGwDw4uhQtqwcFHbx7MgQn00TDorZNnWEzw9H00"}
+         {t:"Testemunha Escolhida",d:"Animação · Maria Madalena",cat:"Desenhos",id:"ShNfTDdIWL101DPGrxU01Znud5qI3DYR2sqxvcd3puZjE"},
+         {t:"Legião",d:"Animação · Jesus liberta",cat:"Desenhos",id:"jqFfdEXcc84KMpN37wdbA7VrYkmMLUUI1Al0201sNEjZc"},
+         {t:"Atos dos Apóstolos",d:"Filme · Bíblia",cat:"Filmes com pessoas",id:"3ZCDGLQGwDw4uhQtqwcFHbx7MgQn00TDorZNnWEzw9H00"}
         ];
         var root=el("div","tab-panel filmes-panel");
         root.style.cssText="background:#05070f;color:#fff;border-radius:18px;padding:64px 16px 140px;margin:8px";
@@ -3769,16 +3771,16 @@ body.radio-lock header,body.radio-lock footer,body.radio-lock .site-footer{displ
         var verTodos=el("button",null,"🎬 Ver todos os filmes ("+FILMES.length+")"); verTodos.type="button";
         verTodos.style.cssText="width:100%;margin-top:14px;background:#00a8e8;color:#fff;font-weight:900;border:0;padding:14px;border-radius:10px;font-size:16px;cursor:pointer";
         root.appendChild(verTodos);
-        var gradeTodos=el("div"); gradeTodos.style.cssText="display:none;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px";
+        var gradeTodos=el("div"); gradeTodos.style.cssText="display:none;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px";
         root.appendChild(gradeTodos);
         FILMES.forEach(function(f){
           var c=el("button"); c.type="button"; c.style.cssText="background:#111;color:#fff;border:0;border-radius:12px;overflow:hidden;text-align:left;cursor:pointer;padding:0";
-          var im=document.createElement("img"); im.src="https://image.mux.com/"+f.id+"/thumbnail.jpg?width=480&height=720&fit_mode=crop&time=60"; im.alt="Capa "+f.t; im.style.cssText="width:100%;height:220px;object-fit:cover;display:block";
+          var im=document.createElement("img"); im.src="https://image.mux.com/"+f.id+"/thumbnail.jpg?width=480&height=720&fit_mode=crop&time=60"; im.alt="Capa "+f.t; im.style.cssText="width:100%;height:150px;object-fit:cover;display:block";
           c.appendChild(im); var tx=el("div"); tx.style.padding="10px"; tx.innerHTML="<b>"+f.t+"</b><div style='font-size:12px;opacity:.85'>"+f.cat+" · "+f.d+"</div>"; c.appendChild(tx);
           c.addEventListener("click",function(){tocar(f);}); gradeTodos.appendChild(c);
         });
         verTodos.addEventListener("click",function(){ var aberto=gradeTodos.style.display!=="none"; gradeTodos.style.display=aberto?"none":"grid"; verTodos.textContent=aberto?("🎬 Ver todos os filmes ("+FILMES.length+")"):"Fechar catálogo"; });
-        ["Pra juventude","Em alta na congregação","Pra família"].forEach(function(cat){
+        ["Filmes com pessoas","Desenhos","Pra família"].forEach(function(cat){
           var h=el("h3",null,cat); h.style.cssText="margin:20px 0 8px"; root.appendChild(h);
           var row=el("div"); row.style.cssText="display:flex;gap:12px;overflow-x:auto;padding-bottom:6px";
           FILMES.filter(function(f){return f.cat===cat;}).forEach(function(f){
