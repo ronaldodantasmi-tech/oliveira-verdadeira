@@ -7260,14 +7260,14 @@ function renderJuventude() {
         var arte = el("img","radio2-arte"); arte.src="/radio-arte.jpg";
         arte.alt="Louvor, Palavra e avivamento — moça alegre de fones ouvindo a Rádio Amarante Gospel";
         page.appendChild(arte);
-        var audio = new Audio(); audio.preload="none"; audio.src="https://stream.zeno.fm/emmn3mzxd48uv";
+        if(!radioAudio){ radioAudio=new Audio(); radioAudio.preload="none"; radioAudio.src="https://stream.zeno.fm/emmn3mzxd48uv"; } var audio=radioAudio;
         var player = el("div","radio2-player");
         var menos = el("button","radio2-vol","−"); menos.type="button"; menos.setAttribute("aria-label","Diminuir volume");
         menos.addEventListener("click",function(){ audio.volume=Math.max(0,audio.volume-0.1); });
         var play = el("button","radio2-play","▶"); play.type="button"; play.setAttribute("aria-label","Ouvir a Rádio Amarante Gospel");
         play.addEventListener("click",function(){
           if(audio.paused){ audio.play().catch(function(){}); play.textContent="⏸"; }
-          else { audio.pause(); play.textContent="▶"; }
+          else { audio.pause(); audio.removeAttribute("src"); audio.load(); audio.src="https://stream.zeno.fm/emmn3mzxd48uv"; play.textContent="▶"; }
         });
         window.__radioAudio=audio; window.__radioPlayBtn=play;
         // Tocar sozinho ao entrar na aba Radio (clique no botao e o gesto); parar no botao grande
