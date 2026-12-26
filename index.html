@@ -3774,6 +3774,11 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
 {t:"O Poder do Perdão",d:"Família · Swen",cat:"Pra família",yt:"_nF7BCRlpRs"},
 {t:"A Ilha do Impy",d:"Desenho · Swen",cat:"Desenhos",yt:"zznd3kFudls"},
 {t:"Turma da Luta",d:"Família · Swen",cat:"Pra família",yt:"TvhCdC6VTf8"},
+{t:"Rose — Ep. 1",d:"Série jovem · inglês",cat:"Séries juventude",yt:"UcQ9ufo4L8E"},
+{t:"Rose — Ep. 2",d:"Série jovem · inglês",cat:"Séries juventude",yt:"z8HlkHrpwOE"},
+{t:"Midinho — Jonas e o Grande Peixe",d:"Desenho bíblico infantil",cat:"Desenhos",yt:"c1aW_QpR3dA"},
+{t:"3 Palavrinhas — Filho Pródigo",d:"História bíblica infantil",cat:"Desenhos",yt:"RpnH4LwsePE"},
+{t:"Midinho — Compilado de Histórias",d:"Desenho bíblico infantil",cat:"Desenhos",yt:"ZIoduT0zJBM"},
 {t:"Legião",d:"Animação · Jesus liberta",cat:"Desenhos",id:"jqFfdEXcc84KMpN37wdbA7VrYkmMLUUI1Al0201sNEjZc"},
          {t:"Atos dos Apóstolos",d:"Filme · Bíblia",cat:"Filmes com pessoas",id:"3ZCDGLQGwDw4uhQtqwcFHbx7MgQn00TDorZNnWEzw9H00"}
         ];
@@ -3786,7 +3791,7 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         root.appendChild(fundo);
         root.appendChild(head);
         var chips=el("div"); chips.style.cssText="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap";
-        ["Todos","Filmes com pessoas","Desenhos","Pra família","Minha lista"].forEach(function(c){
+        ["Todos","Filmes com pessoas","Desenhos","Pra família","Séries juventude","Minha lista"].forEach(function(c){
           var b=el("button",null,c); b.type="button";
           b.setAttribute("data-chip",c);
           function pintarChip(){ var ativo=(window.__filmeCat||"Todos")===c; b.style.cssText="padding:8px 14px;border-radius:999px;font-weight:800;cursor:pointer;transition:all .15s;"+(ativo?"background:#00a8e8;color:#fff;border:2px solid #9fdcff;box-shadow:0 0 14px rgba(0,168,232,.8)":"background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)"); }
@@ -3828,7 +3833,7 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
           c.addEventListener("click",function(){tocar(f);}); gradeTodos.appendChild(c);
         });
         verTodos.addEventListener("click",function(){ var aberto=gradeTodos.style.display!=="none"; gradeTodos.style.display=aberto?"none":"grid"; verTodos.textContent=aberto?("🎬 Ver todos os filmes ("+FILMES.length+")"):"Fechar catálogo"; });
-        ["Filmes com pessoas","Desenhos","Pra família"].forEach(function(cat){
+        ["Filmes com pessoas","Desenhos","Pra família","Séries juventude"].forEach(function(cat){
           var bloco=el("div"); bloco.setAttribute("data-cat-row",cat); var h=el("h3",null,cat); h.style.cssText="margin:20px 0 8px"; bloco.appendChild(h); root.appendChild(bloco);
           var row=el("div"); row.style.cssText="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px";
           FILMES.filter(function(f){return f.cat===cat;}).forEach(function(f){
