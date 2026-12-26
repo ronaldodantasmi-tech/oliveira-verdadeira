@@ -3788,8 +3788,12 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         var chips=el("div"); chips.style.cssText="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap";
         ["Todos","Filmes com pessoas","Desenhos","Pra família","Minha lista"].forEach(function(c){
           var b=el("button",null,c); b.type="button";
-          b.style.cssText="background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);padding:8px 14px;border-radius:999px;font-weight:700;cursor:pointer";
+          b.setAttribute("data-chip",c);
+          function pintarChip(){ var ativo=(window.__filmeCat||"Todos")===c; b.style.cssText="padding:8px 14px;border-radius:999px;font-weight:800;cursor:pointer;transition:all .15s;"+(ativo?"background:#00a8e8;color:#fff;border:2px solid #9fdcff;box-shadow:0 0 14px rgba(0,168,232,.8)":"background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)"); }
+          pintarChip();
           b.addEventListener("click",function(){
+            window.__filmeCat=c;
+            chips.querySelectorAll("[data-chip]").forEach(function(x){ var a=x.getAttribute("data-chip")===c; x.style.background=a?"#00a8e8":"rgba(255,255,255,.14)"; x.style.border=a?"2px solid #9fdcff":"1px solid rgba(255,255,255,.35)"; x.style.boxShadow=a?"0 0 14px rgba(0,168,232,.8)":"none"; });
             root.querySelectorAll("[data-cat-row]").forEach(function(r){ r.style.display=(c==="Todos"||r.getAttribute("data-cat-row")===c)?"":"none"; });
           });
           chips.appendChild(b);
