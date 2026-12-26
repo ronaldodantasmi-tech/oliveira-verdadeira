@@ -7176,6 +7176,8 @@ function renderJuventude() {
           else { audio.pause(); play.textContent="▶"; }
         });
         window.__radioAudio=audio; window.__radioPlayBtn=play;
+        // Tocar sozinho ao entrar na aba Radio (clique no botao e o gesto); parar no botao grande
+        audio.play().then(function(){ play.textContent="⏸"; }).catch(function(){});
         var mais = el("button","radio2-vol","+"); mais.type="button"; mais.setAttribute("aria-label","Aumentar volume");
         mais.addEventListener("click",function(){ audio.volume=Math.min(1,audio.volume+0.1); });
         player.appendChild(menos); player.appendChild(play); player.appendChild(mais); page.appendChild(player);
@@ -9286,7 +9288,7 @@ function renderJuventude() {
    ov.innerHTML='<div style="background:linear-gradient(160deg,#003b9e,#0057d9 45%,#6d28d9);color:#fff;border-radius:1.4rem;padding:1.1rem 1rem;max-width:17rem;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)"><img src="/logo-radio.png" alt="" style="width:3.4rem;height:3.4rem;border-radius:50%;object-fit:cover;border:2px solid #f5a623"><h3 style="margin:.8rem 0 .3rem;font-size:1.08rem">Quer ouvir a Rádio Amarante Gospel?</h3><p style="margin:0 0 1.2rem;color:#cfe8ff">Louvor • Palavra • Avivamento, 24 horas</p><button id="radio-sim" style="width:100%;padding:.7rem;border:0;border-radius:999px;background:#f5b921;color:#3a2a00;font-weight:800;font-size:.95rem;cursor:pointer">▶ Ouvir agora</button><button id="radio-nao" style="width:100%;padding:.6rem;margin-top:.6rem;border:2px solid rgba(255,255,255,.7);border-radius:999px;background:transparent;color:#fff;font-weight:700;cursor:pointer">Agora não</button></div>';
    document.body.appendChild(ov);
    document.getElementById("radio-nao").onclick=function(){ try{localStorage.setItem("oliveira-radio-convite-dia",hoje)}catch(e){} ov.remove(); };
-   document.getElementById("radio-sim").onclick=function(){ try{localStorage.setItem("oliveira-radio-convite-dia",hoje)}catch(e){} ov.remove(); var b=document.querySelector('[data-tab="radio"]'); if(b)b.click(); setTimeout(function(){var p=document.querySelector(".radio2-play"); if(p)p.click();},350); };
+   document.getElementById("radio-sim").onclick=function(){ try{localStorage.setItem("oliveira-radio-convite-dia",hoje)}catch(e){} ov.remove(); var b=document.querySelector('[data-tab="radio"]'); if(b)b.click();  };
   },2500);
  }catch(e){}
 })();
