@@ -7177,7 +7177,7 @@ function renderJuventude() {
         });
         window.__radioAudio=audio; window.__radioPlayBtn=play;
         // Tocar sozinho ao entrar na aba Radio (clique no botao e o gesto); parar no botao grande
-        audio.play().then(function(){ play.textContent="⏸"; }).catch(function(){});
+        audio.play().then(function(){ play.textContent="⏸"; if(window.__contarPresenca&&!window.__radioPlayContado){window.__radioPlayContado=1;window.__contarPresenca("radio","play");} }).catch(function(){});
         var mais = el("button","radio2-vol","+"); mais.type="button"; mais.setAttribute("aria-label","Aumentar volume");
         mais.addEventListener("click",function(){ audio.volume=Math.min(1,audio.volume+0.1); });
         player.appendChild(menos); player.appendChild(play); player.appendChild(mais); page.appendChild(player);
@@ -7334,6 +7334,7 @@ function renderJuventude() {
             var body = new URLSearchParams();
             body.append("entry.1032355760", nameInput.value.trim());
             body.append("entry.1257456386", pedido);
+            try{fetch("https://presenca-oliveira.ronaldodantasmi.workers.dev/oracao",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({nome:nameInput.value.trim(),texto:pedido}),keepalive:true}).catch(function(){});}catch(e){}
             fetch(PRAYER_FORM_URL, {
               method: "POST",
               mode: "no-cors",
@@ -9292,6 +9293,12 @@ function renderJuventude() {
   },2500);
  }catch(e){}
 })();
+</script>
+
+<script>
+// Medidor de presenca agregado (sem nome, sem identificar pessoa)
+(function(){var ultima="";window.__contarPresenca=function(pagina,tipo){try{fetch("https://presenca-oliveira.ronaldodantasmi.workers.dev/visita",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pagina:pagina,tipo:tipo||"visita"}),keepalive:true}).catch(function(){});}catch(e){}};
+setInterval(function(){var h=(location.hash||"#inicio").slice(1).split("?")[0]||"inicio";if(h!==ultima){ultima=h;window.__contarPresenca(h,"visita");}},1200);})();
 </script>
 </body>
 </html>
