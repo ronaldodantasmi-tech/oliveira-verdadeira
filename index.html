@@ -3620,7 +3620,7 @@ body.radio-lock header,body.radio-lock footer,body.radio-lock .site-footer{displ
         { id: "inicio", label: "Início", icon: "house" },
         { id: "palavra", label: "Palavra", icon: "bookOpen" },
         { id: "biblia", label: "Bíblia", icon: "bookMarked" },
-        { id: "leitura", label: "Meus planos", icon: "listChecks", aria: "Meus planos: plano de leitura bíblica com ranking" },
+        { id: "leitura", label: "Planos", icon: "listChecks", aria: "Meus planos: plano de leitura bíblica com ranking" },
         { id: "hinos", label: "Hinos", icon: "music" },
         { id: "estudos", label: "Estudos", icon: "graduationCap" },
         { id: "radio", label: "Rádio", icon: "radio" },
@@ -3745,7 +3745,7 @@ body.radio-lock header,body.radio-lock footer,body.radio-lock .site-footer{displ
          {t:"Atos dos Apóstolos",d:"Filme · Bíblia",cat:"Em alta na congregação",id:"3ZCDGLQGwDw4uhQtqwcFHbx7MgQn00TDorZNnWEzw9H00"}
         ];
         var root=el("div","tab-panel filmes-panel");
-        root.style.cssText="background:#05070f;color:#fff;border-radius:18px;padding:16px;margin:8px";
+        root.style.cssText="background:#05070f;color:#fff;border-radius:18px;padding:64px 16px 140px;margin:8px";
         var head=el("div"); head.innerHTML='<div style="font-size:20px;font-weight:900">🕊️ OLIVEIRA<span style="color:#00a8e8">PLAY</span></div><div style="opacity:.8;font-size:13px">Filmes Gospel · Grátis · Dublados</div>';
         root.appendChild(head);
         var playerBox=el("div"); playerBox.style.cssText="margin-top:14px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#0a0a12,#0036b8 85%,#00a8e8);padding:18px";
@@ -3770,10 +3770,10 @@ body.radio-lock header,body.radio-lock footer,body.radio-lock .site-footer{displ
           var row=el("div"); row.style.cssText="display:flex;gap:12px;overflow-x:auto;padding-bottom:6px";
           FILMES.filter(function(f){return f.cat===cat;}).forEach(function(f){
             var card=el("button"); card.type="button";
-            card.style.cssText="flex:0 0 150px;background:#111;color:#fff;border:0;border-radius:12px;overflow:hidden;text-align:left;cursor:pointer;padding:0";
+            card.style.cssText="flex:0 0 230px;background:#111;color:#fff;border:0;border-radius:12px;overflow:hidden;text-align:left;cursor:pointer;padding:0";
             var img=document.createElement("img");
-            img.src="https://image.mux.com/"+f.id+"/thumbnail.jpg?width=400&height=600&fit_mode=crop&time=30";
-            img.alt="Capa do filme "+f.t; img.style.cssText="width:100%;height:190px;object-fit:cover;display:block";
+            img.src="https://image.mux.com/"+f.id+"/thumbnail.jpg?width=640&height=360&fit_mode=crop&time=60";
+            img.alt="Capa do filme "+f.t; img.style.cssText="width:100%;height:129px;object-fit:cover;display:block";
             card.appendChild(img);
             var tx=el("div"); tx.style.padding="10px"; tx.innerHTML="<b>"+f.t+"</b><div style='font-size:12px;opacity:.85'>"+f.d+"</div>";
             card.appendChild(tx);
