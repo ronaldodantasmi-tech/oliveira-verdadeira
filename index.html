@@ -3773,7 +3773,7 @@ body.radio-lock header,body.radio-lock footer,body.radio-lock .site-footer{displ
         root.appendChild(gradeTodos);
         FILMES.forEach(function(f){
           var c=el("button"); c.type="button"; c.style.cssText="background:#111;color:#fff;border:0;border-radius:12px;overflow:hidden;text-align:left;cursor:pointer;padding:0";
-          var im=document.createElement("img"); im.src="https://image.mux.com/"+f.id+"/thumbnail.jpg?width=640&height=360&fit_mode=crop&time=60"; im.alt="Capa "+f.t; im.style.cssText="width:100%;height:100px;object-fit:cover;display:block";
+          var im=document.createElement("img"); im.src="https://image.mux.com/"+f.id+"/thumbnail.jpg?width=480&height=720&fit_mode=crop&time=60"; im.alt="Capa "+f.t; im.style.cssText="width:100%;height:220px;object-fit:cover;display:block";
           c.appendChild(im); var tx=el("div"); tx.style.padding="10px"; tx.innerHTML="<b>"+f.t+"</b><div style='font-size:12px;opacity:.85'>"+f.cat+" · "+f.d+"</div>"; c.appendChild(tx);
           c.addEventListener("click",function(){tocar(f);}); gradeTodos.appendChild(c);
         });
@@ -3783,10 +3783,10 @@ body.radio-lock header,body.radio-lock footer,body.radio-lock .site-footer{displ
           var row=el("div"); row.style.cssText="display:flex;gap:12px;overflow-x:auto;padding-bottom:6px";
           FILMES.filter(function(f){return f.cat===cat;}).forEach(function(f){
             var card=el("button"); card.type="button";
-            card.style.cssText="flex:0 0 230px;background:#111;color:#fff;border:0;border-radius:12px;overflow:hidden;text-align:left;cursor:pointer;padding:0";
+            card.style.cssText="flex:0 0 165px;background:#111;color:#fff;border:0;border-radius:12px;overflow:hidden;text-align:left;cursor:pointer;padding:0";
             var img=document.createElement("img");
-            img.src="https://image.mux.com/"+f.id+"/thumbnail.jpg?width=640&height=360&fit_mode=crop&time=60";
-            img.alt="Capa do filme "+f.t; img.style.cssText="width:100%;height:129px;object-fit:cover;display:block";
+            img.src="https://image.mux.com/"+f.id+"/thumbnail.jpg?width=480&height=720&fit_mode=crop&time=60";
+            img.alt="Capa do filme "+f.t; img.style.cssText="width:100%;height:240px;object-fit:cover;display:block";
             card.appendChild(img);
             var tx=el("div"); tx.style.padding="10px"; tx.innerHTML="<b>"+f.t+"</b><div style='font-size:12px;opacity:.85'>"+f.d+"</div>";
             card.appendChild(tx);
