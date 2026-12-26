@@ -3800,7 +3800,7 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         FILMES.forEach(function(f){
           var c=el("button"); c.type="button"; c.style.cssText="background:#111;color:#fff;border:0;border-radius:12px;overflow:hidden;text-align:left;cursor:pointer;padding:0";
           var im=document.createElement("img"); im.src=f.yt?("https://i.ytimg.com/vi/"+f.yt+"/hqdefault.jpg"):("https://image.mux.com/"+f.id+"/thumbnail.jpg?width=480&height=720&fit_mode=crop&time=60"); im.alt="Capa "+f.t; im.style.cssText="width:100%;aspect-ratio:2/3;object-fit:cover;object-position:center top;display:block";
-          c.appendChild(im); var tx=el("div"); tx.style.padding="10px"; tx.innerHTML="<b>"+f.t+"</b><div style='font-size:12px;opacity:.85'>"+f.cat+" · "+f.d+"</div>"; c.appendChild(tx);
+          c.appendChild(im); var tx=el("div"); tx.style.cssText="padding:10px;height:64px;overflow:hidden"; tx.innerHTML="<b>"+f.t+"</b><div style='font-size:12px;opacity:.85'>"+f.cat+" · "+f.d+"</div>"; c.appendChild(tx);
           c.addEventListener("click",function(){tocar(f);}); gradeTodos.appendChild(c);
         });
         verTodos.addEventListener("click",function(){ var aberto=gradeTodos.style.display!=="none"; gradeTodos.style.display=aberto?"none":"grid"; verTodos.textContent=aberto?("🎬 Ver todos os filmes ("+FILMES.length+")"):"Fechar catálogo"; });
@@ -3814,7 +3814,7 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
             img.src=f.yt?("https://i.ytimg.com/vi/"+f.yt+"/hqdefault.jpg"):("https://image.mux.com/"+f.id+"/thumbnail.jpg?width=480&height=720&fit_mode=crop&time=60");
             img.alt="Capa do filme "+f.t; img.style.cssText="width:100%;aspect-ratio:2/3;object-fit:cover;object-position:center top;display:block";
             card.appendChild(img);
-            var tx=el("div"); tx.style.padding="10px"; tx.innerHTML="<b>"+f.t+"</b><div style='font-size:12px;opacity:.85'>"+f.d+"</div>";
+            var tx=el("div"); tx.style.cssText="padding:10px;height:64px;overflow:hidden"; tx.innerHTML="<b>"+f.t+"</b><div style='font-size:12px;opacity:.85'>"+f.d+"</div>";
             card.appendChild(tx);
             card.addEventListener("click",function(){tocar(f);});
             row.appendChild(card);
