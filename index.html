@@ -3760,6 +3760,10 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         var root=el("div","tab-panel filmes-panel");
         root.style.cssText="background:#05070f;color:#fff;border-radius:18px;padding:64px 16px 140px;margin:8px";
         var head=el("div"); head.innerHTML='<div style="font-size:20px;font-weight:900">🕊️ OLIVEIRA<span style="color:#00a8e8">PLAY</span></div><div style="opacity:.8;font-size:13px">Filmes Gospel · Grátis · Dublados</div>';
+        var fundo=document.createElement("video");
+        fundo.src="/filmes-fundo.mp4"; fundo.autoplay=true; fundo.muted=true; fundo.loop=true; fundo.playsInline=true;
+        fundo.setAttribute("playsinline",""); fundo.style.cssText="width:100%;height:180px;object-fit:cover;border-radius:14px;display:block;margin-bottom:12px;filter:brightness(.75)";
+        root.appendChild(fundo);
         root.appendChild(head);
         var chips=el("div"); chips.style.cssText="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap";
         ["Todos","Filmes com pessoas","Desenhos","Pra família","Minha lista"].forEach(function(c){
