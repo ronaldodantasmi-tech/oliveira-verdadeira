@@ -595,6 +595,16 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
       .info-card { padding: 1.25rem; }
       .info-card h3 { font-family: Georgia, serif; font-size: 1rem; font-weight: 600; margin: 0; }
       .info-card p { font-size: 0.875rem; line-height: 1.6; color: var(--dim); margin: 0.375rem 0 0; }
+      .donate-app { background: linear-gradient(180deg, #0b3d91, #0a6cff); color: #ffffff; border-radius: 18px; padding: 1.375rem 1.125rem; text-align: center; }
+      .donate-app-heart { font-size: 2.125rem; line-height: 1; }
+      .donate-app h2 { font-size: 1.5rem; font-weight: 800; margin: 0.5rem 0 0; color: #ffffff; }
+      .donate-app-sub { font-size: 0.9375rem; opacity: 0.92; margin: 0.375rem 0 0; line-height: 1.45; }
+      .donate-pix-card { background: #ffffff; color: #112233; border-radius: 14px; padding: 1rem 0.75rem; margin-top: 1.125rem; }
+      .donate-pix-label { font-size: 0.8125rem; color: #556677; font-weight: 700; letter-spacing: 0.04em; }
+      .donate-pix-key { font-size: 1.0625rem; font-weight: 800; margin-top: 0.375rem; word-break: break-all; }
+      .donate-copy { display: block; width: 100%; border: 0; cursor: pointer; background: #0a6cff; color: #ffffff; border-radius: 999px; padding: 0.75rem 1rem; font: inherit; font-weight: 800; margin-top: 0.875rem; }
+      .donate-copy:active { filter: brightness(0.95); }
+      .donate-app-note { font-size: 0.78125rem; opacity: 0.88; margin: 0.875rem 0 0; line-height: 1.45; }
 
       /* Botão DOAR igual ao da foto que Ronaldo mandou: pílula branca
          com borda dourada, DOAR em preto negrito e coração rosa.
@@ -3017,7 +3027,7 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
       // dourada, coração rosa). Sem ação própria, leva à página Doar.
       function donatePill(big, onClick, ariaLabel) {
         var b = el("button", "donate-pill" + (big ? " donate-pill-big" : "")); b.type = "button";
-        b.setAttribute("aria-label", ariaLabel || "Doar: dízimos e ofertas");
+        b.setAttribute("aria-label", ariaLabel || "Doar: apoiar o aplicativo");
         b.appendChild(document.createTextNode("DOAR"));
         var heart = el("span", "donate-heart");
         var hi = icon("heart", big ? 24 : 19);
@@ -7593,23 +7603,50 @@ function renderJuventude() {
       }
 
       /* ============ Doar ============ */
+      // Tela aprovada por Ronaldo em 26/12/2026: Pix pessoal dele
+      // (Mercado Pago) para manter o aplicativo no ar. O texto deixa
+      // claro que nao e dizimo nem oferta da congregacao.
       function renderDoar() {
         var root = el("div", "tab-panel");
-        var head = el("div");
-        head.appendChild(sectionTitle("Dízimos e ofertas"));
-        head.appendChild(el("p", "donate-verse", "“Deus ama ao que dá com alegria.” — 2 Coríntios 9:7"));
-        root.appendChild(head);
-        var card = el("div", "card info-card");
-        card.appendChild(el("h3", null, "Pix da igreja"));
-        card.appendChild(el("p", null, "A chave Pix da congregação ainda não foi cadastrada. Assim que estiver disponível, o QR Code e o código copia e cola aparecem aqui para você ofertar pelo app do seu banco."));
-        // Botão grande igual ao do Início; por enquanto ele leva a
-        // pessoa ao cartão do Pix logo abaixo (a chave ainda não foi
-        // cadastrada, então não há pagamento para abrir).
-        root.appendChild(donatePill(true, function () {
-          var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          card.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
-        }, "Doar: ver o Pix da igreja"));
-        root.appendChild(card);
+        var box = el("div", "donate-app");
+        box.appendChild(el("div", "donate-app-heart", "❤️"));
+        box.appendChild(el("h2", null, "Apoie este aplicativo"));
+        box.appendChild(el("p", "donate-app-sub", "Doações para manter o aplicativo no ar"));
+        var card = el("div", "donate-pix-card");
+        card.appendChild(el("div", "donate-pix-label", "CHAVE PIX · MERCADO PAGO"));
+        card.appendChild(el("div", "donate-pix-key", "designer0233@gmail.com"));
+        var btn = el("button", "donate-copy", "Copiar chave Pix");
+        btn.type = "button";
+        btn.addEventListener("click", function () {
+          var chave = "designer0233@gmail.com";
+          function done() {
+            btn.textContent = "Chave copiada ✓";
+            setTimeout(function () { btn.textContent = "Copiar chave Pix"; }, 2500);
+          }
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = chave;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); }
+            catch (e) { btn.textContent = chave; }
+            document.body.removeChild(ta);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(chave).then(done, fallback);
+          } else { fallback(); }
+        });
+        card.appendChild(btn);
+        box.appendChild(card);
+        var note = el("p", "donate-app-note");
+        note.appendChild(document.createTextNode("Sua doação ajuda nas despesas do aplicativo e da rádio."));
+        note.appendChild(document.createElement("br"));
+        note.appendChild(document.createTextNode("Não é dízimo nem oferta da congregação."));
+        box.appendChild(note);
+        root.appendChild(box);
         app.appendChild(root);
       }
 
