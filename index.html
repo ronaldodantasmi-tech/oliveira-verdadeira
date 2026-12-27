@@ -5118,6 +5118,100 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         quizBand.appendChild(buildQuizCta());
         root.appendChild(quizBand);
 
+        // Crianças (aprovado por Ronaldo em 27/12): histórias oficiais
+        // testadas, player dentro do app e quizinho com estrela.
+        var criancasBand = el("section", "band band-white");
+        criancasBand.setAttribute("aria-label", "Crianças");
+        criancasBand.style.cssText = "background:linear-gradient(160deg,#fff7e6,#ffe9f3);border-radius:18px;padding:16px";
+        var HISTORIAS = [
+          {t:"Jonas e o Grande Peixe",cat:"Antigo Testamento",yt:"c1aW_QpR3dA",q:[["Quem Deus chamou para pregar?",["Jonas","Pedro","Paulo"],0],["O que engoliu Jonas?",["Um leão","Um grande peixe","Uma baleia de brinquedo"],1],["Jonas orou e Deus...",["Dormiu","Ouviu Jonas","Foi embora"],1]]},
+          {t:"O Filho Pródigo",cat:"Jesus",yt:"RpnH4LwsePE",q:[["O filho foi para...",["Longe de casa","A escola","O mercado"],0],["Quando ele voltou, o pai...",["Brigou","Correu e abraçou","Escondeu-se"],1],["Jesus contou essa história para mostrar...",["O amor do Pai","Um jogo","Uma receita"],0]]},
+          {t:"História de Jesus para Crianças",cat:"Jesus",id:"00oLpLyUlBYqT7UGy2raIapbuavhHL01BRppZe43YS00P8",q:[["Quem é o amigo das crianças?",["Jesus","Herodes","Faraó"],0],["Jesus nasceu em...",["Belém","Roma","Egito"],0],["Jesus fazia...",["Milagres e ensinava","Só dormia","Escondia-se"],0]]},
+          {t:"Os Dez Mandamentos",cat:"Antigo Testamento",yt:"H9tydKGjXRk",q:[["Quem subiu ao monte?",["Moisés","Jonas","Davi"],0],["Deus deu quantos mandamentos?",["3","10","100"],1],["Devemos obedecer a...",["Deus","Ninguém","O medo"],0]]},
+          {t:"Midinho — Compilado de Histórias",cat:"Todas",yt:"ZIoduT0zJBM",q:[["O Midinho conta histórias da...",["Bíblia","Lua","Floresta"],0],["As histórias falam de...",["Deus e Jesus","Robôs","Piratas"],0],["Quem ama as crianças?",["Jesus","Ninguém","O vento"],0]]},
+          {t:"A Ilha do Impy",cat:"Todas",yt:"zznd3kFudls",q:[["A história se passa numa...",["Ilha","Montanha de gelo","Cidade grande"],0],["Devemos ser...",["Amigos e bondosos","Bravos","Egoístas"],0],["Quem cuida de nós?",["Deus","O acaso","Ninguém"],0]]},
+          {t:"Pom Pom — Louvor Infantil",cat:"Louvor",yt:"aak0LKZsMHg",q:[["Vamos louvar a...",["Cristo","Ninguém","O barulho"],0],["Com as mãos nós...",["Batemos palma e louvamos","Escondemos","Dormimos"],0],["Quem é Rei?",["Jesus","O medo","A tristeza"],0]]},
+          {t:"A Deus Dai Louvor",cat:"Louvor",yt:"nwjgboWHTHk",q:[["Damos louvor a...",["Deus","Nós mesmos","Ninguém"],0],["Louvamos com...",["Mãos, pés, cabeça e voz","Só dormindo","Silêncio triste"],0],["Louvar deixa o coração...",["Alegre","Triste","Com medo"],0]]}
+        ];
+        var diaIdx = Math.floor(Date.now()/86400000) % HISTORIAS.length;
+        var destaque = HISTORIAS[diaIdx];
+        var cHead = el("div"); cHead.innerHTML = '<div style="font-size:22px;font-weight:900;color:#7a3b00">🌈 Crianças</div><div style="font-size:13px;color:#8a6d3b">Histórias da Bíblia para assistir com a mamãe e o papai</div>';
+        criancasBand.appendChild(cHead);
+        var cPlayer = el("div"); cPlayer.style.cssText = "margin-top:12px";
+        var cDest = el("div");
+        cDest.style.cssText = "background:#fff;border-radius:14px;padding:14px;box-shadow:0 6px 16px rgba(122,59,0,.12)";
+        cDest.innerHTML = '<div style="font-size:12px;font-weight:900;letter-spacing:.08em;color:#e07b00">⭐ HISTÓRIA DO DIA</div><div style="font-size:19px;font-weight:900;color:#5b2d00;margin:4px 0 10px">' + destaque.t + '</div>';
+        var cAssistir = el("button", null, "▶ Assistir agora"); cAssistir.type = "button";
+        cAssistir.style.cssText = "background:#ff8a00;color:#fff;font-weight:900;border:0;padding:12px 22px;border-radius:999px;font-size:16px;cursor:pointer";
+        cDest.appendChild(cAssistir);
+        criancasBand.appendChild(cDest);
+        criancasBand.appendChild(cPlayer);
+        function tocarHistoria(h){
+          cPlayer.innerHTML = "";
+          var fr = document.createElement("iframe");
+          fr.src = h.yt ? ("https://www.youtube-nocookie.com/embed/" + h.yt + "?autoplay=1&rel=0") : ("https://player.mux.com/" + h.id + "?autoplay=true");
+          fr.style.cssText = "width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000";
+          fr.allow = "autoplay; fullscreen; picture-in-picture"; fr.allowFullscreen = true;
+          cPlayer.appendChild(fr);
+          var cap = el("div", null, "▶ " + h.t); cap.style.cssText = "font-weight:900;color:#5b2d00;margin:8px 0";
+          cPlayer.appendChild(cap);
+          var quiz = el("div"); quiz.style.cssText = "background:#fff;border-radius:14px;padding:14px";
+          quiz.innerHTML = '<div style="font-weight:900;color:#7a3b00">🎯 Quizinho da história</div><div style="font-size:13px;color:#8a6d3b">Responde com a mamãe e ganha estrelinhas!</div>';
+          var acertos = 0, respondidas = 0;
+          var placar = el("div", null, "⭐ 0 de 3"); placar.style.cssText = "font-weight:900;margin:8px 0;color:#e07b00";
+          quiz.appendChild(placar);
+          h.q.forEach(function(item){
+            var bloco = el("div"); bloco.style.cssText = "margin-top:10px";
+            bloco.appendChild(el("div", null, item[0])).style.cssText = "font-weight:800;color:#5b2d00";
+            var opts = el("div"); opts.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;margin-top:6px";
+            item[1].forEach(function(op, oi){
+              var b = el("button", null, op); b.type = "button";
+              b.style.cssText = "background:#fff3e0;border:2px solid #ffcc80;color:#5b2d00;font-weight:800;padding:9px 14px;border-radius:999px;cursor:pointer";
+              b.addEventListener("click", function(){
+                if (b.disabled) return;
+                opts.querySelectorAll("button").forEach(function(x){ x.disabled = true; });
+                respondidas++;
+                if (oi === item[2]) { acertos++; b.style.background = "#c8e6c9"; b.style.borderColor = "#43a047"; b.textContent = "✅ " + op; }
+                else { b.style.background = "#ffcdd2"; b.style.borderColor = "#e53935"; }
+                placar.textContent = "⭐ " + acertos + " de 3" + (respondidas === 3 ? (acertos === 3 ? " — Parabéns! Você ganhou a estrela! 🌟" : " — Muito bem! Assiste de novo e tenta outra vez! 💛") : "");
+              });
+              opts.appendChild(b);
+            });
+            bloco.appendChild(opts); quiz.appendChild(bloco);
+          });
+          cPlayer.appendChild(quiz);
+          cPlayer.scrollIntoView({behavior:"smooth"});
+        }
+        cAssistir.addEventListener("click", function(){ tocarHistoria(destaque); });
+        var cChips = el("div"); cChips.style.cssText = "display:flex;gap:8px;margin:14px 0 10px;flex-wrap:wrap";
+        var cGrade = el("div"); cGrade.style.cssText = "display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px";
+        function pintarGrade(cat){
+          cGrade.innerHTML = "";
+          HISTORIAS.filter(function(h){ return cat === "Todas" || h.cat === cat; }).forEach(function(h){
+            var card = el("button"); card.type = "button";
+            card.style.cssText = "background:#fff;border:0;border-radius:12px;overflow:hidden;text-align:left;cursor:pointer;padding:0;box-shadow:0 4px 12px rgba(122,59,0,.12)";
+            var img = document.createElement("img");
+            img.src = h.yt ? ("https://i.ytimg.com/vi/" + h.yt + "/hqdefault.jpg") : ("https://image.mux.com/" + h.id + "/thumbnail.jpg?width=480&height=720&fit_mode=crop&time=60");
+            img.alt = "Capa " + h.t; img.style.cssText = "width:100%;aspect-ratio:1/1;object-fit:cover;display:block";
+            card.appendChild(img);
+            var tx = el("div", null, h.t); tx.style.cssText = "padding:8px;font-size:12px;font-weight:800;color:#5b2d00;height:44px;overflow:hidden";
+            card.appendChild(tx);
+            card.addEventListener("click", function(){ tocarHistoria(h); });
+            cGrade.appendChild(card);
+          });
+        }
+        ["Todas","Antigo Testamento","Jesus","Louvor"].forEach(function(cat){
+          var b = el("button", null, cat); b.type = "button";
+          function pintar(){ var ativo = (window.__criancaCat || "Todas") === cat; b.style.cssText = "padding:8px 14px;border-radius:999px;font-weight:900;cursor:pointer;" + (ativo ? "background:#ff8a00;color:#fff;border:2px solid #ffb74d" : "background:#fff;color:#7a3b00;border:2px solid #ffcc80"); }
+          pintar();
+          b.addEventListener("click", function(){ window.__criancaCat = cat; cChips.querySelectorAll("button").forEach(function(x){ x.style.background = "#fff"; x.style.color = "#7a3b00"; }); b.style.background = "#ff8a00"; b.style.color = "#fff"; pintarGrade(cat); });
+          cChips.appendChild(b);
+        });
+        criancasBand.appendChild(cChips);
+        pintarGrade("Todas");
+        criancasBand.appendChild(cGrade);
+        root.appendChild(criancasBand);
+
         if (lastSec) root.appendChild(lastSec);
 
         // Atalhos
@@ -5166,7 +5260,7 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         // de ver prévia: Doar, carrossel, devocional, plano de
         // leitura, quiz, versículo, bloco da igreja, instalar,
         // próximo culto, Estudos, Programação da Semana e o resto.
-        [homeTop, avisos, devocionalBand, readingBand, quizBand,
+        [homeTop, avisos, devocionalBand, readingBand, quizBand, criancasBand,
          verseBand, heroSec, (typeof installBand !== "undefined" ? installBand : null),
          countdownSec, studiesSec, weekSec, shareBand, youthBand,
          lastSec, shortcutsBand, instaSec]
