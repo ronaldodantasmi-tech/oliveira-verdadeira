@@ -5062,10 +5062,11 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         ));
         root.appendChild(shareBand);
 
-        // Instalar o app — chamada azul para a página #instalar, com
-        // botão de instalar e passo a passo. Some quando a pessoa já
-        // está usando o app instalado (tela cheia, sem navegador).
-        if (!isStandaloneApp()) {
+        // Instalar o app — card sempre visível (Ronaldo conferiu em
+        // 27/12: no celular com o app instalado ele não via o botão).
+        // Instalado, o card mostra o estado e leva à página #instalar
+        // para compartilhar/ajudar outra pessoa a instalar.
+        { var jaInstalado = isStandaloneApp();
           // Card branco estilo Play Store (aprovado por Ronaldo em
           // 27/12): quebra o azul e instala de verdade pelo PWA.
           var installCard = el("div", "install-store");
@@ -5078,12 +5079,12 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
           var installMid = el("span"); installMid.style.cssText = "min-width:0;flex:1";
           installMid.appendChild(el("span", "install-store-name", "Oliveira Verdadeira"));
           installMid.appendChild(el("span", "install-store-sub", "Congregação · Amarante-MA"));
-          installMid.appendChild(el("span", "install-store-badge", "★ Em breve na Play Store"));
+          installMid.appendChild(el("span", "install-store-badge", jaInstalado ? "✓ Instalado neste celular" : "★ Em breve na Play Store"));
           installHead.appendChild(installMid);
           installCard.appendChild(installHead);
           var installBtn = el("button", "install-store-btn"); installBtn.type = "button";
           installBtn.setAttribute("aria-label", "Instalar o aplicativo Oliveira Verdadeira no celular");
-          installBtn.textContent = "📲 INSTALAR O APLICATIVO";
+          installBtn.textContent = jaInstalado ? "📲 JÁ INSTALADO — MOSTRAR COMO INSTALAR" : "📲 INSTALAR O APLICATIVO";
           installBtn.addEventListener("click", function () { go("instalar"); });
           installCard.appendChild(installBtn);
           installCard.appendChild(el("p", "install-store-line", "Grátis · Devocional, Bíblia, Rádio e Filmes"));
