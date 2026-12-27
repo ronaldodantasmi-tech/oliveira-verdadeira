@@ -4995,6 +4995,90 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
       criancasBand.appendChild(cChips);
       pintarGrade("Todas");
       criancasBand.appendChild(cGrade);
+        // Jogo da Memória Bíblico (aprovado por Ronaldo em 27/12):
+        // 1 ou 2 jogadores no mesmo celular, 4 tamanhos, offline
+        // (mora no index.html, já dentro do cache do PWA).
+        var PARES = [["🐳","Baleia de Jonas"],["🕊️","Pomba"],["🐑","Cordeirinho"],["⭐","Estrela"],["⛵","Arca"],["🐟","Peixe"],["🍞","Pão"],["🍇","Videira"],["🦁","Leão de Daniel"],["🌈","Arco-íris"],["🔥","Fogo do Espírito"],["📖","Bíblia"],["👑","Rei"],["🫒","Oliveira"],["🍯","Mel"]];
+        var jogo = el("div"); jogo.style.cssText = "background:linear-gradient(160deg,#ede7f6,#e3f2fd);border-radius:14px;padding:14px;margin-top:16px";
+        jogo.innerHTML = '<div style="font-size:19px;font-weight:900;color:#4527a0">🧠 Jogo da Memória Bíblico</div><div style="font-size:13px;color:#5e35b1">Acha os pares iguais! Funciona sem internet, no app instalado.</div>';
+        var modoAtual = 1, tamAtual = [4,3];
+        var botoesModo = el("div"); botoesModo.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;margin-top:10px";
+        var botoesTam = el("div"); botoesTam.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;margin-top:8px";
+        function chipJogo(txt, ativo, fn){
+          var b = el("button", null, txt); b.type = "button";
+          b.style.cssText = "padding:8px 14px;border-radius:999px;font-weight:900;cursor:pointer;" + (ativo ? "background:#5e35b1;color:#fff;border:2px solid #b39ddb" : "background:#fff;color:#4527a0;border:2px solid #b39ddb");
+          b.addEventListener("click", fn); return b;
+        }
+        function pintarControles(){
+          botoesModo.innerHTML = ""; botoesTam.innerHTML = "";
+          botoesModo.appendChild(chipJogo("👤 Um jogador", modoAtual === 1, function(){ modoAtual = 1; pintarControles(); novaPartida(); }));
+          botoesModo.appendChild(chipJogo("👥 2 jogadores", modoAtual === 2, function(){ modoAtual = 2; pintarControles(); novaPartida(); }));
+          [[3,2,"3×2 menorzinhos"],[4,3,"4×3"],[5,4,"5×4"],[6,5,"6×5 desafio"]].forEach(function(t){
+            botoesTam.appendChild(chipJogo(t[2], tamAtual[0] === t[0], function(){ tamAtual = [t[0], t[1]]; pintarControles(); novaPartida(); }));
+          });
+        }
+        jogo.appendChild(botoesModo); jogo.appendChild(botoesTam);
+        var placarJogo = el("div"); placarJogo.style.cssText = "font-weight:900;color:#4527a0;margin:10px 0";
+        jogo.appendChild(placarJogo);
+        var tabuleiro = el("div"); jogo.appendChild(tabuleiro);
+        var fimJogo = el("div"); jogo.appendChild(fimJogo);
+        function novaPartida(){
+          fimJogo.innerHTML = "";
+          var cols = tamAtual[0], total = tamAtual[0] * tamAtual[1], nPares = total / 2;
+          var escolhidos = PARES.slice(0, nPares);
+          var cartas = escolhidos.concat(escolhidos).map(function(p, i){ return {emoji:p[0], nome:p[1], id:i}; });
+          for (var i = cartas.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = cartas[i]; cartas[i] = cartas[j]; cartas[j] = tmp; }
+          var abertas = [], achados = 0, vez = 1, pontos = {1:0, 2:0}, travado = false;
+          function pintarPlacar(){
+            placarJogo.textContent = modoAtual === 1
+              ? ("⭐ Pares achados: " + achados + " de " + nPares)
+              : ("👤 Jogador 1: " + pontos[1] + "  ×  👤 Jogador 2: " + pontos[2] + "   ·   Vez do Jogador " + vez);
+          }
+          pintarPlacar();
+          tabuleiro.style.cssText = "display:grid;grid-template-columns:repeat(" + cols + ",1fr);gap:8px";
+          tabuleiro.innerHTML = "";
+          cartas.forEach(function(c){
+            var b = el("button", null, "❓"); b.type = "button";
+            b.setAttribute("aria-label", "Carta virada");
+            b.style.cssText = "aspect-ratio:3/4;border-radius:12px;border:2px solid #b39ddb;background:linear-gradient(160deg,#7e57c2,#5e35b1);color:#fff;font-size:26px;cursor:pointer";
+            b.addEventListener("click", function(){
+              if (travado || b.dataset.achada || abertas.indexOf(b) > -1) return;
+              b.textContent = c.emoji; b.style.background = "#fff"; b.setAttribute("aria-label", c.nome);
+              abertas.push(b); b.dataset.emoji = c.emoji;
+              if (abertas.length === 2) {
+                var a = abertas[0], d = abertas[1]; abertas = [];
+                if (a.dataset.emoji === d.dataset.emoji) {
+                  a.dataset.achada = "1"; d.dataset.achada = "1";
+                  a.style.borderColor = "#43a047"; d.style.borderColor = "#43a047";
+                  achados++; if (modoAtual === 2) pontos[vez]++;
+                  pintarPlacar();
+                  if (achados === nPares) {
+                    var msg = modoAtual === 1 ? "🌟 Parabéns! Você achou todos os pares!" : (pontos[1] === pontos[2] ? "🤝 Empate! Os dois jogaram muito bem!" : ("🏆 Jogador " + (pontos[1] > pontos[2] ? 1 : 2) + " venceu!"));
+                    fimJogo.innerHTML = '<div style="text-align:center;font-size:20px;font-weight:900;color:#4527a0;margin-top:12px">🎉 ' + msg + '</div>';
+                    var conf = el("div", null, "🎊 ⭐ 🎉 ⭐ 🎊 ⭐ 🎉");
+                    conf.style.cssText = "text-align:center;font-size:24px;margin-top:6px";
+                    fimJogo.appendChild(conf);
+                    var denovo = el("button", null, "🔄 Jogar de novo"); denovo.type = "button";
+                    denovo.style.cssText = "display:block;margin:10px auto 0;background:#5e35b1;color:#fff;font-weight:900;border:0;padding:11px 22px;border-radius:999px;cursor:pointer";
+                    denovo.addEventListener("click", novaPartida);
+                    fimJogo.appendChild(denovo);
+                  }
+                } else {
+                  travado = true;
+                  setTimeout(function(){
+                    a.textContent = "❓"; d.textContent = "❓";
+                    a.style.background = "linear-gradient(160deg,#7e57c2,#5e35b1)"; d.style.background = "linear-gradient(160deg,#7e57c2,#5e35b1)";
+                    if (modoAtual === 2) { vez = vez === 1 ? 2 : 1; pintarPlacar(); }
+                    travado = false;
+                  }, 900);
+                }
+              }
+            });
+            tabuleiro.appendChild(b);
+          });
+        }
+        pintarControles(); novaPartida();
+        criancasBand.appendChild(jogo);
       root.appendChild(criancasBand);
         app.appendChild(root);
       }
