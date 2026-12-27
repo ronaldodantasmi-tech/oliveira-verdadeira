@@ -893,6 +893,35 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         text-transform: uppercase; letter-spacing: 0.06em;
       }
       .install-cta .chev { flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: #ffffff; }
+      /* Instalar estilo Play Store (aprovado 27/12): card branco que
+         quebra o azul entre bloco da igreja e próximo culto. */
+      .install-store { background:#fff; border:1px solid var(--border); border-radius:1rem; padding:1rem; box-shadow:0 8px 22px rgba(16,42,77,.10); }
+      .install-store-head { display:flex; align-items:center; gap:.875rem; }
+      .install-store-icon { width:3.5rem; height:3.5rem; border-radius:.875rem; flex-shrink:0; box-shadow:0 4px 12px rgba(16,42,77,.18); }
+      .install-store-name { display:block; font-size:1.1875rem; font-weight:800; color:var(--heading); line-height:1.2; }
+      .install-store-sub { display:block; margin-top:.125rem; font-size:.875rem; color:var(--dim); }
+      .install-store-badge { display:inline-block; margin-top:.375rem; padding:.1875rem .5625rem; border-radius:9999px; background:#e6f4ea; color:#137333; font-size:.75rem; font-weight:800; }
+      .install-store-btn { display:flex; align-items:center; justify-content:center; width:100%; min-height:3.25rem; margin-top:.875rem; border-radius:.75rem; background:#01875f; color:#fff; font-size:1rem; font-weight:800; letter-spacing:.02em; box-shadow:0 8px 18px rgba(1,135,95,.30); }
+      .install-store-btn:active { filter:brightness(1.08); }
+      .install-store-btn:focus-visible { outline:3px solid #34a853; outline-offset:2px; }
+      .install-store-line { margin:.625rem 0 0; text-align:center; font-size:.8125rem; color:var(--dim); }
+      /* Estudos marrom-preto com dourado (aprovado 27/12): teologia
+         profunda, anéis dourados girando devagar no canto. */
+      .news-teaser.estudos-gold { position:relative; overflow:hidden; isolation:isolate; background:linear-gradient(145deg,#241a10 0%,#171008 55%,#0d0906 100%); color:#f5e6c8; border:1px solid rgba(212,175,55,.45); box-shadow:0 14px 30px rgba(23,16,8,.35); }
+      .estudos-rings { position:absolute; top:-3.5rem; right:-3.5rem; width:11rem; height:11rem; pointer-events:none; z-index:-1; }
+      .estudos-rings::before,.estudos-rings::after { content:""; position:absolute; inset:0; border-radius:50%; border:2px solid rgba(212,175,55,.35); border-top-color:rgba(255,215,110,.9); animation:estudos-spin 14s linear infinite; }
+      .estudos-rings::after { inset:1.75rem; border-color:rgba(212,175,55,.25); border-bottom-color:rgba(255,215,110,.8); animation-duration:9s; animation-direction:reverse; }
+      @keyframes estudos-spin { to { transform:rotate(360deg); } }
+      .estudos-gold .estudos-selo { display:inline-block; padding:.25rem .625rem; border-radius:9999px; border:1px solid rgba(212,175,55,.6); color:#ffd76e; font-size:.6875rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+      .estudos-gold h2 { color:#ffe9b0; font-family:Georgia,serif; }
+      .estudos-gold .news-teaser-text { color:#e8d5a8; }
+      .estudos-gold .news-head-icon { background:rgba(212,175,55,.15); color:#ffd76e; }
+      .estudos-gold .news-teaser-latest { background:rgba(255,246,220,.07); border:1px solid rgba(212,175,55,.35); box-shadow:none; }
+      .estudos-gold .news-teaser-latest .latest-label { color:#ffd76e; }
+      .estudos-gold .news-teaser-latest .latest-title { color:#fff3d6; }
+      .estudos-gold .news-teaser-btn { background:linear-gradient(135deg,#e8c766,#b8860b); color:#241a05; box-shadow:0 8px 20px rgba(184,134,11,.40); animation:estudos-pulse 2.6s ease-in-out infinite; }
+      @keyframes estudos-pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.02)} }
+      @media (prefers-reduced-motion: reduce) { .estudos-rings::before,.estudos-rings::after,.estudos-gold .news-teaser-btn { animation:none; } }
       .install-hero {
         border-radius: 1.375rem; padding: 1.75rem 1.25rem; color: #ffffff;
         background: var(--royal-grad);
@@ -4564,17 +4593,19 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
       // para a página principal não ficar longa.
       function buildStudiesTeaser() {
         var latestStudy = ESTUDOS[0];
-        var section = el("section", "news-teaser");
+        var section = el("section", "news-teaser estudos-gold");
         section.setAttribute("aria-label", "Estudos da igreja");
+        section.appendChild(el("span", "estudos-rings"));
         var head = el("div", "news-teaser-head");
         var headIcon = el("span", "news-head-icon");
         headIcon.appendChild(icon("graduationCap", 28));
         head.appendChild(headIcon);
         var headText = el("div");
         headText.style.cssText = "min-width:0";
-        headText.appendChild(el("h2", null, "Estudos"));
+        headText.appendChild(el("span", "estudos-selo", "📚 Estudos · Teologia e História"));
+        headText.appendChild(el("h2", null, latestStudy.series));
         headText.appendChild(el("p", "news-teaser-text",
-          "Nova série: " + latestStudy.series + " — história e teologia para conhecer as raízes da nossa fé."));
+          "Para quem tem fome de conhecer: conteúdo teológico profundo, capítulo novo toda terça."));
         head.appendChild(headText);
         section.appendChild(head);
 
@@ -4589,9 +4620,9 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         var btn = el("button", "news-teaser-btn"); btn.type = "button";
         btn.setAttribute("aria-label", "Ver estudos: abrir a página de Estudos da igreja");
         btn.appendChild(icon("graduationCap", 21));
-        btn.appendChild(document.createTextNode("Ver estudos"));
+        btn.appendChild(document.createTextNode("Ler o estudo →"));
         btn.appendChild(icon("chevR", 20));
-        btn.addEventListener("click", function () { go("estudos"); });
+        btn.addEventListener("click", function () { openStudy(latestStudy); });
         section.appendChild(btn);
         return section;
       }
@@ -4920,21 +4951,30 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         // botão de instalar e passo a passo. Some quando a pessoa já
         // está usando o app instalado (tela cheia, sem navegador).
         if (!isStandaloneApp()) {
-          var installCta = el("button", "install-cta"); installCta.type = "button";
-          installCta.setAttribute("aria-label", "Instalar o app da igreja no celular: passo a passo para Android e iPhone");
-          var installPin = el("span", "pin"); installPin.appendChild(icon("smartphone", 26));
-          installCta.appendChild(installPin);
+          // Card branco estilo Play Store (aprovado por Ronaldo em
+          // 27/12): quebra o azul e instala de verdade pelo PWA.
+          var installCard = el("div", "install-store");
+          var installHead = el("div", "install-store-head");
+          var installIcon = document.createElement("img");
+          installIcon.className = "install-store-icon";
+          installIcon.src = "icon-192.png";
+          installIcon.alt = "Ícone do aplicativo Oliveira Verdadeira";
+          installHead.appendChild(installIcon);
           var installMid = el("span"); installMid.style.cssText = "min-width:0;flex:1";
-          installMid.appendChild(el("span", "ttl", "Instalar o app"));
-          installMid.appendChild(el("span", "sub", "Coloca a Oliveira Verdadeira na tela inicial do teu celular — Bíblia, hinos, quiz e avisos dos cultos num toque."));
-          installMid.appendChild(el("span", "install-tag", "Grátis · leva 1 minuto"));
-          installCta.appendChild(installMid);
-          var installChev = el("span", "chev"); installChev.appendChild(icon("chevR", 24));
-          installCta.appendChild(installChev);
-          installCta.addEventListener("click", function () { go("instalar"); });
+          installMid.appendChild(el("span", "install-store-name", "Oliveira Verdadeira"));
+          installMid.appendChild(el("span", "install-store-sub", "Congregação · Amarante-MA"));
+          installMid.appendChild(el("span", "install-store-badge", "★ Em breve na Play Store"));
+          installHead.appendChild(installMid);
+          installCard.appendChild(installHead);
+          var installBtn = el("button", "install-store-btn"); installBtn.type = "button";
+          installBtn.setAttribute("aria-label", "Instalar o aplicativo Oliveira Verdadeira no celular");
+          installBtn.textContent = "📲 INSTALAR O APLICATIVO";
+          installBtn.addEventListener("click", function () { go("instalar"); });
+          installCard.appendChild(installBtn);
+          installCard.appendChild(el("p", "install-store-line", "Grátis · Devocional, Bíblia, Rádio e Filmes"));
           var installBand = el("section", "band band-white");
-          installBand.setAttribute("aria-label", "Instalar o app");
-          installBand.appendChild(installCta);
+          installBand.setAttribute("aria-label", "Instalar o aplicativo");
+          installBand.appendChild(installCard);
           root.appendChild(installBand);
         }
 
