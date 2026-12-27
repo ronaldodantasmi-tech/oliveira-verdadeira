@@ -4870,7 +4870,8 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         verseBand.setAttribute("aria-label", "Versículo do dia");
         root.appendChild(verseBand);
         // Abertura visual: foto grande da fachada com véu azul e onda.
-        root.appendChild(buildHomeHero());
+        var heroSec = buildHomeHero();
+        root.appendChild(heroSec);
         // Contagem regressiva para o próximo culto — entra no Início
         // logo abaixo do carrossel de avisos, como Ronaldo pediu
         // (carrossel acima do culto com o cronômetro).
@@ -5118,7 +5119,19 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         // Estudos — no Início só a chamada curta com o estudo mais
         // recente e o botão para a aba Estudos, para a página
         // principal não ficar longa com a lista do blog.
-        root.appendChild(buildStudiesTeaser());
+        var studiesSec = buildStudiesTeaser();
+        root.appendChild(studiesSec);
+
+        // Ordem do Início aprovada por Ronaldo em 27/12/2026, depois
+        // de ver prévia: Doar, carrossel, devocional, plano de
+        // leitura, quiz, versículo, bloco da igreja, instalar,
+        // próximo culto, Estudos, Programação da Semana e o resto.
+        [homeTop, avisos, devocionalBand, readingBand, quizBand,
+         verseBand, heroSec, (typeof installBand !== "undefined" ? installBand : null),
+         countdownSec, studiesSec, weekSec, shareBand, youthBand,
+         lastSec, shortcutsBand, instaSec]
+          .filter(Boolean)
+          .forEach(function (sec) { root.appendChild(sec); });
 
         app.appendChild(root);
       }
