@@ -5003,6 +5003,29 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
           arca: [["🦁","Leão"],["🦒","Girafa"],["🐘","Elefante"],["🦓","Zebra"],["🐵","Macaco"],["🐯","Tigre"],["🦛","Hipopótamo"],["🦏","Rinoceronte"],["🐊","Jacaré"],["🦅","Águia"],["🐢","Tartaruga"],["🐰","Coelho"],["🐷","Porquinho"],["🐮","Vaquinha"],["🐴","Cavalo"]]
         };
         var temaAtual = "biblico";
+
+        // Barulhinhos do jogo (pedido de Ronaldo em 27/12): gerados na
+        // hora pelo WebAudio, sem arquivo — funcionam offline.
+        var audioJogo = null;
+        function tom(freq, dur, tipo, vol, atraso){
+          try {
+            audioJogo = audioJogo || new (window.AudioContext || window.webkitAudioContext)();
+            if (audioJogo.state === "suspended") audioJogo.resume();
+            var o = audioJogo.createOscillator(), g = audioJogo.createGain();
+            var t = audioJogo.currentTime + (atraso || 0);
+            o.type = tipo || "sine"; o.frequency.setValueAtTime(freq, t);
+            g.gain.setValueAtTime(vol || 0.12, t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+            o.connect(g); g.connect(audioJogo.destination);
+            o.start(t); o.stop(t + dur);
+          } catch (e) {}
+        }
+        function somClique(){ tom(660, 0.09, "triangle", 0.10); }
+        function somPar(){ tom(880, 0.14, "sine", 0.14); tom(1320, 0.20, "sine", 0.12, 0.10); }
+        function somVitoria(){
+          [523, 659, 784, 1047].forEach(function(f, i){ tom(f, 0.28, "triangle", 0.16, i * 0.14); });
+          for (var i = 0; i < 8; i++) tom(1400 + Math.random() * 900, 0.10, "square", 0.05, 0.55 + i * 0.09);
+        }
         var jogo = el("div"); jogo.style.cssText = "background:linear-gradient(160deg,#ede7f6,#e3f2fd);border-radius:14px;padding:14px;margin-top:16px";
         jogo.innerHTML = '<div style="font-size:19px;font-weight:900;color:#4527a0">🧠 Jogo da Memória Bíblico</div><div style="font-size:13px;color:#5e35b1">Acha os pares iguais! Funciona sem internet, no app instalado.</div>';
         var modoAtual = 1, tamAtual = [4,3];
@@ -5049,6 +5072,7 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
             b.setAttribute("aria-label", "Carta virada");
             b.style.cssText = "aspect-ratio:3/4;border-radius:12px;border:2px solid #b39ddb;background:linear-gradient(160deg,#7e57c2,#5e35b1);color:#fff;font-size:" + (temaAtual === "arca" ? "44px" : "30px") + ";cursor:pointer;line-height:1";
             b.addEventListener("click", function(){
+              somClique();
               if (travado || b.dataset.achada || abertas.indexOf(b) > -1) return;
               b.textContent = c.emoji; b.style.background = "#fff"; b.setAttribute("aria-label", c.nome);
               abertas.push(b); b.dataset.emoji = c.emoji;
@@ -5057,9 +5081,9 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
                 if (a.dataset.emoji === d.dataset.emoji) {
                   a.dataset.achada = "1"; d.dataset.achada = "1";
                   a.style.borderColor = "#43a047"; d.style.borderColor = "#43a047";
-                  achados++; if (modoAtual === 2) pontos[vez]++;
+                  achados++; somPar(); if (modoAtual === 2) pontos[vez]++;
                   pintarPlacar();
-                  if (achados === nPares) {
+                  if (achados === nPares) { somVitoria();
                     var msg = modoAtual === 1 ? "🌟 Parabéns! Você achou todos os pares!" : (pontos[1] === pontos[2] ? "🤝 Empate! Os dois jogaram muito bem!" : ("🏆 Jogador " + (pontos[1] > pontos[2] ? 1 : 2) + " venceu!"));
                     fimJogo.innerHTML = '<div style="text-align:center;font-size:20px;font-weight:900;color:#4527a0;margin-top:12px">🎉 ' + msg + '</div>';
                     var conf = el("div", null, "🎊 ⭐ 🎉 ⭐ 🎊 ⭐ 🎉");
