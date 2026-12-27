@@ -4998,11 +4998,16 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         // Jogo da Memória Bíblico (aprovado por Ronaldo em 27/12):
         // 1 ou 2 jogadores no mesmo celular, 4 tamanhos, offline
         // (mora no index.html, já dentro do cache do PWA).
-        var PARES = [["🐳","Baleia de Jonas"],["🕊️","Pomba"],["🐑","Cordeirinho"],["⭐","Estrela"],["⛵","Arca"],["🐟","Peixe"],["🍞","Pão"],["🍇","Videira"],["🦁","Leão de Daniel"],["🌈","Arco-íris"],["🔥","Fogo do Espírito"],["📖","Bíblia"],["👑","Rei"],["🫒","Oliveira"],["🍯","Mel"]];
+        var TEMAS = {
+          biblico: [["🐳","Baleia de Jonas"],["🕊️","Pomba"],["🐑","Cordeirinho"],["⭐","Estrela"],["⛵","Arca"],["🐟","Peixe"],["🍞","Pão"],["🍇","Videira"],["🦁","Leão de Daniel"],["🌈","Arco-íris"],["🔥","Fogo do Espírito"],["📖","Bíblia"],["👑","Rei"],["🫒","Oliveira"],["🍯","Mel"]],
+          arca: [["🦁","Leão"],["🦒","Girafa"],["🐘","Elefante"],["🦓","Zebra"],["🐵","Macaco"],["🐯","Tigre"],["🦛","Hipopótamo"],["🦏","Rinoceronte"],["🐊","Jacaré"],["🦅","Águia"],["🐢","Tartaruga"],["🐰","Coelho"],["🐷","Porquinho"],["🐮","Vaquinha"],["🐴","Cavalo"]]
+        };
+        var temaAtual = "biblico";
         var jogo = el("div"); jogo.style.cssText = "background:linear-gradient(160deg,#ede7f6,#e3f2fd);border-radius:14px;padding:14px;margin-top:16px";
         jogo.innerHTML = '<div style="font-size:19px;font-weight:900;color:#4527a0">🧠 Jogo da Memória Bíblico</div><div style="font-size:13px;color:#5e35b1">Acha os pares iguais! Funciona sem internet, no app instalado.</div>';
         var modoAtual = 1, tamAtual = [4,3];
-        var botoesModo = el("div"); botoesModo.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;margin-top:10px";
+        var botoesTema = el("div"); botoesTema.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;margin-top:10px";
+        var botoesModo = el("div"); botoesModo.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;margin-top:8px";
         var botoesTam = el("div"); botoesTam.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;margin-top:8px";
         function chipJogo(txt, ativo, fn){
           var b = el("button", null, txt); b.type = "button";
@@ -5010,14 +5015,16 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
           b.addEventListener("click", fn); return b;
         }
         function pintarControles(){
-          botoesModo.innerHTML = ""; botoesTam.innerHTML = "";
+          botoesTema.innerHTML = ""; botoesModo.innerHTML = ""; botoesTam.innerHTML = "";
+          botoesTema.appendChild(chipJogo("📖 Figuras Bíblicas", temaAtual === "biblico", function(){ temaAtual = "biblico"; pintarControles(); novaPartida(); }));
+          botoesTema.appendChild(chipJogo("🦁 Animais da Arca", temaAtual === "arca", function(){ temaAtual = "arca"; pintarControles(); novaPartida(); }));
           botoesModo.appendChild(chipJogo("👤 Um jogador", modoAtual === 1, function(){ modoAtual = 1; pintarControles(); novaPartida(); }));
           botoesModo.appendChild(chipJogo("👥 2 jogadores", modoAtual === 2, function(){ modoAtual = 2; pintarControles(); novaPartida(); }));
           [[3,2,"3×2 menorzinhos"],[4,3,"4×3"],[5,4,"5×4"],[6,5,"6×5 desafio"]].forEach(function(t){
             botoesTam.appendChild(chipJogo(t[2], tamAtual[0] === t[0], function(){ tamAtual = [t[0], t[1]]; pintarControles(); novaPartida(); }));
           });
         }
-        jogo.appendChild(botoesModo); jogo.appendChild(botoesTam);
+        jogo.appendChild(botoesTema); jogo.appendChild(botoesModo); jogo.appendChild(botoesTam);
         var placarJogo = el("div"); placarJogo.style.cssText = "font-weight:900;color:#4527a0;margin:10px 0";
         jogo.appendChild(placarJogo);
         var tabuleiro = el("div"); jogo.appendChild(tabuleiro);
@@ -5025,7 +5032,7 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         function novaPartida(){
           fimJogo.innerHTML = "";
           var cols = tamAtual[0], total = tamAtual[0] * tamAtual[1], nPares = total / 2;
-          var escolhidos = PARES.slice(0, nPares);
+          var escolhidos = TEMAS[temaAtual].slice(0, nPares);
           var cartas = escolhidos.concat(escolhidos).map(function(p, i){ return {emoji:p[0], nome:p[1], id:i}; });
           for (var i = cartas.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = cartas[i]; cartas[i] = cartas[j]; cartas[j] = tmp; }
           var abertas = [], achados = 0, vez = 1, pontos = {1:0, 2:0}, travado = false;
@@ -5040,7 +5047,7 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
           cartas.forEach(function(c){
             var b = el("button", null, "❓"); b.type = "button";
             b.setAttribute("aria-label", "Carta virada");
-            b.style.cssText = "aspect-ratio:3/4;border-radius:12px;border:2px solid #b39ddb;background:linear-gradient(160deg,#7e57c2,#5e35b1);color:#fff;font-size:26px;cursor:pointer";
+            b.style.cssText = "aspect-ratio:3/4;border-radius:12px;border:2px solid #b39ddb;background:linear-gradient(160deg,#7e57c2,#5e35b1);color:#fff;font-size:" + (temaAtual === "arca" ? "44px" : "30px") + ";cursor:pointer;line-height:1";
             b.addEventListener("click", function(){
               if (travado || b.dataset.achada || abertas.indexOf(b) > -1) return;
               b.textContent = c.emoji; b.style.background = "#fff"; b.setAttribute("aria-label", c.nome);
