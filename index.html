@@ -4901,7 +4901,9 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         var devocionalBand = el("section", "band band-white");
         devocionalBand.setAttribute("aria-label", "Devocional — Café com a Palavra");
         devocionalBand.appendChild(devocionalCta);
-        root.appendChild(devocionalBand);
+        // Devocional logo abaixo do carrossel (antes do versículo do
+        // dia), como Ronaldo pediu em 27/12: acesso fácil cria hábito.
+        root.insertBefore(devocionalBand, verseBand);
 
         // Convite para divulgar, logo abaixo do carrossel de banners:
         // WhatsApp, compartilhamento do celular (Instagram etc.) e copiar
