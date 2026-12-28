@@ -6867,9 +6867,10 @@ function buildMaratona(root){
         sec.appendChild(el("h3",null,"Maratona da Bíblia"));
         sec.appendChild(el("p",null,"Escolhe uma trilha pronta ou qualquer livro ou carta da Bíblia. Poucos, mas em chamas!"));
         var continueCard=el("div","continue"); sec.appendChild(continueCard);
-        var onb=el("div","onb"); sec.appendChild(onb);
+        var onb=el("div","onb");
         var grid=el("div","trilhas"); sec.appendChild(grid);
         var escolher=el("button","escolher","📚 Escolher qualquer livro ou carta"); escolher.type="button"; sec.appendChild(escolher);
+        sec.appendChild(onb);
         var lista=el("div","livros"); lista.style.display="none"; sec.appendChild(lista);
         var busca=el("input"); busca.placeholder="Buscar livro... (ex.: Daniel, Tiago)"; lista.appendChild(busca);
         var listaItens=el("div"); lista.appendChild(listaItens);
@@ -6887,16 +6888,17 @@ function buildMaratona(root){
         }
         busca.addEventListener("input",pintarLivros);
         escolher.addEventListener("click",function(){ lista.style.display=lista.style.display==="none"?"block":"none"; pintarLivros(); });
-        var info=el("div"); sec.appendChild(info);
+        var info=el("div"); info.style.display="none"; sec.appendChild(info);
         var leitura=el("div","leitura"); leitura.style.display="none"; sec.appendChild(leitura);
         var navcap=el("div","navcap"); navcap.style.display="none"; sec.appendChild(navcap);
         var tempos=el("div","tempos"); sec.appendChild(tempos);
         [5,10,25].forEach(function(m){ var b=el("button","tempo"+(estado.mins===m?" sel":""),m+" min"); b.type="button";
           b.addEventListener("click",function(){ estado.mins=m; maratonaSalvar(estado); pintar(); }); tempos.appendChild(b); });
-        var anel=el("div","anel"); var anelTxt=el("i",null,"05:00"); anel.appendChild(anelTxt); sec.appendChild(anel);
-        var comecar=el("button","comecar","Começar"); comecar.type="button"; sec.appendChild(comecar);
+        var anel=el("div","anel"); anel.style.display="none"; var anelTxt=el("i",null,"05:00"); anel.appendChild(anelTxt); sec.appendChild(anel);
+        var comecar=el("button","comecar","Começar"); comecar.type="button"; comecar.style.display="none"; sec.appendChild(comecar);
         var msg=el("p",null,""); msg.style.textAlign="center"; sec.appendChild(msg);
         var pausar=el("button","escolher","⏸ Pausar / continuar cronômetro"); pausar.type="button"; pausar.style.marginTop=".6rem";
+        pausar.style.display="none";
         pausar.addEventListener("click",function(){ if(maratonaTimer)maratonaTimer.pausado=!maratonaTimer.pausado; });
         sec.appendChild(pausar);
         sec.appendChild(el("p",null,"Jovens fortes, Palavra viva. 1 João 2:14"));
@@ -6936,11 +6938,15 @@ function buildMaratona(root){
             var diasEst=Math.ceil(restantes/Math.max(1,estado.mins/5));
             var dataEst=new Date(Date.now()+diasEst*86400000);
             continueCard.appendChild(el("p",null,"Sem culpa, sem atraso: no seu ritmo, você conclui por volta de "+dataEst.toLocaleDateString("pt-BR")+". Um capítulo de cada vez. 💛"));
+            continueCard.appendChild(el("p",null,"QUANTO TEMPO HOJE?"));
+            continueCard.appendChild(tempos);
             var btnC=el("button",null,"▶ Continuar — "+estado.mins+" min"); btnC.type="button";
             btnC.addEventListener("click",function(){ comecar.click(); }); continueCard.appendChild(btnC);
           } else if(restantes>0){
             continueCard.appendChild(el("b",null,"🔥 Comece hoje, sem culpa"));
             continueCard.appendChild(el("p",null,"Primeiro capítulo: "+BOOKS[atual.bi].n+" "+atual.cap+". Só "+estado.mins+" minutos."));
+            continueCard.appendChild(el("p",null,"QUANTO TEMPO HOJE?"));
+            continueCard.appendChild(tempos);
             var btnC2=el("button",null,"▶ Começar — "+estado.mins+" min"); btnC2.type="button";
             btnC2.addEventListener("click",function(){ comecar.click(); }); continueCard.appendChild(btnC2);
           }
@@ -6977,6 +6983,7 @@ function buildMaratona(root){
           var atual=seq[pos], total=estado.mins*60;
           if(maratonaTimer)clearInterval(maratonaTimer);
           maratonaTimer={restante:total,total:total,pausado:false,trilha:t.id,mins:estado.mins};
+          anel.style.display=""; pausar.style.display=""; info.style.display="";
           var pill=document.getElementById("maratona-pill"); if(pill)pill.remove();
           pill=el("button",null,""); pill.id="maratona-pill"; pill.type="button"; document.body.appendChild(pill);
           pill.addEventListener("click",function(){ go("juventude"); });
@@ -7005,9 +7012,9 @@ function buildMaratona(root){
                   texto:"Você venceu "+trilhaAtual().nome+" inteiro: "+pr.pos+" capítulos, "+pr.minutos+" minutos de Palavra. Glória a Deus! 🔥 Selo conquistado: "+selo,
                   share:"👑 Concluí "+trilhaAtual().nome+" inteiro na Maratona da Bíblia! "+pr.pos+" capítulos lidos. Jovens fortes, Palavra viva! 🔥"});
               } else {
-                maratonaFesta({grande:false,titulo:"Parabéns! 🏆",
-                  texto:nomeCap+" concluído · "+m.mins+" min de leitura · "+pr.pos+" de "+seq2.length+" capítulos ("+pct2+"% da trilha). Glória a Deus! 🔥",
-                  share:"🔥 Concluí "+nomeCap+" na Maratona da Bíblia! Já li "+pr.pos+" capítulos. Jovens fortes, Palavra viva!"});
+                maratonaFesta({grande:false,titulo:"Conseguiu! 🏆",
+                  texto:"Tu leste "+nomeCap+" e cumpriste teus "+m.mins+" minutos de hoje. Poucos, mas em chamas! 🔥",
+                  share:"🏆 Concluí minha leitura de hoje!\n📖 "+nomeCap+" · ⏱ "+m.mins+" minutos\n🔥 Poucos, mas em chamas — Maratona da Bíblia\n👉 oliveira-verdadeira.pages.dev/#juventude"});
               }
               pintar(); return;
             }
