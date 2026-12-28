@@ -976,6 +976,11 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
       .diario-pagina p { line-height:1.7; font-size:.96875rem; }
       .diario-verso { border-left:4px solid #ff9100; padding-left:.75rem; font-style:italic; }
       .diario-pergunta { background:rgba(123,31,162,.08); border:2px dashed #7b1fa2; border-radius:.875rem; padding:.75rem .875rem; line-height:1.6; }
+      .diario-temas { display:flex; gap:.4375rem; flex-wrap:wrap; margin-top:.75rem; }
+      .diario-temas span { background:rgba(255,255,255,.18); border:1.5px solid rgba(255,255,255,.45); padding:.375rem .75rem; border-radius:999px; font-size:.78125rem; font-weight:800; }
+      .diario-abrir { margin-top:1rem; width:100%; background:#fff; color:#6a1b9a; font-weight:900; font-size:1rem; padding:.875rem; border:0; border-radius:999px; cursor:pointer; box-shadow:0 8px 20px rgba(0,0,0,.25); animation:estudos-pulse 2.6s ease-in-out infinite; }
+      @media (prefers-reduced-motion: reduce) { .diario-abrir { animation:none; } }
+
 
 
 
@@ -6884,13 +6889,23 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         var d = DIARIO_JOVEM[idx];
         sec.innerHTML = '<span class="diario-tag">📓 DEVOCIONAL JOVEM · 3-4 MIN</span>' +
           '<h3>Diário em Chamas</h3>' +
-          '<p class="diario-sub">Uma leitura curtinha por dia, sobre o que tu realmente vives.</p>' +
-          '<div class="diario-pagina"><small>📓 DIÁRIO EM CHAMAS · ' + d.tema.toUpperCase() + ' · 3-4 MIN</small>' +
+          '<p class="diario-sub">Uma leitura curtinha por dia, sobre o que tu realmente vives: sentimentos, amizade, família, escolhas.</p>' +
+          '<div class="diario-temas"><span>💭 Sentimentos</span><span>❤️ Paixão</span><span>🏠 Briga em casa</span><span>🪞 Aceitação</span><span>🧭 Escolhas</span></div>' +
+          '<button type="button" class="diario-abrir">Ler o de hoje →</button>' +
+          '<div class="diario-pagina" style="display:none;margin-top:1rem"><small>📓 DIÁRIO EM CHAMAS · ' + d.tema.toUpperCase() + ' · 3-4 MIN</small>' +
           '<h4>' + d.titulo + '</h4>' +
           d.paras.map(function (p) { return '<p>' + p + '</p>'; }).join("") +
           '<p class="diario-verso">“' + d.verso + '” — ' + d.ref + '</p>' +
           '<div class="diario-pergunta"><b>Pensa aí:</b> ' + d.pergunta + '</div>' +
           '<p><b>Pra hoje:</b> ' + d.hoje + ' 🙏</p></div>';
+        var btnAbrir = sec.querySelector(".diario-abrir");
+        var pagina = sec.querySelector(".diario-pagina");
+        btnAbrir.addEventListener("click", function () {
+          var aberto = pagina.style.display !== "none";
+          pagina.style.display = aberto ? "none" : "block";
+          btnAbrir.textContent = aberto ? "Ler o de hoje →" : "Fechar o diário";
+          if (!aberto) pagina.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
         root.appendChild(sec);
       }
 
