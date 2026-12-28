@@ -980,6 +980,10 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
       .diario-temas span { background:rgba(255,255,255,.18); border:1.5px solid rgba(255,255,255,.45); padding:.375rem .75rem; border-radius:999px; font-size:.78125rem; font-weight:800; }
       .diario-abrir { margin-top:1rem; width:100%; background:#fff; color:#6a1b9a; font-weight:900; font-size:1rem; padding:.875rem; border:0; border-radius:999px; cursor:pointer; box-shadow:0 8px 20px rgba(0,0,0,.25); animation:estudos-pulse 2.6s ease-in-out infinite; }
       @media (prefers-reduced-motion: reduce) { .diario-abrir { animation:none; } }
+      .diario-nav { display:flex; gap:.5rem; margin-top:1rem; }
+      .diario-nav button { flex:1; background:#7b1fa2; color:#fff; font-weight:900; font-size:.9375rem; padding:.75rem .5rem; border:0; border-radius:999px; cursor:pointer; }
+      .diario-nav .diario-hoje { background:#ff7a00; }
+
 
 
 
@@ -6884,24 +6888,37 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
       // dia da semana (sem culpa por atraso). Aprovado por Ronaldo 27/12.
       function buildDiarioJovem(root) {
         var sec = el("section", "diario-jovem"); sec.setAttribute("aria-label", "Diário em Chamas, devocional jovem");
-        var hoje = new Date();
-        var idx = (hoje.getDate() - 1) % DIARIO_JOVEM.length;
-        var d = DIARIO_JOVEM[idx];
+        var hojeIdx = (new Date().getDate() - 1) % DIARIO_JOVEM.length;
+        var idx = hojeIdx;
+        function paginaHTML(d) {
+          return '<small>📓 DIÁRIO EM CHAMAS · ' + d.tema.toUpperCase() + ' · 3-4 MIN</small>' +
+            '<h4>' + d.titulo + '</h4>' +
+            d.paras.map(function (p) { return '<p>' + p + '</p>'; }).join("") +
+            '<p>Repara numa coisa: Deus não espera tu resolveres tudo sozinho pra depois te aproximares Dele. Ele entra justamente no meio da bagunça, do sentimento confuso, da fase difícil. É no meio, não no fim, que Ele trabalha.</p>' +
+            '<p>Então hoje, em vez de fugir desse assunto ou fingir que não existe, coloca ele diante de Deus do teu jeito, com tuas palavras. Quem é sincero com Deus nunca sai da conversa do mesmo jeito que entrou.</p>' +
+            '<p class="diario-verso">“' + d.verso + '” — ' + d.ref + '</p>' +
+            '<div class="diario-pergunta"><b>Pensa aí:</b> ' + d.pergunta + '</div>' +
+            '<p><b>Pra hoje:</b> ' + d.hoje + ' 🙏</p>' +
+            '<div class="diario-nav"><button type="button" class="diario-ontem">← Ontem</button>' +
+            (idx !== hojeIdx ? '<button type="button" class="diario-hoje">Hoje</button>' : '') +
+            '<button type="button" class="diario-amanha">Amanhã →</button></div>';
+        }
         sec.innerHTML = '<span class="diario-tag">📓 DEVOCIONAL JOVEM · 3-4 MIN</span>' +
           '<h3>Diário em Chamas</h3>' +
           '<p class="diario-sub">Uma leitura curtinha por dia, sobre o que tu realmente vives: sentimentos, amizade, família, escolhas.</p>' +
           '<div class="diario-temas"><span>💭 Sentimentos</span><span>❤️ Paixão</span><span>🏠 Briga em casa</span><span>🪞 Aceitação</span><span>🧭 Escolhas</span></div>' +
           '<button type="button" class="diario-abrir">Ler o de hoje →</button>' +
-          '<div class="diario-pagina" style="display:none;margin-top:1rem"><small>📓 DIÁRIO EM CHAMAS · ' + d.tema.toUpperCase() + ' · 3-4 MIN</small>' +
-          '<h4>' + d.titulo + '</h4>' +
-          d.paras.map(function (p) { return '<p>' + p + '</p>'; }).join("") +
-          '<p>Repara numa coisa: Deus não espera tu resolveres tudo sozinho pra depois te aproximares Dele. Ele entra justamente no meio da bagunça, do sentimento confuso, da fase difícil. É no meio, não no fim, que Ele trabalha.</p>' +
-          '<p>Então hoje, em vez de fugir desse assunto ou fingir que não existe, coloca ele diante de Deus do teu jeito, com tuas palavras. Quem é sincero com Deus nunca sai da conversa do mesmo jeito que entrou.</p>' +
-          '<p class="diario-verso">“' + d.verso + '” — ' + d.ref + '</p>' +
-          '<div class="diario-pergunta"><b>Pensa aí:</b> ' + d.pergunta + '</div>' +
-          '<p><b>Pra hoje:</b> ' + d.hoje + ' 🙏</p></div>';
+          '<div class="diario-pagina" style="display:none;margin-top:1rem"></div>';
         var btnAbrir = sec.querySelector(".diario-abrir");
         var pagina = sec.querySelector(".diario-pagina");
+        function render() {
+          pagina.innerHTML = paginaHTML(DIARIO_JOVEM[idx]);
+          pagina.querySelector(".diario-ontem").addEventListener("click", function () { idx = (idx - 1 + DIARIO_JOVEM.length) % DIARIO_JOVEM.length; render(); });
+          pagina.querySelector(".diario-amanha").addEventListener("click", function () { idx = (idx + 1) % DIARIO_JOVEM.length; render(); });
+          var bHoje = pagina.querySelector(".diario-hoje");
+          if (bHoje) bHoje.addEventListener("click", function () { idx = hojeIdx; render(); });
+        }
+        render();
         btnAbrir.addEventListener("click", function () {
           var aberto = pagina.style.display !== "none";
           pagina.style.display = aberto ? "none" : "block";
