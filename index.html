@@ -954,6 +954,18 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
       .jovens-ic > span { display:flex; align-items:center; justify-content:center; width:2.875rem; height:2.875rem; border-radius:50%; background:rgba(123,31,162,.94); font-size:1.3125rem; margin:0 auto .3125rem; border:2px solid rgba(255,255,255,.45); }
       .jovens-btn { display:inline-block; margin-top:1.125rem; background:#ff9100; color:#fff; font-weight:900; padding:.8125rem 1.625rem; border-radius:999px; font-size:1rem; box-shadow:0 8px 20px rgba(255,145,0,.5); animation:estudos-pulse 2.6s ease-in-out infinite; }
       @media (prefers-reduced-motion: reduce) { .jovens-btn { animation:none; } }
+      @property --jovens-a { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+      .jovens-card::before { content:""; position:absolute; inset:0; border-radius:1.375rem; padding:3px; background:conic-gradient(from var(--jovens-a),transparent 0 62%,#ffd54f 74%,#ff9100 80%,#fff 84%,transparent 92%); -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; animation:jovens-gira 3.2s linear infinite; z-index:3; pointer-events:none; }
+      @keyframes jovens-gira { to { --jovens-a:360deg; } }
+      /* Sábado roxo/rosa (sai o azul) e quiz chamativo na Juventude */
+      .youth-countdown { background:linear-gradient(140deg,#2a064d,#7b1fa2 55%,#c2188b 110%) !important; }
+      .quiz-jovem .quiz-cta { background:rgba(255,255,255,.12) !important; border:2px solid rgba(255,255,255,.45) !important; }
+      .quiz-jovem .quiz-cta .ttl { font-size:1.625rem !important; }
+      .quiz-jovem .quiz-cta .cta-tag { background:#ff9100 !important; color:#fff !important; font-weight:900; animation:estudos-pulse 2.6s ease-in-out infinite; }
+      .quiz-jovem { background:linear-gradient(135deg,#170233,#5e35b1 55%,#ff7a00 135%) !important; border-radius:1.25rem; }
+      .quiz-jovem .section-title, .quiz-jovem h2, .quiz-jovem h3 { color:#fff !important; }
+      @media (prefers-reduced-motion: reduce) { .jovens-card::before { animation:none; } }
+
 
       .install-hero {
         border-radius: 1.375rem; padding: 1.75rem 1.25rem; color: #ffffff;
@@ -6584,7 +6596,7 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
 
         hero.appendChild(installBtn);
         hero.appendChild(status);
-        root.appendChild(hero);
+        // hero desce pra acima do compartilhar (pedido 27/12)
 
         // Passo a passo: o aparelho da pessoa vem primeiro.
         var order = platform === "ios" ? ["ios", "android"] : ["android", "ios"];
@@ -7313,7 +7325,7 @@ function renderJuventude() {
 
         // Quiz bíblico em destaque, logo depois do desafio: 10
         // perguntas por categoria, com a referência de cada resposta.
-        var quizSec = el("section", "band band-white"); quizSec.setAttribute("aria-label", "Quiz bíblico");
+        var quizSec = el("section", "band band-white quiz-jovem"); quizSec.setAttribute("aria-label", "Quiz bíblico");
         quizSec.appendChild(sectionTitle("Desafio pra você"));
         quizSec.appendChild(buildQuizCta());
         root.appendChild(quizSec);
@@ -7603,6 +7615,8 @@ function renderJuventude() {
         meetCard.appendChild(directions);
         meetSec.appendChild(meetCard);
         root.appendChild(meetSec);
+
+        root.appendChild(hero);
 
         // Compartilhar o convite da Juventude
         var youthShareBand = el("section", "band band-soft");
