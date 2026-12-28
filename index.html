@@ -938,6 +938,23 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
       .criancas-phone img { width:100%; aspect-ratio:9/14; object-fit:cover; border-radius:.625rem; display:block; }
       .criancas-phone-cap { display:block; text-align:center; font-size:.5625rem; font-weight:800; color:#ffd9a8; padding:.25rem 0 .125rem; }
       @media (prefers-reduced-motion: reduce) { .criancas-emoji,.criancas-btn { animation:none; } }
+      /* Cartão JOVENS roxo (27/12): foto dos jovens apagadinha atrás,
+         véu roxo, laranja nos detalhes. */
+      .jovens-card { position:relative; display:block; width:100%; text-align:left; border:0; cursor:pointer; overflow:hidden; border-radius:1.375rem; padding:1.5rem 1.25rem 1.25rem; min-height:20.5rem; color:#fff; background:#1d0438; box-shadow:0 16px 34px rgba(42,6,77,.45); }
+      .jovens-foto { position:absolute; inset:0; background:url('banner-juventude.jpg') center 22%/cover no-repeat; opacity:.78; }
+      .jovens-veu { position:absolute; inset:0; background:linear-gradient(100deg,rgba(23,2,51,.94) 8%,rgba(58,10,110,.66) 46%,rgba(106,27,154,.12) 78%,rgba(255,145,0,.10) 100%); }
+      .jovens-main { position:relative; display:block; }
+      .jovens-dep { display:inline-block; border:2.5px solid #ff9100; border-radius:50%; padding:.375rem 1.125rem; font-weight:900; letter-spacing:.14em; font-size:.75rem; transform:rotate(-2deg); background:rgba(23,2,51,.45); }
+      .jovens-ttl { display:inline-block; background:#7b1fa2; padding:.125rem 1rem .375rem; font-size:3.375rem; font-weight:900; line-height:1.05; margin-top:.75rem; box-shadow:8px 8px 0 rgba(255,145,0,.9); }
+      .jovens-frase { display:block; font-size:1.6875rem; font-weight:900; line-height:1.15; margin-top:1rem; text-transform:uppercase; text-shadow:0 2px 12px rgba(0,0,0,.75); }
+      .jovens-frase em { color:#ffb74d; font-style:italic; }
+      .jovens-risco { display:block; height:5px; width:72%; background:#ff9100; border-radius:99px; margin-top:.5rem; transform:rotate(-1deg); }
+      .jovens-icons { display:flex; gap:1.125rem; margin-top:1.125rem; }
+      .jovens-ic { text-align:center; font-size:.65625rem; font-weight:900; letter-spacing:.06em; text-shadow:0 1px 8px rgba(0,0,0,.85); }
+      .jovens-ic > span { display:flex; align-items:center; justify-content:center; width:2.875rem; height:2.875rem; border-radius:50%; background:rgba(123,31,162,.94); font-size:1.3125rem; margin:0 auto .3125rem; border:2px solid rgba(255,255,255,.45); }
+      .jovens-btn { display:inline-block; margin-top:1.125rem; background:#ff9100; color:#fff; font-weight:900; padding:.8125rem 1.625rem; border-radius:999px; font-size:1rem; box-shadow:0 8px 20px rgba(255,145,0,.5); animation:estudos-pulse 2.6s ease-in-out infinite; }
+      @media (prefers-reduced-motion: reduce) { .jovens-btn { animation:none; } }
+
       .install-hero {
         border-radius: 1.375rem; padding: 1.75rem 1.25rem; color: #ffffff;
         background: var(--royal-grad);
@@ -5223,18 +5240,11 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
           : youthExc
           ? "Juventude: enquete do tema do devocional, Quiz bíblico e aviso de que neste sábado não teremos Culto de Mocidade"
           : "Juventude: enquete do tema do devocional, Quiz bíblico e convite para o Culto de Mocidade, sábado às 19h30");
-        var youthPin = el("span", "pin"); youthPin.appendChild(icon("flame", 30));
-        youthCta.appendChild(youthPin);
-        var youthMid = el("span"); youthMid.style.cssText = "min-width:0;flex:1";
-        youthMid.appendChild(el("span", "ttl", "Juventude"));
-        youthMid.appendChild(el("span", "sub", youthExc && youthExc.type === "a-confirmar"
-          ? "Qual assunto você quer no devocional? Vota aí · Quiz bíblico · Sábado, Culto de Mocidade a confirmar"
-          : youthExc
-          ? "Qual assunto você quer no devocional? Vota aí · Quiz bíblico · Neste sábado não teremos Culto de Mocidade"
-          : "Qual assunto você quer no devocional? Vota aí · Quiz bíblico · Sábado, Culto de Mocidade às 19h30"));
-        youthCta.appendChild(youthMid);
-        var youthChev = el("span", "youth-chev"); youthChev.appendChild(icon("chevR", 26));
-        youthCta.appendChild(youthChev);
+        // Cartão JOVENS roxo com foto apagadinha (aprovado por Ronaldo
+        // em 27/12): diferencial visual pra galera jovem.
+        youthCta.className = "jovens-card";
+        var sabadoTxt = youthExc && youthExc.type === "a-confirmar" ? "SÁBADO<br>A CONFIRMAR" : youthExc ? "SÁBADO<br>SEM CULTO" : "SÁBADO<br>19H30";
+        youthCta.innerHTML = '<span class="jovens-foto"></span><span class="jovens-veu"></span><span class="jovens-main"><span class="jovens-dep">DEPARTAMENTO DE</span><br><span class="jovens-ttl">JOVENS</span> <span style="font-size:1.5rem">👑</span><span class="jovens-frase">Poucos,<br>mas <em>em chamas!</em> 🔥</span><span class="jovens-risco"></span><span class="jovens-icons"><span class="jovens-ic"><span>🏆</span>MARATONA<br>DA BÍBLIA</span><span class="jovens-ic"><span>📅</span>' + sabadoTxt + '</span><span class="jovens-ic"><span>🎯</span>QUIZ E<br>DESAFIO</span></span><span class="jovens-btn">Entrar na Juventude →</span></span>';
         youthCta.addEventListener("click", function () { go("juventude"); });
         var youthBand = el("section", "band band-white");
         youthBand.setAttribute("aria-label", "Juventude");
