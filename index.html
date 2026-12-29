@@ -580,8 +580,20 @@
 .radio2-palavra h3{margin:0 0 .55rem;color:#9333ea;letter-spacing:.06em;font-size:1rem}
 .radio2-palavra p{margin:0;color:#334155;line-height:1.55}
 .radio2-palavra b{color:#7e22ce}
+.radio2-menu{display:flex;gap:.5rem;padding:.8rem .7rem 0}
+.radio2-menu button{flex:1;border:0;border-radius:999px;background:#fff;color:#0b4dd8;font-weight:800;padding:.7rem .2rem;font-size:.92rem;cursor:pointer;box-shadow:0 4px 12px rgba(7,44,130,.10)}
+.radio2-sec{margin:.9rem .7rem;background:#fff;border-radius:1.4rem;padding:1.1rem 1.2rem;box-shadow:0 6px 18px rgba(7,44,130,.08)}
+.radio2-sec h3{margin:0 0 .4rem;color:#072c82;font-size:1.15rem}
+.radio2-sec p{color:#64748b;line-height:1.5}
+.radio2-grade{list-style:none;margin:.6rem 0 0;padding:0}
+.radio2-grade li{display:flex;justify-content:space-between;gap:1rem;padding:.65rem 0;border-bottom:1px solid #e2e8f0;color:#334155}
+.radio2-grade b{color:#0b4dd8;white-space:nowrap}
+.radio2-sec input,.radio2-sec textarea,.radio2-sec select{width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:.9rem;padding:.8rem;margin:.35rem 0;font-size:1rem}
+.radio2-send{width:100%;border:0;border-radius:999px;background:linear-gradient(90deg,#0ea5e9,#0b4dd8);color:#fff;font-weight:900;padding:.9rem;margin-top:.5rem;cursor:pointer}
+.radio2-news a{display:block;padding:.75rem 0;border-bottom:1px solid #e2e8f0;color:#072c82;font-weight:700;text-decoration:none;line-height:1.4}
+.radio2-item{background:#f1f5f9;border-radius:1rem;padding:.8rem;margin:.5rem 0;color:#334155;line-height:1.45}
 
-body.radio-lock{overflow:hidden}
+body.radio-lock{overflow:auto}
 body.radio-lock header,body.radio-lock footer,body.radio-lock .site-footer{display:none!important}
 body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
 @keyframes radioRespira{from{transform:scale(1)}to{transform:scale(1.06)}}
@@ -7800,7 +7812,81 @@ function renderJuventude() {
         palavra.appendChild(el("h3",null,"📖 PALAVRA DO DIA"));
         var pp = el("p"); pp.innerHTML="“O Senhor é a minha força e o meu escudo; nele o meu coração confia, e dele recebo ajuda.”<br><b>Salmos 28:7</b>";
         palavra.appendChild(pp); page.appendChild(palavra);
+        var menu = el("div","radio2-menu");
+        [["📻 Rádio","radio-sec-topo"],["📰 Notícias","radio-sec-noticias"],["🎵 Pedir Som","radio-sec-musica"],["🙏 Oração","radio-sec-mural"]].forEach(function(m){
+          var b=el("button",null,m[0]); b.type="button";
+          b.addEventListener("click",function(){ var t=document.getElementById(m[1]); if(t)t.scrollIntoView({behavior:"smooth"}); });
+          menu.appendChild(b);
+        });
+        page.appendChild(menu);
+        var prog = el("div","radio2-sec");
+        prog.innerHTML="<h3>Programação Diária</h3><p>Horário de Brasília</p><ul class='radio2-grade'>"+
+        "<li><span>☕ Café com a Palavra</span><b>06h – 08h</b></li>"+
+        "<li><span>🌅 Manhã de Louvor</span><b>08h – 12h</b></li>"+
+        "<li><span>🕛 Meio-dia com Deus</span><b>12h – 14h</b></li>"+
+        "<li><span>🌤️ Tarde Gospel</span><b>14h – 18h</b></li>"+
+        "<li><span>🌙 Noite de Adoração</span><b>18h – 22h</b></li></ul>";
+        page.appendChild(prog);
+        var noticias = el("div","radio2-sec"); noticias.id="radio-sec-noticias";
+        noticias.innerHTML="<h3>Notícias do Brasil e do Mundo</h3><p>Resumo diário de notícias direto na página.</p><div class='radio2-news' id='radio-news'><p>Carregando notícias…</p></div>";
+        var btnNews=el("button","radio2-send","Atualizar feed"); btnNews.type="button"; noticias.appendChild(btnNews);
+        page.appendChild(noticias);
+        function carregarNoticias(){
+          var box=document.getElementById("radio-news"); if(!box)return;
+          box.innerHTML="<p>Carregando notícias…</p>";
+          fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent("https://g1.globo.com/rss/g1/"))
+          .then(function(r){return r.json()}).then(function(d){
+            var items=(d&&d.items)||[]; if(!items.length){box.innerHTML="<p>Sem notícias agora. Toque em Atualizar feed.</p>";return;}
+            box.innerHTML=""; items.slice(0,12).forEach(function(it){
+              var a=el("a",null,it.title||"Notícia"); a.href=it.link||"#"; a.target="_blank"; a.rel="noopener"; box.appendChild(a);
+            });
+          }).catch(function(){ box.innerHTML="<p>Não foi possível carregar agora. Toque em Atualizar feed.</p>"; });
+        }
+        btnNews.addEventListener("click",carregarNoticias);
+        var musica = el("div","radio2-sec"); musica.id="radio-sec-musica";
+        musica.innerHTML="<h3>Peça seu Louvor</h3><p>Envie seu pedido para a programação sem sair do player.</p>"+
+        "<input id='mr-name' placeholder='Seu nome *'><input id='mr-song' placeholder='Música *'><input id='mr-city' placeholder='Cidade *'>"+
+        "<div id='mr-list'></div>";
+        var btnMus=el("button","radio2-send","Enviar Pedido"); btnMus.type="button"; musica.appendChild(btnMus);
+        var btnWhats=el("button","radio2-send","Enviar pelo WhatsApp — em breve"); btnWhats.type="button"; musica.appendChild(btnWhats);
+        page.appendChild(musica);
+        function listaPedidos(){
+          var box=document.getElementById("mr-list"); if(!box)return; box.innerHTML="";
+          var arr=[]; try{arr=JSON.parse(localStorage.getItem("radio-pedidos")||"[]")}catch(e){}
+          if(arr.length)box.appendChild(el("p",null,"Pedidos Recentes"));
+          arr.slice(-5).reverse().forEach(function(x){ box.appendChild(el("div","radio2-item","🎵 "+x.song+" — "+x.name+" ("+x.city+")")); });
+        }
+        btnMus.addEventListener("click",function(){
+          var n=document.getElementById("mr-name").value.trim(), s=document.getElementById("mr-song").value.trim(), c=document.getElementById("mr-city").value.trim();
+          if(!n||!s||!c){ btnMus.textContent="Preencha nome, música e cidade"; setTimeout(function(){btnMus.textContent="Enviar Pedido"},2600); return; }
+          var arr=[]; try{arr=JSON.parse(localStorage.getItem("radio-pedidos")||"[]")}catch(e){}
+          arr.push({name:n,song:s,city:c}); try{localStorage.setItem("radio-pedidos",JSON.stringify(arr))}catch(e){}
+          btnMus.textContent="Pedido enviado ✓"; setTimeout(function(){btnMus.textContent="Enviar Pedido"},2600); listaPedidos();
+        });
+        btnWhats.addEventListener("click",function(){ btnWhats.textContent="WhatsApp em breve"; setTimeout(function(){btnWhats.textContent="Enviar pelo WhatsApp — em breve"},2600); });
+        var mural = el("div","radio2-sec"); mural.id="radio-sec-mural";
+        mural.innerHTML="<h3>🙏 Oração &amp; Mural</h3><p>Deixe um pedido de oração ou um recado para os ouvintes.</p>"+
+        "<select id='mu-type'><option>🙏 Pedido de Oração</option><option>💬 Comentário</option></select>"+
+        "<input id='mu-name' placeholder='Seu nome *'><textarea id='mu-text' rows='3' placeholder='Mensagem *'></textarea>"+
+        "<div id='mu-list'></div>";
+        var btnMural=el("button","radio2-send","Publicar no Mural"); btnMural.type="button"; mural.appendChild(btnMural);
+        page.appendChild(mural);
+        function listaMural(){
+          var box=document.getElementById("mu-list"); if(!box)return; box.innerHTML="";
+          var arr=[]; try{arr=JSON.parse(localStorage.getItem("radio-mural")||"[]")}catch(e){}
+          if(arr.length)box.appendChild(el("p",null,"Mural da Comunidade"));
+          arr.slice(-8).reverse().forEach(function(x){ box.appendChild(el("div","radio2-item",x.type+"<br><b>"+x.name+"</b>: "+x.text)); });
+        }
+        btnMural.addEventListener("click",function(){
+          var t=document.getElementById("mu-type").value, n=document.getElementById("mu-name").value.trim(), x=document.getElementById("mu-text").value.trim();
+          if(!n||!x){ btnMural.textContent="Preencha nome e mensagem"; setTimeout(function(){btnMural.textContent="Publicar no Mural"},2600); return; }
+          var arr=[]; try{arr=JSON.parse(localStorage.getItem("radio-mural")||"[]")}catch(e){}
+          arr.push({type:t,name:n,text:x}); try{localStorage.setItem("radio-mural",JSON.stringify(arr))}catch(e){}
+          btnMural.textContent="Publicado ✓"; setTimeout(function(){btnMural.textContent="Publicar no Mural"},2600); listaMural();
+        });
+        page.id="radio-sec-topo";
         app.appendChild(root);
+        carregarNoticias(); listaPedidos(); listaMural();
         function atualizarLetreiro(){
           fetch("https://api.zeno.fm/mounts/metadata/subscribe/emmn3mzxd48uv").then(function(r){return r.text()}).then(function(t){
             var titulo=""; try{ var d=JSON.parse(t); titulo=(d.streamTitle||"").trim(); }catch(e){}
