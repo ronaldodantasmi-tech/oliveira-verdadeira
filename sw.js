@@ -4,7 +4,7 @@
    visita com rede. Este arquivo também é importado pelo
    OneSignalSDKWorker.js, para o cache funcionar junto com o push sem
    um worker substituir o outro. */
-var CACHE_NAME = "oliveira-v75";
+var CACHE_NAME = "oliveira-v81";
 var PRECACHE = [
   "/",
   "/index.html",
@@ -15,7 +15,21 @@ var PRECACHE = [
   "/banner-joao-jonas.jpg",
   "/banner-juventude.jpg",
   "/banner-devocional.jpg",
-  "/banner-visitar.jpg"
+  "/banner-visitar.jpg",
+  "/banner-radio.jpg",
+  "/banner-filmes.jpg",
+  "/icone-radio.png",
+  "/icone-biblia.png",
+  "/icone-filmes.png",
+  "/icone-palavra.png",
+  "/icone-doar.png",
+  "/icone-estudos.png",
+  "/icone-hinos.png",
+  "/icone-planos.png",
+  "/icone-quiz.png",
+  "/icone-jovens.png",
+  "/icone-kids.png",
+  "/kids-personagem.png"
 ];
 
 self.addEventListener("install", function (event) {
