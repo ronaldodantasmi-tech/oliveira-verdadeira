@@ -4007,6 +4007,13 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
 
       function renderFilmes(){
         var FILMES=[
+         {t:"Virtudes da Graça",d:"NOVO · Juventude e fé · Graça Filmes",cat:"Pra família",yt:"8YeTKhM-JCE",novo:1},
+         {t:"Soberano",d:"NOVO · Filme de 2025 · Dublado",cat:"Filmes com pessoas",yt:"b_9vnrqPAaM",novo:1},
+         {t:"Votos de Amor",d:"NOVO · Romance cristão · Graça Filmes",cat:"Pra família",yt:"9TSkC63L8NI",novo:1},
+         {t:"Fé e Esperança",d:"NOVO · Drama jovem · Swen",cat:"Pra família",yt:"MOTYYULt-Is",novo:1},
+         {t:"Confiança Traída",d:"NOVO · Jó nos dias de hoje · Swen",cat:"Filmes com pessoas",yt:"MC4Ns_plNhc",novo:1},
+         {t:"Sob a Escada de Jacó",d:"NOVO · Fatos reais · Perseguição",cat:"Filmes com pessoas",yt:"_xeiSPv7Ahc",novo:1},
+         {t:"O Evangelho: Quem É Jesus",d:"NOVO · Documentário · Legendado",cat:"Filmes com pessoas",yt:"ZKq0DiKphv4",novo:1},
          {t:"JESUS",d:"Filme completo · 128 min · Dublado",cat:"Filmes com pessoas",id:"5Sv2Z4ef1ZdpPDLv9SJdQW02Neijvch0102r9E3oHryjjI"},
          {t:"Magdalena",d:"Drama · Dublado",cat:"Filmes com pessoas",id:"EE4hgV2fQtUKRFXqcjN5zM9XH402OhXNkWmVUAJKlYdM"},
          {t:"Meu Último Dia",d:"Anime · 9 min · Juventude",cat:"Desenhos",id:"02IEhgCvvwxTQQxSWUm8XlwyAb7X5KAckJqSrMY4Y4i00"},
@@ -4087,7 +4094,7 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
           playerBox.appendChild(cap);
           playerBox.scrollIntoView({behavior:"smooth"});
         }
-        assistir.addEventListener("click",function(){tocar(FILMES[0]);});
+        assistir.addEventListener("click",function(){tocar(FILMES.filter(function(f){return f.t==="JESUS";})[0]||FILMES[0]);});
         playerBox.appendChild(assistir); root.appendChild(playerBox);
         var verTodos=el("button",null,"🎬 Ver todos os filmes ("+FILMES.length+")"); verTodos.type="button";
         verTodos.style.cssText="width:100%;margin-top:14px;background:#00a8e8;color:#fff;font-weight:900;border:0;padding:14px;border-radius:10px;font-size:16px;cursor:pointer";
@@ -4097,21 +4104,21 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         FILMES.forEach(function(f){
           var c=el("button"); c.type="button"; c.style.cssText="background:#111;color:#fff;border:0;border-radius:12px;overflow:hidden;text-align:left;cursor:pointer;padding:0";
           var im=document.createElement("img"); im.src=f.yt?("https://i.ytimg.com/vi/"+f.yt+"/hqdefault.jpg"):("https://image.mux.com/"+f.id+"/thumbnail.jpg?width=480&height=720&fit_mode=crop&time=60"); im.alt="Capa "+f.t; im.style.cssText="width:100%;aspect-ratio:2/3;object-fit:cover;object-position:center top;display:block";
-          c.appendChild(im); var tx=el("div"); tx.style.cssText="padding:10px;height:64px;overflow:hidden"; tx.innerHTML="<b>"+f.t+"</b><div style='font-size:12px;opacity:.85'>"+f.cat+" · "+f.d+"</div>"; c.appendChild(tx);
+          c.appendChild(im); var tx=el("div"); tx.style.cssText="padding:10px;height:64px;overflow:hidden"; tx.innerHTML=(f.novo?"<span style='background:#f97316;color:#fff;font-size:10px;font-weight:900;padding:2px 7px;border-radius:99px'>NOVO</span> ":"")+"<b>"+f.t+"</b><div style='font-size:12px;opacity:.85'>"+f.cat+" · "+f.d+"</div>"; c.appendChild(tx);
           c.addEventListener("click",function(){tocar(f);}); gradeTodos.appendChild(c);
         });
         verTodos.addEventListener("click",function(){ var aberto=gradeTodos.style.display!=="none"; gradeTodos.style.display=aberto?"none":"grid"; verTodos.textContent=aberto?("🎬 Ver todos os filmes ("+FILMES.length+")"):"Fechar catálogo"; });
-        ["Filmes com pessoas","Desenhos","Pra família","Séries juventude"].forEach(function(cat){
+        ["Novidades","Filmes com pessoas","Desenhos","Pra família","Séries juventude"].forEach(function(cat){
           var bloco=el("div"); bloco.setAttribute("data-cat-row",cat); var h=el("h3",null,cat); h.style.cssText="margin:20px 0 8px"; bloco.appendChild(h); root.appendChild(bloco);
           var row=el("div"); row.style.cssText="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px";
-          FILMES.filter(function(f){return f.cat===cat;}).forEach(function(f){
+          FILMES.filter(function(f){return cat==="Novidades"?f.novo:f.cat===cat;}).forEach(function(f){
             var card=el("button"); card.type="button";
             card.style.cssText="background:#111;color:#fff;border:0;border-radius:12px;overflow:hidden;text-align:left;cursor:pointer;padding:0";
             var img=document.createElement("img");
             img.src=f.yt?("https://i.ytimg.com/vi/"+f.yt+"/hqdefault.jpg"):("https://image.mux.com/"+f.id+"/thumbnail.jpg?width=480&height=720&fit_mode=crop&time=60");
             img.alt="Capa do filme "+f.t; img.style.cssText="width:100%;aspect-ratio:2/3;object-fit:cover;object-position:center top;display:block";
             card.appendChild(img);
-            var tx=el("div"); tx.style.cssText="padding:10px;height:64px;overflow:hidden"; tx.innerHTML="<b>"+f.t+"</b><div style='font-size:12px;opacity:.85'>"+f.d+"</div>";
+            var tx=el("div"); tx.style.cssText="padding:10px;height:64px;overflow:hidden"; tx.innerHTML=(f.novo?"<span style='background:#f97316;color:#fff;font-size:10px;font-weight:900;padding:2px 7px;border-radius:99px'>NOVO</span> ":"")+"<b>"+f.t+"</b><div style='font-size:12px;opacity:.85'>"+f.d+"</div>";
             card.appendChild(tx);
             card.addEventListener("click",function(){tocar(f);});
             row.appendChild(card);
@@ -5180,6 +5187,13 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
       criancasBand.setAttribute("aria-label", "Crianças");
       criancasBand.style.cssText = "background:linear-gradient(160deg,#fff7e6,#ffe9f3);border-radius:18px;padding:16px";
       var HISTORIAS = [
+        {t:"NOVO · 3 Palavrinhas Volume 12 Completo",cat:"Louvor",yt:"QoOCoT8Zj6M",q:[["Quem é poderoso?",["Nosso Deus","Ninguém","O medo"],0],["Cantamos para...",["Deus","Ninguém","A parede"],0],["Deus cuida de...",["Nós","Ninguém","Só dos grandes"],0]]},
+        {t:"NOVO · Firme nas Promessas — 3 Palavrinhas",cat:"Louvor",yt:"uDkoq3uVWLs",q:[["Ficamos firmes nas promessas de...",["Jesus","Ninguém","O vento"],0],["Quando vem a tempestade, Deus...",["Cuida de nós","Some","Dorme"],0],["Cantamos louvores ao...",["Criador","Medo","Silêncio"],0]]},
+        {t:"NOVO · Alô — 3 Palavrinhas",cat:"Louvor",yt:"HBHV0AbnWog",q:[["Falamos com quem na oração?",["Jesus","Ninguém","A TV"],0],["Orar é...",["Falar com Deus","Dormir","Esconder"],0],["Deus ouve...",["Nossa oração","Nada","Só os grandes"],0]]},
+        {t:"NOVO · Sansão e a Grande Força — Cristãozinho",cat:"Antigo Testamento",yt:"3QfnB0DRcSQ",q:[["Quem era muito forte?",["Sansão","Jonas","Pedro"],0],["A força de Sansão vinha de...",["Deus","Comida","Brinquedo"],0],["Devemos guardar os...",["Princípios de Deus","Segredos maus","Medos"],0]]},
+        {t:"NOVO · Turma do Cristãozinho — Temporada Animada",cat:"Todas",yt:"W3yAaIpUTS4",q:[["A turminha aprende sobre...",["Deus","Robôs","Piratas"],0],["Tudo tem o seu...",["Tempo","Medo","Fim triste"],0],["Quem ama as crianças?",["Jesus","Ninguém","O vento"],0]]},
+        {t:"NOVO · Uma Surpresa para Midinho",cat:"Todas",yt:"bQ9f0BvLcyU",q:[["Midinho é um pequeno...",["Missionário","Pirata","Robô"],0],["Ele conta histórias da...",["Bíblia","Lua","Floresta"],0],["Quem ama as crianças?",["Jesus","Ninguém","O vento"],0]]},
+        {t:"NOVO · Jesus É Rei — 3 Palavrinhas",cat:"Louvor",yt:"WNu4jhcpVmg",q:[["Quem é Rei?",["Jesus","O medo","A tristeza"],0],["Louvamos a Jesus com...",["Alegria","Tristeza","Medo"],0],["Jesus reina no nosso...",["Coração","Sapato","Bolso"],0]]},
         {t:"Jonas e o Grande Peixe",cat:"Antigo Testamento",yt:"c1aW_QpR3dA",q:[["Quem Deus chamou para pregar?",["Jonas","Pedro","Paulo"],0],["O que engoliu Jonas?",["Um leão","Um grande peixe","Uma baleia de brinquedo"],1],["Jonas orou e Deus...",["Dormiu","Ouviu Jonas","Foi embora"],1]]},
         {t:"O Filho Pródigo",cat:"Jesus",yt:"RpnH4LwsePE",q:[["O filho foi para...",["Longe de casa","A escola","O mercado"],0],["Quando ele voltou, o pai...",["Brigou","Correu e abraçou","Escondeu-se"],1],["Jesus contou essa história para mostrar...",["O amor do Pai","Um jogo","Uma receita"],0]]},
         {t:"História de Jesus para Crianças",cat:"Jesus",id:"00oLpLyUlBYqT7UGy2raIapbuavhHL01BRppZe43YS00P8",q:[["Quem é o amigo das crianças?",["Jesus","Herodes","Faraó"],0],["Jesus nasceu em...",["Belém","Roma","Egito"],0],["Jesus fazia...",["Milagres e ensinava","Só dormia","Escondia-se"],0]]},
@@ -10282,9 +10296,47 @@ function renderJuventude() {
 </script>
 
 <script>
-// Medidor de presenca agregado (sem nome, sem identificar pessoa)
-(function(){var ultima="";window.__contarPresenca=function(pagina,tipo){try{fetch("https://presenca-oliveira.ronaldodantasmi.workers.dev/visita",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pagina:pagina,tipo:tipo||"visita"}),keepalive:true}).catch(function(){});}catch(e){}};
-setInterval(function(){var h=(location.hash||"#inicio").slice(1).split("?")[0]||"inicio";if(h!==ultima){ultima=h;window.__contarPresenca(h,"visita");}},1200);})();
+// Medidor de presenca agregado (sem nome, sem identificar pessoa).
+// Acumula no aparelho e envia em lote uma vez ao dia (depois das 21h ou na
+// proxima abertura), para nao gastar o limite diario gratuito do servidor.
+(function(){
+var CHAVE="oliveira-presenca-lote-v1",URL_LOTE="https://presenca-oliveira.ronaldodantasmi.workers.dev/lote";
+function diaLocal(d){d=d||new Date();var m=("0"+(d.getMonth()+1)).slice(-2),dd=("0"+d.getDate()).slice(-2);return d.getFullYear()+"-"+m+"-"+dd;}
+function ler(){try{return JSON.parse(localStorage.getItem(CHAVE)||"{}")||{};}catch(e){return{};}}
+function gravar(o){try{localStorage.setItem(CHAVE,JSON.stringify(o));}catch(e){}}
+var enviando=false;
+function enviar(dia,contagens,aoTerminar){
+ fetch(URL_LOTE,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({dia:dia,contagens:contagens}),keepalive:true})
+ .then(function(r){if(!r.ok)throw new Error("lote");return r.json();}).then(function(j){if(!j||typeof j.registrado!=="number")throw new Error("lote");})
+ .then(function(){var o=ler();if(o[dia]){for(var k in contagens){if(o[dia][k]){o[dia][k]-=contagens[k];if(o[dia][k]<=0)delete o[dia][k];}}if(!Object.keys(o[dia]).length)delete o[dia];gravar(o);}aoTerminar&&aoTerminar();})
+ .catch(function(){aoTerminar&&aoTerminar();});
+}
+function tentarEnviar(){
+ if(enviando||!navigator.onLine)return;
+ var o=ler(),hoje=diaLocal(),agora=new Date(),dias=Object.keys(o).sort();
+ for(var i=0;i<dias.length;i++){
+  var dia=dias[i];
+  if(dia<hoje||(dia===hoje&&agora.getHours()>=21)){
+   if(!Object.keys(o[dia]||{}).length){delete o[dia];gravar(o);continue;}
+   enviando=true;enviar(dia,Object.assign({},o[dia]),function(){enviando=false;tentarEnviar();});return;
+  }
+ }
+}
+window.__contarPresenca=function(pagina,tipo){
+ try{
+  var o=ler(),hoje=diaLocal();
+  // descarta dias muito antigos que nunca conseguiram enviar
+  Object.keys(o).forEach(function(d){if((new Date(hoje)-new Date(d))/86400000>7)delete o[d];});
+  o[hoje]=o[hoje]||{};var k=pagina+":"+(tipo||"visita");
+  if((o[hoje][k]||0)<500)o[hoje][k]=(o[hoje][k]||0)+1;
+  gravar(o);tentarEnviar();
+ }catch(e){}
+};
+var ultima="";
+setInterval(function(){var h=(location.hash||"#inicio").slice(1).split("?")[0]||"inicio";if(h!==ultima){ultima=h;window.__contarPresenca(h,"visita");}},1200);
+tentarEnviar();
+})();
+
 </script>
 </body>
 </html>
