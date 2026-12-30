@@ -5325,6 +5325,7 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         greet.appendChild(el("h2", null, "A paz do Senhor"));
         user.appendChild(greet);
         topRow.appendChild(user);
+        var actions = el("div", "home2-top-actions");
         var igBtn = el("a", "home2-top-btn");
         igBtn.href = INSTAGRAM_URL; igBtn.target = "_blank"; igBtn.rel = "noreferrer";
         igBtn.setAttribute("aria-label", "Instagram da congregação, @congoliveira.verdadeira");
@@ -5336,7 +5337,6 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         bellBtn.addEventListener("click", function () { go("agenda"); });
         actions.appendChild(bellBtn);
         topRow.appendChild(actions);
-        var actions = el("div", "home2-top-actions");
         top.appendChild(topRow);
         root.appendChild(top);
 
