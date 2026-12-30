@@ -3033,9 +3033,9 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
       .home2-rail:active .home2-rail-track, .home2-rail:hover .home2-rail-track { animation-play-state: paused; }
       @keyframes destLoop { from { transform: translateX(0); } to { transform: translateX(-456px); } }
       @media (prefers-reduced-motion: reduce) { .home2-rail-track { animation: none; } }
-      .home2-destaque { width: 140px; height: 160px; border-radius: 16px; background: #F1F5F9; flex-shrink: 0; overflow: hidden; position: relative; padding: 12px; display: flex; flex-direction: column; justify-content: flex-end; text-align: left; }
-      .home2-destaque img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-      .home2-destaque::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(2,20,60,0.55), rgba(2,20,60,0) 55%); }
+      .home2-destaque { width: 140px; height: 160px; border-radius: 16px; background: #0B2A6B; flex-shrink: 0; overflow: hidden; position: relative; padding: 12px; display: flex; flex-direction: column; justify-content: flex-end; text-align: left; }
+      .home2-destaque img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+      .home2-destaque::after { content: none; }
       .home2-destaque-label { position: relative; z-index: 1; color: #ffffff; font-size: 13px; font-weight: 700; line-height: 1.2; }
       .home2-destaque-sub { position: relative; z-index: 1; color: #ffffff; opacity: 0.85; font-size: 11px; margin-top: 2px; }
       .home2-mais { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
@@ -5573,8 +5573,6 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
           var im = document.createElement("img");
           im.src = d.src; im.alt = ""; im.loading = "lazy";
           card.appendChild(im);
-          card.appendChild(el("span", "home2-destaque-label", d.label));
-          card.appendChild(el("span", "home2-destaque-sub", d.sub));
           card.addEventListener("click", function () { go(d.route); });
           railTrack.appendChild(card);
         });
