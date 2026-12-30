@@ -5675,17 +5675,63 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         verseStatus.setAttribute("aria-live", "polite");
         shareBtn.addEventListener("click", function () {
           if (!verseNow) return;
-          var text = "“" + verseNow.text + "” — " + verseNow.ref +
-            "\n\nVersículo do Dia no app da Congregação Oliveira Verdadeira: " + SHARE_URL;
-          if (navigator.share) {
-            navigator.share({ title: "Versículo do Dia", text: text }).catch(function () {});
-          } else if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(function () {
-              verseStatus.textContent = "Versículo copiado! Agora é só colar onde você quiser.";
-            }).catch(function () { verseStatus.textContent = text; });
-          } else {
-            verseStatus.textContent = text;
+          verseStatus.textContent = "Preparando a imagem…";
+          var W = 1080, H = 1350;
+          var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+          var c = cv.getContext("2d");
+          var grad = c.createLinearGradient(0, 0, 0, H);
+          grad.addColorStop(0, "#1D4ED8"); grad.addColorStop(1, "#0B2A6B");
+          c.fillStyle = grad; c.fillRect(0, 0, W, H);
+          c.fillStyle = "#7DD3FC"; c.font = "700 38px Arial, sans-serif";
+          c.fillText("VERSÍCULO DO DIA", 80, 105);
+          c.fillStyle = "#FACC15"; c.font = "150px Georgia, serif";
+          c.fillText("\u201c", 70, 255);
+          c.fillStyle = "#FFFFFF"; c.font = "56px Georgia, serif";
+          var words = verseNow.text.split(" "), lines = [], line = "";
+          words.forEach(function (w) {
+            var test = line ? line + " " + w : w;
+            if (c.measureText(test).width > W - 160 && line) { lines.push(line); line = w; }
+            else line = test;
+          });
+          if (line) lines.push(line);
+          var fs = lines.length > 7 ? 46 : 56, lh = fs + 22;
+          c.font = fs + "px Georgia, serif";
+          var y = 360;
+          lines.forEach(function (l) { c.fillText(l, 80, y); y += lh; });
+          c.font = "700 42px Arial, sans-serif";
+          var rw = c.measureText(verseNow.ref).width + 70;
+          c.fillStyle = "#FACC15";
+          c.beginPath(); c.roundRect(80, y + 20, rw, 95, 47); c.fill();
+          c.fillStyle = "#0B2A6B"; c.textAlign = "center";
+          c.fillText(verseNow.ref, 80 + rw / 2, y + 82);
+          c.textAlign = "left";
+          function rodape() {
+            var fy = H - 230;
+            c.strokeStyle = "#7DD3FC"; c.lineWidth = 2;
+            c.beginPath(); c.moveTo(80, fy - 30); c.lineTo(W - 80, fy - 30); c.stroke();
+            c.fillStyle = "#FFFFFF"; c.font = "700 40px Arial, sans-serif";
+            c.fillText("Congregação Oliveira Verdadeira", 260, fy + 45);
+            c.fillStyle = "#BFDBFE"; c.font = "30px Arial, sans-serif";
+            c.fillText("Rua Rio Branco, esq. Rua 31 de Março — Amarante-MA", 260, fy + 95);
+            c.fillText("@congoliveira.verdadeira · oliveira-verdadeira.pages.dev", 260, fy + 140);
+            cv.toBlob(function (blob) {
+              if (!blob) { verseStatus.textContent = "Não consegui preparar a imagem agora."; return; }
+              var file = new File([blob], "versiculo-do-dia.png", { type: "image/png" });
+              if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                verseStatus.textContent = "";
+                navigator.share({ files: [file] }).catch(function () {});
+              } else {
+                var a = document.createElement("a");
+                a.href = URL.createObjectURL(blob); a.download = "versiculo-do-dia.png";
+                document.body.appendChild(a); a.click(); a.remove();
+                verseStatus.textContent = "Imagem salva! Agora é só mandar no WhatsApp ou Instagram.";
+              }
+            }, "image/png");
           }
+          var logo = new Image();
+          logo.onload = function () { c.drawImage(logo, 80, H - 230, 150, 150); rodape(); };
+          logo.onerror = rodape;
+          logo.src = "icon-192.png";
         });
         verseSec.appendChild(verseRow);
         verseSec.appendChild(el("div", "home2-verse-quote", "\u201c"));
