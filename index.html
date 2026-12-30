@@ -3015,7 +3015,12 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
       .home2-sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
       .home2-sec-head h3 { margin: 0; font-size: 18px; font-weight: 700; color: #0F172A; }
       .home2-sec-head button { font-size: 13px; font-weight: 600; color: #1D4ED8; padding: 0; }
-      .home2-rail { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+      .home2-rail { overflow: hidden; padding-bottom: 4px; }
+      .home2-rail-track { display: flex; width: max-content; animation: destLoop 16s linear infinite; }
+      .home2-rail-track .home2-destaque { margin-right: 12px; }
+      .home2-rail:active .home2-rail-track, .home2-rail:hover .home2-rail-track { animation-play-state: paused; }
+      @keyframes destLoop { from { transform: translateX(0); } to { transform: translateX(-456px); } }
+      @media (prefers-reduced-motion: reduce) { .home2-rail-track { animation: none; } }
       .home2-destaque { width: 140px; height: 160px; border-radius: 16px; background: #F1F5F9; flex-shrink: 0; overflow: hidden; position: relative; padding: 12px; display: flex; flex-direction: column; justify-content: flex-end; text-align: left; }
       .home2-destaque img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
       .home2-destaque::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(2,20,60,0.55), rgba(2,20,60,0) 55%); }
@@ -5535,6 +5540,8 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         destSec.setAttribute("aria-label", "Destaques");
         destSec.appendChild(secHead("Em destaque", "Ver tudo ›", function () { go("filmes"); }));
         var rail = el("div", "home2-rail");
+        var railTrack = el("div", "home2-rail-track");
+        rail.appendChild(railTrack);
         var destItems = [
           { src: "banner-juventude.jpg", route: "juventude", label: "Culto de Mocidade", sub: "Sábado • 19h30" },
           { src: "banner-filmes.jpg", route: "filmes", label: "Oliveira Play", sub: "Filmes cristãos" },
@@ -5549,24 +5556,9 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
           card.appendChild(el("span", "home2-destaque-label", d.label));
           card.appendChild(el("span", "home2-destaque-sub", d.sub));
           card.addEventListener("click", function () { go(d.route); });
-          rail.appendChild(card);
+          railTrack.appendChild(card);
         });
         destSec.appendChild(rail);
-        /* Loop infinito: gira sozinho, o que sai de um lado entra do outro; pausa ao tocar */
-        (function () {
-          var paused = false;
-          rail.addEventListener("pointerdown", function () { paused = true; });
-          rail.addEventListener("pointerup", function () { setTimeout(function () { paused = false; }, 2500); });
-          rail.addEventListener("mouseenter", function () { paused = true; });
-          rail.addEventListener("mouseleave", function () { paused = false; });
-          var timer = setInterval(function () {
-            if (!document.contains(rail)) { clearInterval(timer); return; }
-            if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-            var third = rail.scrollWidth / 3;
-            if (rail.scrollLeft >= third) rail.scrollLeft -= third;
-            rail.scrollLeft += 0.6;
-          }, 30);
-        })();
                 body.appendChild(destSec);
 
         /* 5) Mais do app — 3 circulares com anel */
