@@ -3016,10 +3016,11 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
       .home2-dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
       .home2-dots span { width: 8px; height: 8px; border-radius: 50%; background: #CBD5E1; }
       .home2-dots span.is-on { width: 20px; background: #1D4ED8; border-radius: 99px; }
-      .home2-cats { display: flex; overflow-x: auto; padding: 16px; gap: 16px; scrollbar-width: none; }
+      .home2-cats { display: grid; grid-template-columns: repeat(5, 1fr); padding: 18px 10px 14px; gap: 4px; }
       .home2-cat { display: flex; flex-direction: column; align-items: center; gap: 6px; flex-shrink: 0; padding: 0; }
       .home2-ring { width: 64px; height: 64px; border-radius: 50%; background: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(0,0,0,0.08); border: 2px solid #E2E8F0; overflow: hidden; }
       .home2-cat.is-doar .home2-ring { background: linear-gradient(135deg,#FDF2F8 0%,#FCE7F3 100%); border-color: #F472B6; }
+      .home2-cats .home2-ring { width: 58px; height: 58px; }
       .home2-cat { position: relative; }
       .home2-cat.is-doar .home2-ring { border: 3px solid #EC4899; animation: doarPulso 1.6s ease-in-out infinite; }
       .home2-cat.is-doar .home2-cat-label { color: #DB2777; font-weight: 800; }
