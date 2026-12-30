@@ -4,7 +4,7 @@
    visita com rede. Este arquivo também é importado pelo
    OneSignalSDKWorker.js, para o cache funcionar junto com o push sem
    um worker substituir o outro. */
-var CACHE_NAME = "oliveira-v89";
+var CACHE_NAME = "oliveira-v90";
 var PRECACHE = [
   "/",
   "/index.html",
