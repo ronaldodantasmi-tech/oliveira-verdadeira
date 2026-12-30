@@ -5468,7 +5468,7 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         heroSec.appendChild(heroTrack);
         var heroDots = dotsFor(heroTrack, BANNERS.length);
         heroSec.appendChild(heroDots);
-        /* Gira sozinho a cada 5 segundos, como o carrossel antigo;
+        /* Gira sozinho a cada 3 segundos, como o carrossel antigo;
            pausa ao tocar/arrastar/passar o mouse e retoma depois. */
         (function () {
           var idx = 0, timer = null, paused = false;
@@ -5497,7 +5497,7 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
             timer = window.setInterval(function () {
               if (!document.contains(heroTrack)) { window.clearInterval(timer); timer = null; return; }
               show(idx + 1);
-            }, 5000);
+            }, 3000);
           }
           heroTrack.addEventListener("scroll", function () {
             var st = step(); if (!st) return;
