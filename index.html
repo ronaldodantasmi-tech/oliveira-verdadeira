@@ -3020,6 +3020,22 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
       .home2-cat { display: flex; flex-direction: column; align-items: center; gap: 6px; flex-shrink: 0; padding: 0; }
       .home2-ring { width: 64px; height: 64px; border-radius: 50%; background: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(0,0,0,0.08); border: 2px solid #E2E8F0; overflow: hidden; }
       .home2-cat.is-doar .home2-ring { background: linear-gradient(135deg,#FDF2F8 0%,#FCE7F3 100%); border-color: #F472B6; }
+      .home2-cat { position: relative; }
+      .home2-cat.is-doar .home2-ring { border: 3px solid #EC4899; animation: doarPulso 1.6s ease-in-out infinite; }
+      .home2-cat.is-doar .home2-cat-label { color: #DB2777; font-weight: 800; }
+      .home2-badge { position: absolute; top: -6px; right: 2px; z-index: 2; background: #EC4899; color: #fff; font-size: 9px; font-weight: 800; letter-spacing: .4px; padding: 3px 7px; border-radius: 99px; box-shadow: 0 2px 6px rgba(236,72,153,.45); animation: doarPulso 1.6s ease-in-out infinite; }
+      @keyframes doarPulso { 0%,100% { box-shadow: 0 0 0 0 rgba(236,72,153,.55); } 50% { box-shadow: 0 0 0 9px rgba(236,72,153,0); } }
+      .home2-mais-btn.is-devocional { position: relative; }
+      .home2-mais-btn.is-devocional .home2-ring { border: 3px solid #F59E0B; animation: devocionalPulso 1.8s ease-in-out infinite; }
+      .home2-mais-btn.is-devocional .home2-mais-ttl { color: #B45309; font-weight: 800; }
+      .home2-badge-hoje { position: absolute; top: -6px; right: 6px; z-index: 2; background: #F59E0B; color: #fff; font-size: 9px; font-weight: 800; letter-spacing: .4px; padding: 3px 7px; border-radius: 99px; box-shadow: 0 2px 6px rgba(245,158,11,.5); }
+      @keyframes devocionalPulso { 0%,100% { box-shadow: 0 0 0 0 rgba(245,158,11,.55); } 50% { box-shadow: 0 0 0 10px rgba(245,158,11,0); } }
+      .home2-mais-btn.is-diario { position: relative; }
+      .home2-mais-btn.is-diario .home2-ring { border: 3px solid #A78BFA; animation: diarioPulso 1.8s ease-in-out infinite; }
+      .home2-mais-btn.is-diario .home2-mais-ttl { color: #7C3AED; font-weight: 800; }
+      .home2-badge-jovens { position: absolute; top: -6px; right: 2px; z-index: 2; background: #8B5CF6; color: #fff; font-size: 8px; font-weight: 800; letter-spacing: .4px; padding: 3px 6px; border-radius: 99px; box-shadow: 0 2px 6px rgba(139,92,246,.5); }
+      @keyframes diarioPulso { 0%,100% { box-shadow: 0 0 0 0 rgba(167,139,250,.6); } 50% { box-shadow: 0 0 0 10px rgba(167,139,250,0); } }
+      @media (prefers-reduced-motion: reduce) { .home2-cat.is-doar .home2-ring, .home2-badge, .home2-mais-btn.is-devocional .home2-ring, .home2-mais-btn.is-diario .home2-ring { animation: none; } }
       .home2-ring-in { display: block; width: 100%; height: 100%; }
       .home2-ring-in img { display: block; width: 100%; height: 100%; object-fit: cover; }
       .home2-cat-label { font-size: 12px; font-weight: 500; color: #0F172A; }
@@ -3038,9 +3054,9 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
       .home2-destaque::after { content: none; }
       .home2-destaque-label { position: relative; z-index: 1; color: #ffffff; font-size: 13px; font-weight: 700; line-height: 1.2; }
       .home2-destaque-sub { position: relative; z-index: 1; color: #ffffff; opacity: 0.85; font-size: 11px; margin-top: 2px; }
-      .home2-mais { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+      .home2-mais { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 14px; }
       .home2-mais-btn { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0; }
-      .home2-mais-btn .home2-ring { width: 68px; height: 68px; border: none; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+      .home2-mais-btn .home2-ring { width: 54px; height: 54px; border: none; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
       .home2-mais-ttl { font-size: 12px; font-weight: 600; text-align: center; color: #0F172A; }
       .home2-mais-sub { font-size: 10px; color: #64748B; text-align: center; margin-top: -6px; }
       .home2-faixas { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
@@ -5568,7 +5584,8 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
           { route: "doar", label: "Doar", img: "icone-doar.png" }
         ].forEach(function (c) {
           var b = el("button", "home2-cat" + (c.route === "doar" ? " is-doar" : "")); b.type = "button";
-          b.setAttribute("aria-label", c.label);
+          b.setAttribute("aria-label", c.route === "doar" ? "Doar: apoiar o aplicativo" : c.label);
+          if (c.route === "doar") b.appendChild(el("span", "home2-badge", "❤ APOIE"));
           b.appendChild(ringCircle(null, null, c.img, ""));
           b.appendChild(el("span", "home2-cat-label", c.label));
           b.addEventListener("click", function () { go(c.route); });
@@ -5606,12 +5623,16 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         maisSec.appendChild(secHead("Mais do app"));
         var mais = el("div", "home2-mais");
         [
+          { route: "palavra", ttl: "Devocional", sub: "Café c/ Palavra", img: "banner-devocional.jpg", devocional: true },
           { route: "estudos", ttl: "Estudos", sub: "João Jonas", img: "icone-estudos.png" },
           { route: "hinos", ttl: "Hinos", sub: "Harpa Cristã", img: "icone-hinos.png" },
-          { route: "leitura", ttl: "Planos", sub: "Leitura e ranking", img: "icone-planos.png" }
+          { route: "leitura", ttl: "Planos", sub: "Leitura", img: "icone-planos.png" },
+          { route: "juventude", ttl: "Diário", sub: "Em Chamas", img: "icone-jovens.png", diario: true }
         ].forEach(function (m) {
-          var b = el("button", "home2-mais-btn"); b.type = "button";
-          b.setAttribute("aria-label", m.ttl + " — " + m.sub);
+          var b = el("button", "home2-mais-btn" + (m.devocional ? " is-devocional" : "") + (m.diario ? " is-diario" : "")); b.type = "button";
+          b.setAttribute("aria-label", m.diario ? "Diário em Chamas — devocional jovem" : m.ttl + " — " + m.sub);
+          if (m.devocional) b.appendChild(el("span", "home2-badge-hoje", "HOJE"));
+          if (m.diario) b.appendChild(el("span", "home2-badge-jovens", "JOVENS"));
           b.appendChild(ringCircle(null, null, m.img, ""));
           b.appendChild(el("span", "home2-mais-ttl", m.ttl));
           b.appendChild(el("span", "home2-mais-sub", m.sub));
