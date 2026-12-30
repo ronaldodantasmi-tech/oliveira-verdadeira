@@ -3058,6 +3058,13 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
       .home2-share-btn { display: flex; align-items: center; gap: 6px; background: #EFF6FF; color: #1D4ED8; padding: 6px 14px; border-radius: 99px; font-size: 12px; font-weight: 600; flex-shrink: 0; }
       .home2-verse-text { margin: 0; font-size: 14px; line-height: 1.4; color: #1E293B; }
       .home2-verse-ref { margin: 0; font-size: 12px; color: #64748B; }
+      .home2-verse { background: linear-gradient(160deg, #1D4ED8, #0B2A6B); border-radius: 20px; padding: 18px; gap: 10px; box-shadow: 0 8px 20px rgba(11,42,107,0.35); }
+      .home2-verse h3 { color: #7DD3FC; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; }
+      .home2-verse-quote { font-family: Georgia, serif; font-size: 54px; line-height: 0.6; color: #FACC15; margin: 6px 0 0; }
+      .home2-verse-text { font-family: Georgia, "Times New Roman", serif; font-size: 19px; line-height: 1.5; color: #ffffff; }
+      .home2-verse-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 4px; }
+      .home2-verse-ref { background: #FACC15; color: #0B2A6B; font-weight: 800; font-size: 13px; padding: 6px 14px; border-radius: 99px; }
+      .home2-verse .home2-share-btn { background: transparent; color: #ffffff; border: 2px solid rgba(255,255,255,0.7); padding: 6px 14px; }
       .home2-next { margin: 0 0 12px; font-size: 13px; color: #475569; }
       .home2-next strong { color: #1D4ED8; }
       .home2-cultos h3 { margin: 0; font-size: 18px; font-weight: 700; color: #0F172A; }
@@ -5642,7 +5649,7 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         var verseSec = el("div", "home2-verse");
         verseSec.setAttribute("aria-label", "Versículo do Dia");
         var verseRow = el("div", "home2-verse-row");
-        verseRow.appendChild(el("h3", null, "Versículo do Dia"));
+        verseRow.appendChild(el("h3", null, "📖 Versículo do Dia"));
         var verseText = el("p", "home2-verse-text", "Buscando o versículo de hoje…");
         var verseRef = el("p", "home2-verse-ref", "");
         var verseNow = null;
@@ -5666,17 +5673,20 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
             verseStatus.textContent = text;
           }
         });
-        verseRow.appendChild(shareBtn);
         verseSec.appendChild(verseRow);
+        verseSec.appendChild(el("div", "home2-verse-quote", "\u201c"));
         verseSec.appendChild(verseText);
-        verseSec.appendChild(verseRef);
+        var verseBottom = el("div", "home2-verse-bottom");
+        verseBottom.appendChild(verseRef);
+        verseBottom.appendChild(shareBtn);
+        verseSec.appendChild(verseBottom);
         verseSec.appendChild(verseStatus);
         verseWrap.appendChild(verseSec);
         body.appendChild(verseWrap);
 
         function showVerse(v) {
           verseNow = v;
-          verseText.textContent = "\u201c" + v.text + "\u201d";
+          verseText.textContent = v.text;
           verseRef.textContent = v.ref;
         }
         var ctrl = ("AbortController" in window) ? new AbortController() : null;
