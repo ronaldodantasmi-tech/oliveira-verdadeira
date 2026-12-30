@@ -2986,6 +2986,18 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
          medidas exatas; emojis-placeholder substituídos pelos
          ícones/fotos reais recortados da foto aprovada. ===== */
       body.home-lock header.site, body.home-lock footer.site-footer { display: none !important; }
+      /* Tablet e PC: coluna centralizada e imagens proporcionais;
+         no celular nada muda. */
+      @media (min-width: 700px) {
+        body { background: #E8EEF7; }
+        .wrap { max-width: 45rem; }
+        nav.bottom .grid { max-width: 45rem; }
+        .home2-hero-card { height: 340px; background: #0B2A6B; }
+        .home2-hero-card img { object-fit: contain; }
+        .home2-cats { justify-content: center; }
+        .home2-destaque { width: 180px; height: 205px; }
+        @keyframes destLoop { from { transform: translateX(0); } to { transform: translateX(-576px); } }
+      }
       .home2 { margin: -1.25rem -1rem -3rem; background: #F8FAFC; padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); overflow-x: clip; font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #0F172A; }
       .home2-top { background: #1D4ED8; color: #ffffff; padding: calc(20px + env(safe-area-inset-top, 0px)) 16px 14px; border-radius: 0 0 32px 32px; }
       .home2-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
