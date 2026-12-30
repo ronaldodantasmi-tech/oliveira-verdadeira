@@ -5348,23 +5348,71 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         var heroSec = el("section", "home2-hero");
         heroSec.setAttribute("aria-label", "Destaque do dia");
         var heroTrack = el("div", "home2-hero-track");
-        [
-          { src: "banner-devocional.jpg", route: "devocional",
-            alt: "Café com a Palavra — devocional de hoje, às 6h: " + devHoje.item.title + ", " + devHoje.item.ref },
-          { src: "banner-radio.jpg", route: "radio", alt: "Rádio Amarante Gospel — louvor, palavra e avivamento. Ouvir agora" },
-          { src: "banner-filmes.jpg", route: "filmes", alt: "Oliveira Play — filmes gospel grátis para toda a família" },
-          { src: "banner-juventude.jpg", route: "juventude", alt: "Poucos, mas em chamas — Culto de Mocidade, sábado às 19h30" }
-        ].forEach(function (s) {
+        heroTrack.style.scrollBehavior = "smooth";
+        /* Todos os banners de antes (BANNERS), na mesma ordem,
+           incluindo o último: "como chegar na igreja" (visitar). */
+        BANNERS.forEach(function (s) {
           var card = el("button", "home2-hero-card"); card.type = "button";
-          card.setAttribute("aria-label", s.alt);
+          card.setAttribute("aria-label", s.route === "devocional"
+            ? "Café com a Palavra — devocional de hoje, às 6h: " + devHoje.item.title + ", " + devHoje.item.ref
+            : s.alt);
+          card.setAttribute("data-route", s.route || "");
           var im = document.createElement("img");
           im.src = s.src; im.alt = ""; im.loading = "eager";
+          if (s.pos) im.style.objectPosition = s.pos;
           card.appendChild(im);
           card.addEventListener("click", function () { go(s.route); });
           heroTrack.appendChild(card);
         });
         heroSec.appendChild(heroTrack);
-        heroSec.appendChild(dotsFor(heroTrack, 4));
+        var heroDots = dotsFor(heroTrack, BANNERS.length);
+        heroSec.appendChild(heroDots);
+        /* Gira sozinho a cada 5 segundos, como o carrossel antigo;
+           pausa ao tocar/arrastar/passar o mouse e retoma depois. */
+        (function () {
+          var idx = 0, timer = null, paused = false;
+          var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          function paintDots() {
+            for (var j = 0; j < heroDots.children.length; j++) {
+              heroDots.children[j].className = j === idx ? "is-on" : "";
+            }
+            heroTrack.setAttribute("data-index", String(idx));
+          }
+          function step() {
+            var first = heroTrack.children[0];
+            return first ? first.offsetWidth + 12 : heroTrack.clientWidth;
+          }
+          function show(i) {
+            idx = ((i % BANNERS.length) + BANNERS.length) % BANNERS.length;
+            var left = idx * step();
+            if (heroTrack.scrollTo) { try { heroTrack.scrollTo({ left: left, behavior: "smooth" }); } catch (e) { heroTrack.scrollLeft = left; } }
+            else heroTrack.scrollLeft = left;
+            paintDots();
+          }
+          function restart() {
+            if (timer) window.clearInterval(timer);
+            timer = null;
+            if (paused || reduceMotion || BANNERS.length < 2) return;
+            timer = window.setInterval(function () {
+              if (!document.contains(heroTrack)) { window.clearInterval(timer); timer = null; return; }
+              show(idx + 1);
+            }, 5000);
+          }
+          heroTrack.addEventListener("scroll", function () {
+            var st = step(); if (!st) return;
+            idx = Math.max(0, Math.min(BANNERS.length - 1, Math.round(heroTrack.scrollLeft / st)));
+            paintDots();
+          }, { passive: true });
+          ["pointerdown", "touchstart"].forEach(function (ev) {
+            heroTrack.addEventListener(ev, function () { paused = true; restart(); }, { passive: true });
+          });
+          ["pointerup", "pointercancel", "touchend", "touchcancel"].forEach(function (ev) {
+            heroTrack.addEventListener(ev, function () { paused = false; restart(); }, { passive: true });
+          });
+          heroTrack.addEventListener("pointerenter", function () { paused = true; restart(); });
+          heroTrack.addEventListener("pointerleave", function () { paused = false; restart(); });
+          paintDots(); restart();
+        })();
         body.appendChild(heroSec);
 
         /* 3) Categorias circulares com anel */
