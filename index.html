@@ -3209,9 +3209,9 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         var st=document.createElement("style"); st.id="player-girar-css";
         st.textContent=".palco-player iframe{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border:0!important}"
         +"@media (orientation:landscape) and (max-height:560px){.palco-player{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;aspect-ratio:auto!important;border-radius:0!important;z-index:9998!important;margin:0!important}"
-        +".player-barra{position:fixed!important;left:12px!important;right:12px!important;bottom:86px!important;z-index:9999!important;margin:0!important}"
-        +".player-tempos{position:fixed!important;left:12px!important;right:12px!important;bottom:64px!important;z-index:9999!important;color:#fff!important;text-shadow:0 1px 3px #000}"
-        +".player-controles{position:fixed!important;left:12px!important;right:12px!important;bottom:10px!important;z-index:9999!important;margin:0!important}}";
+        +".player-barra{display:none!important}"
+        +".player-tempos{display:none!important}"
+        +".player-controles{display:none!important}}";
         document.head.appendChild(st);
       }
         var wrap=el("div","player-wrap");
