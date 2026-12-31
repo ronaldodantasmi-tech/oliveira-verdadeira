@@ -3205,13 +3205,9 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
           box.appendChild(fr); return;
         }
 
-      if(!document.getElementById("player-cheio-css")){
-        var st=document.createElement("style"); st.id="player-cheio-css";
-        st.textContent=".player-wrap.cheio{position:fixed!important;inset:0!important;z-index:9999!important;background:#000!important;display:flex!important;flex-direction:column!important;justify-content:center!important;padding:0!important;margin:0!important}"
-        +".player-wrap:fullscreen{background:#000;display:flex;flex-direction:column;justify-content:center;width:100%;height:100%}"
-        +".player-wrap.cheio .palco-player,.player-wrap:fullscreen .palco-player{width:100%!important;max-width:none!important;border-radius:0!important}"
-        +"@media (orientation:landscape){.player-wrap.cheio .palco-player,.player-wrap:fullscreen .palco-player{height:calc(100vh - 118px)!important;aspect-ratio:auto!important}}"
-        +".player-wrap.cheio .btn-fechar-cheio{display:flex!important}";
+      if(!document.getElementById("player-girar-css")){
+        var st=document.createElement("style"); st.id="player-girar-css";
+        st.textContent="@media (orientation:landscape){.palco-player{width:min(100%,calc((100vh - 150px)*16/9))!important;margin:0 auto!important}}";
         document.head.appendChild(st);
       }
         var wrap=el("div","player-wrap");
@@ -3228,9 +3224,7 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         var deNovo=el("button",null,"Assistir de novo"); deNovo.type="button";
         deNovo.style.cssText="border:0;border-radius:12px;padding:14px 22px;font-size:16px;font-weight:700;background:#f59e0b;color:#111827;cursor:pointer";
         fim.appendChild(deNovo);
-        var bFechar=el("button","btn-fechar-cheio","✕ Fechar"); bFechar.type="button";
-        bFechar.style.cssText="position:absolute;right:10px;top:10px;z-index:5;display:none;align-items:center;border:0;border-radius:999px;padding:10px 16px;font-size:15px;font-weight:800;background:rgba(0,0,0,.65);color:#fff;cursor:pointer";
-        palco.appendChild(alvo); palco.appendChild(escTopo); palco.appendChild(escLogo); palco.appendChild(toque); palco.appendChild(fim); palco.appendChild(bFechar);
+        palco.appendChild(alvo); palco.appendChild(escTopo); palco.appendChild(escLogo); palco.appendChild(toque); palco.appendChild(fim);
         wrap.appendChild(palco); box.appendChild(wrap);
         var barra=el("div"); barra.style.cssText="height:8px;background:rgba(120,140,180,.35);border-radius:99px;margin:14px 2px 6px;overflow:hidden";
         var prog=el("i"); prog.style.cssText="display:block;height:100%;width:0;background:#f59e0b;border-radius:99px";
@@ -3241,9 +3235,7 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         var ctr=el("div"); ctr.style.cssText="display:flex;gap:10px;margin-top:12px";
         var bPlay=el("button",null,"▶ Assistir"); bPlay.type="button";
         bPlay.style.cssText="flex:1;border:0;border-radius:12px;padding:16px 8px;font-size:16px;font-weight:800;background:#f59e0b;color:#111827;cursor:pointer";
-        var bTela=el("button",null,"⛶ Tela cheia"); bTela.type="button";
-        bTela.style.cssText="flex:1;border:0;border-radius:12px;padding:16px 8px;font-size:16px;font-weight:800;background:#1D4ED8;color:#fff;cursor:pointer";
-        ctr.appendChild(bPlay); ctr.appendChild(bTela); wrap.appendChild(ctr);
+        ctr.appendChild(bPlay); wrap.appendChild(ctr);
         function fmt(s){s=Math.max(0,Math.floor(s||0));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
           return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(x).padStart(2,"0")}
         var player=null, tocando=false;
@@ -3251,29 +3243,6 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         bPlay.addEventListener("click",alternar);
         toque.addEventListener("click",alternar);
         deNovo.addEventListener("click",function(){fim.style.display="none";if(player){player.seekTo(0);player.playVideo()}});
-        function sairCheio(){
-          wrap.classList.remove("cheio");
-          document.body.style.overflow="";
-          bTela.textContent="⛶ Tela cheia";
-          if(document.fullscreenElement&&document.exitFullscreen){document.exitFullscreen()}
-        }
-        bFechar.addEventListener("click",sairCheio);
-        bTela.addEventListener("click",function(){
-          if(wrap.classList.contains("cheio")||document.fullscreenElement){sairCheio();return}
-          wrap.classList.add("cheio");
-          document.body.style.overflow="hidden";
-          bTela.textContent="✕ Sair da tela cheia";
-          /* Android/tablet: tela cheia de verdade por cima; iPhone fica no modo nosso */
-          if(wrap.requestFullscreen){
-            wrap._nativo=true;
-            var pr=wrap.requestFullscreen();
-            if(pr&&pr.catch)pr.catch(function(){});
-            try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("landscape").catch(function(){})}catch(e){}
-          }
-        });
-        document.addEventListener("fullscreenchange",function(){
-          if(!document.fullscreenElement&&wrap.classList.contains("cheio")&&wrap._nativo){wrap._nativo=false;sairCheio()}
-        });
         __carregarYT(function(){
           if(!document.body.contains(palco))return;
           player=new YT.Player(alvo,{videoId:item.yt,
