@@ -3207,7 +3207,10 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
 
       if(!document.getElementById("player-girar-css")){
         var st=document.createElement("style"); st.id="player-girar-css";
-        st.textContent="@media (orientation:landscape){.palco-player{width:min(100%,calc((100vh - 150px)*16/9))!important;margin:0 auto!important}}";
+        st.textContent="@media (orientation:landscape) and (max-height:560px){.palco-player{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;aspect-ratio:auto!important;border-radius:0!important;z-index:9998!important;margin:0!important}"
+        +".player-barra{position:fixed!important;left:12px!important;right:12px!important;bottom:86px!important;z-index:9999!important;margin:0!important}"
+        +".player-tempos{position:fixed!important;left:12px!important;right:12px!important;bottom:64px!important;z-index:9999!important;color:#fff!important;text-shadow:0 1px 3px #000}"
+        +".player-controles{position:fixed!important;left:12px!important;right:12px!important;bottom:10px!important;z-index:9999!important;margin:0!important}}";
         document.head.appendChild(st);
       }
         var wrap=el("div","player-wrap");
@@ -3226,13 +3229,13 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         fim.appendChild(deNovo);
         palco.appendChild(alvo); palco.appendChild(escTopo); palco.appendChild(escLogo); palco.appendChild(toque); palco.appendChild(fim);
         wrap.appendChild(palco); box.appendChild(wrap);
-        var barra=el("div"); barra.style.cssText="height:8px;background:rgba(120,140,180,.35);border-radius:99px;margin:14px 2px 6px;overflow:hidden";
+        var barra=el("div","player-barra"); barra.style.cssText="height:8px;background:rgba(120,140,180,.35);border-radius:99px;margin:14px 2px 6px;overflow:hidden";
         var prog=el("i"); prog.style.cssText="display:block;height:100%;width:0;background:#f59e0b;border-radius:99px";
         barra.appendChild(prog); wrap.appendChild(barra);
-        var tempos=el("div"); tempos.style.cssText="display:flex;justify-content:space-between;font-size:13px;opacity:.85";
+        var tempos=el("div","player-tempos"); tempos.style.cssText="display:flex;justify-content:space-between;font-size:13px;opacity:.85";
         var tA=el("span",null,"0:00"), tT=el("span",null,"--:--");
         tempos.appendChild(tA); tempos.appendChild(tT); wrap.appendChild(tempos);
-        var ctr=el("div"); ctr.style.cssText="display:flex;gap:10px;margin-top:12px";
+        var ctr=el("div","player-controles"); ctr.style.cssText="display:flex;gap:10px;margin-top:12px";
         var bPlay=el("button",null,"▶ Assistir"); bPlay.type="button";
         bPlay.style.cssText="flex:1;border:0;border-radius:12px;padding:16px 8px;font-size:16px;font-weight:800;background:#f59e0b;color:#111827;cursor:pointer";
         ctr.appendChild(bPlay); wrap.appendChild(ctr);
