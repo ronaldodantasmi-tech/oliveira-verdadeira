@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prévia — Player OliveiraPlay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:#0b1220;color:#fff}
+.topo{background:#1D4ED8;padding:16px}.topo b{font-size:18px}.topo span{display:block;font-size:13px;opacity:.85;margin-top:2px}
+main{padding:14px;max-width:760px;margin:0 auto}
+h1{font-size:20px;margin:4px 0 4px}.sub{color:#bcd0f5;font-size:14px;margin:0 0 14px}
+.palco{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+.palco iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.escudo-topo{position:absolute;left:0;right:0;top:0;height:64px;z-index:3}
+.escudo-logo{position:absolute;right:0;bottom:0;width:110px;height:44px;z-index:3}
+.toque{position:absolute;left:0;right:0;top:64px;bottom:44px;z-index:2;display:flex;align-items:center;justify-content:center}
+.botaozao{width:76px;height:76px;border-radius:50%;border:0;background:rgba(29,78,216,.92);color:#fff;font-size:30px;display:none;align-items:center;justify-content:center}
+.fim{position:absolute;inset:0;z-index:4;background:rgba(11,18,32,.92);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
+.barra{height:8px;background:#24365e;border-radius:99px;margin:14px 2px 6px;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:#f59e0b;border-radius:99px}
+.tempos{display:flex;justify-content:space-between;color:#bcd0f5;font-size:13px}
+.controles{display:flex;gap:10px;margin-top:14px}
+.controles button{flex:1;border:0;border-radius:12px;padding:16px 8px;font-size:16px;font-weight:700;cursor:pointer}
+#btnPlay{background:#f59e0b;color:#111827}#btnTela{background:#1D4ED8;color:#fff}#btnVoltar{background:#e2e8f0;color:#0f172a}
+.teste{background:#132341;border:1px solid #24365e;border-radius:12px;padding:14px;margin-top:18px;font-size:15px;line-height:1.55}
+.teste b{color:#fbbf24}
+:fullscreen .palco{width:100%;height:100%;aspect-ratio:auto;border-radius:0}
+</style></head><body>
+<div class="topo"><b>OLIVEIRA VERDADEIRA</b><span>Prévia do player — só pra testar</span></div>
+<main>
+<h1>Virtudes da Graça</h1>
+<p class="sub">Filme de teste do OliveiraPlay, preso dentro do app</p>
+<div class="palco" id="palco">
+  <div id="video"></div>
+  <div class="escudo-topo"></div>
+  <div class="escudo-logo"></div>
+  <div class="toque" id="toque"><button class="botaozao" id="botaozao">▶</button></div>
+  <div class="fim" id="fim"><b style="font-size:20px">Filme terminado 🙏</b>
+  <span>Aqui voltaria pro catálogo do OliveiraPlay,<br>sem sugestões do YouTube.</span>
+  <button id="btnDeNovo" style="border:0;border-radius:12px;padding:14px 22px;font-size:16px;font-weight:700;background:#f59e0b;color:#111827">Assistir de novo</button></div>
+</div>
+<div class="barra"><i id="prog"></i></div>
+<div class="tempos"><span id="tAtual">0:00</span><span id="tTotal">--:--</span></div>
+<div class="controles">
+  <button id="btnPlay">▶ Assistir</button>
+  <button id="btnTela">⛶ Tela cheia</button>
+  <button id="btnVoltar">← Filmes</button>
+</div>
+<div class="teste"><b>Testa assim, Ronaldo:</b><br>
+1. Toca em <b>Assistir</b> e tenta clicar no título do vídeo, lá em cima — não deve sair daqui.<br>
+2. Toca no meio do filme pra pausar e continuar.<br>
+3. Toca em <b>Tela cheia</b> e vira o celular de lado.<br>
+4. Repara se em algum momento aparece caminho pro YouTube.</div>
+</main>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+var player, tocando=false, timer=null;
+function fmt(s){s=Math.max(0,Math.floor(s||0));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
+ return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')}
+function onYouTubeIframeAPIReady(){
+ player=new YT.Player('video',{videoId:'8YeTKhM-JCE',
+  playerVars:{controls:0,rel:0,modestbranding:1,iv_load_policy:3,disablekb:1,fs:0,playsinline:1},
+  events:{onStateChange:estado,onReady:function(){document.getElementById('tTotal').textContent=fmt(player.getDuration())}}});
+}
+function estado(e){
+ tocando=(e.data===YT.PlayerState.PLAYING);
+ document.getElementById('btnPlay').textContent=tocando?'⏸ Pausar':'▶ Assistir';
+ document.getElementById('botaozao').style.display=tocando?'none':'flex';
+ if(e.data===YT.PlayerState.ENDED){document.getElementById('fim').style.display='flex';}
+ if(tocando&&!timer){timer=setInterval(function(){
+   var d=player.getDuration()||0,c=player.getCurrentTime()||0;
+   document.getElementById('prog').style.width=(d?c/d*100:0)+'%';
+   document.getElementById('tAtual').textContent=fmt(c);
+   document.getElementById('tTotal').textContent=fmt(d);
+ },500)}
+}
+function alternar(){if(!player)return; tocando?player.pauseVideo():player.playVideo()}
+document.getElementById('btnPlay').onclick=alternar;
+document.getElementById('toque').onclick=alternar;
+document.getElementById('btnDeNovo').onclick=function(){document.getElementById('fim').style.display='none';player.seekTo(0);player.playVideo()};
+document.getElementById('btnVoltar').onclick=function(){location.href='https://oliveira-verdadeira.pages.dev/#filmes'};
+document.getElementById('btnTela').onclick=function(){
+ var p=document.getElementById('palco');
+ if(document.fullscreenElement){document.exitFullscreen()}
+ else if(p.requestFullscreen){p.requestFullscreen()}
+ else if(p.webkitRequestFullscreen){p.webkitRequestFullscreen()}
+};
+</script></body></html>
