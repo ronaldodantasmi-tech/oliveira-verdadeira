@@ -3187,6 +3187,83 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         if (text != null) n.textContent = text;
         return n;
       }
+      /* Player preso no app: controles nossos, sem caminho fácil pro YouTube */
+      var __ytFila=[], __ytPronto=false;
+      window.onYouTubeIframeAPIReady=function(){__ytPronto=true;__ytFila.forEach(function(f){f()});__ytFila=[]};
+      function __carregarYT(cb){
+        if(window.YT&&window.YT.Player){cb();return}
+        __ytFila.push(cb);
+        if(!document.getElementById("yt-api")){var sc=document.createElement("script");sc.id="yt-api";sc.src="https://www.youtube.com/iframe_api";document.head.appendChild(sc)}
+      }
+      function montarPlayerPreso(box,item,corBotao){
+        box.innerHTML="";
+        if(!item.yt){ /* Mux: player próprio, já fica no app */
+          var fr=document.createElement("iframe");
+          fr.src="https://player.mux.com/"+item.id+"?autoplay=true";
+          fr.style.cssText="width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000";
+          fr.allow="autoplay; fullscreen; picture-in-picture"; fr.allowFullscreen=true;
+          box.appendChild(fr); return;
+        }
+        var palco=el("div"); palco.style.cssText="position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden";
+        var alvo=el("div"); alvo.style.cssText="position:absolute;inset:0";
+        var escTopo=el("div"); escTopo.style.cssText="position:absolute;left:0;right:0;top:0;height:64px;z-index:3";
+        var escLogo=el("div"); escLogo.style.cssText="position:absolute;right:0;bottom:0;width:110px;height:44px;z-index:3";
+        var toque=el("div"); toque.style.cssText="position:absolute;left:0;right:0;top:64px;bottom:44px;z-index:2;display:flex;align-items:center;justify-content:center;cursor:pointer";
+        var botaozao=el("button",null,"▶"); botaozao.type="button";
+        botaozao.style.cssText="width:76px;height:76px;border-radius:50%;border:0;background:"+(corBotao||"#1D4ED8")+";color:#fff;font-size:30px;display:none;align-items:center;justify-content:center;cursor:pointer";
+        toque.appendChild(botaozao);
+        var fim=el("div"); fim.style.cssText="position:absolute;inset:0;z-index:4;background:rgba(11,18,32,.92);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;color:#fff";
+        fim.innerHTML='<b style="font-size:20px">Terminou 🙏</b><span>Escolhe outro na lista aqui embaixo.</span>';
+        var deNovo=el("button",null,"Assistir de novo"); deNovo.type="button";
+        deNovo.style.cssText="border:0;border-radius:12px;padding:14px 22px;font-size:16px;font-weight:700;background:#f59e0b;color:#111827;cursor:pointer";
+        fim.appendChild(deNovo);
+        palco.appendChild(alvo); palco.appendChild(escTopo); palco.appendChild(escLogo); palco.appendChild(toque); palco.appendChild(fim);
+        box.appendChild(palco);
+        var barra=el("div"); barra.style.cssText="height:8px;background:rgba(120,140,180,.35);border-radius:99px;margin:14px 2px 6px;overflow:hidden";
+        var prog=el("i"); prog.style.cssText="display:block;height:100%;width:0;background:#f59e0b;border-radius:99px";
+        barra.appendChild(prog); box.appendChild(barra);
+        var tempos=el("div"); tempos.style.cssText="display:flex;justify-content:space-between;font-size:13px;opacity:.85";
+        var tA=el("span",null,"0:00"), tT=el("span",null,"--:--");
+        tempos.appendChild(tA); tempos.appendChild(tT); box.appendChild(tempos);
+        var ctr=el("div"); ctr.style.cssText="display:flex;gap:10px;margin-top:12px";
+        var bPlay=el("button",null,"▶ Assistir"); bPlay.type="button";
+        bPlay.style.cssText="flex:1;border:0;border-radius:12px;padding:16px 8px;font-size:16px;font-weight:800;background:#f59e0b;color:#111827;cursor:pointer";
+        var bTela=el("button",null,"⛶ Tela cheia"); bTela.type="button";
+        bTela.style.cssText="flex:1;border:0;border-radius:12px;padding:16px 8px;font-size:16px;font-weight:800;background:#1D4ED8;color:#fff;cursor:pointer";
+        ctr.appendChild(bPlay); ctr.appendChild(bTela); box.appendChild(ctr);
+        function fmt(s){s=Math.max(0,Math.floor(s||0));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
+          return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(x).padStart(2,"0")}
+        var player=null, tocando=false;
+        function alternar(){if(!player||!player.playVideo)return; tocando?player.pauseVideo():player.playVideo()}
+        bPlay.addEventListener("click",alternar);
+        toque.addEventListener("click",alternar);
+        deNovo.addEventListener("click",function(){fim.style.display="none";if(player){player.seekTo(0);player.playVideo()}});
+        bTela.addEventListener("click",function(){
+          if(document.fullscreenElement){document.exitFullscreen()}
+          else if(palco.requestFullscreen){palco.requestFullscreen()}
+          else if(palco.webkitRequestFullscreen){palco.webkitRequestFullscreen()}
+        });
+        __carregarYT(function(){
+          if(!document.body.contains(palco))return;
+          player=new YT.Player(alvo,{videoId:item.yt,
+            playerVars:{autoplay:1,controls:0,rel:0,modestbranding:1,iv_load_policy:3,disablekb:1,fs:0,playsinline:1},
+            events:{
+              onReady:function(){try{tT.textContent=fmt(player.getDuration())}catch(e){}},
+              onStateChange:function(e){
+                tocando=(e.data===YT.PlayerState.PLAYING);
+                bPlay.textContent=tocando?"⏸ Pausar":"▶ Assistir";
+                botaozao.style.display=tocando?"none":"flex";
+                if(e.data===YT.PlayerState.ENDED){fim.style.display="flex"}
+              }
+            }});
+          var timer=setInterval(function(){
+            if(!document.body.contains(palco)){clearInterval(timer);return}
+            try{var d=player.getDuration()||0,c=player.getCurrentTime()||0;
+              prog.style.width=(d?c/d*100:0)+"%"; tA.textContent=fmt(c); if(d)tT.textContent=fmt(d);
+            }catch(e){}
+          },500);
+        });
+      }
       function svgIcon(paths, size) {
         var s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
         s.setAttribute("width", size || 24); s.setAttribute("height", size || 24);
@@ -4100,12 +4177,7 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         var assistir=el("button",null,"▶ Assistir agora"); assistir.type="button";
         assistir.style.cssText="background:#fff;color:#0036b8;font-weight:900;border:0;padding:13px 24px;border-radius:8px;font-size:16px;cursor:pointer";
         function tocar(f){
-          playerBox.innerHTML="";
-          var fr=document.createElement("iframe");
-          fr.src=f.yt?("https://www.youtube-nocookie.com/embed/"+f.yt+"?autoplay=1&rel=0"):("https://player.mux.com/"+f.id+"?autoplay=true");
-          fr.style.cssText="width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000";
-          fr.allow="autoplay; fullscreen; picture-in-picture"; fr.allowFullscreen=true;
-          playerBox.appendChild(fr);
+          montarPlayerPreso(playerBox,f,"#1D4ED8");
           var cap=el("div",null,"▶ "+f.t+" · "+f.d); cap.style.cssText="font-weight:800;margin-top:10px";
           playerBox.appendChild(cap);
           playerBox.scrollIntoView({behavior:"smooth"});
@@ -5236,12 +5308,7 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
       criancasBand.appendChild(cDest);
       criancasBand.appendChild(cPlayer);
       function tocarHistoria(h){
-        cPlayer.innerHTML = "";
-        var fr = document.createElement("iframe");
-        fr.src = h.yt ? ("https://www.youtube-nocookie.com/embed/" + h.yt + "?autoplay=1&rel=0") : ("https://player.mux.com/" + h.id + "?autoplay=true");
-        fr.style.cssText = "width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000";
-        fr.allow = "autoplay; fullscreen; picture-in-picture"; fr.allowFullscreen = true;
-        cPlayer.appendChild(fr);
+        montarPlayerPreso(cPlayer,h,"#ff8a00");
         var cap = el("div", null, "▶ " + h.t); cap.style.cssText = "font-weight:900;color:#5b2d00;margin:8px 0";
         cPlayer.appendChild(cap);
         var quiz = el("div"); quiz.style.cssText = "background:#fff;border-radius:14px;padding:14px";
