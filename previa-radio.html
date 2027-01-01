@@ -22,9 +22,10 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,san
 .palavra p{margin:0;color:#334155;line-height:1.5;font-size:.98rem}
 .menu{display:flex;gap:.4rem;padding:0 .7rem}
 .menu button{flex:1;border:0;border-radius:999px;background:#fff;color:#0b4dd8;font-weight:800;padding:.5rem .1rem;font-size:.82rem;cursor:pointer;box-shadow:0 4px 12px rgba(7,44,130,.10);white-space:nowrap}
-.caixas{padding:.7rem;display:grid;gap:.55rem}
+.caixas{padding:.7rem;display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+details[open]{grid-column:1/-1}
 details{background:#fff;border-radius:1.1rem;box-shadow:0 6px 18px rgba(7,44,130,.08);overflow:hidden}
-summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.6rem;padding:.85rem 1rem;font-weight:900;color:#072c82;font-size:1.02rem}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.45rem;padding:.8rem .75rem;font-weight:900;color:#072c82;font-size:.98rem;min-height:4.6rem}
 summary::-webkit-details-marker{display:none}
 summary .seta{margin-left:auto;color:#0b4dd8;font-size:1.1rem;transition:transform .2s}
 details[open] summary .seta{transform:rotate(180deg)}
@@ -57,7 +58,6 @@ input,textarea,select{width:100%;border:1px solid #cbd5e1;border-radius:.8rem;pa
 <p>“O Senhor é a minha força e o meu escudo; nele o meu coração confia, e dele recebo ajuda.”<br><b style="color:#7e22ce">Salmos 28:7</b></p></div>
 
 <nav class="menu">
-<button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">📻 Rádio</button>
 <button type="button" onclick="abrir('cx-brasil')">📰 Notícias</button>
 <button type="button" onclick="abrir('cx-louvor')">🎵 Pedir Som</button>
 <button type="button" onclick="abrir('cx-oracao')">🙏 Oração</button>
