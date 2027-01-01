@@ -4538,15 +4538,34 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         }
         var ACERVO=VIDEOS.slice();
         function embaralharFila(lista){
+          /* Mistura natural (pedido de Ronaldo, 01/01/2027): o gosto
+             (Amém, oração, tempo assistido) aproxima o pastor preferido
+             aos poucos, mas nunca prende a fila num só — ninguém repete
+             em seguida e o Osiel aparece no máximo 1 a cada 4 vídeos,
+             pra não enjoar. */
           var copia=lista.slice();
           copia.forEach(function(v){
-            v._score=(gosto.pastor[pastorDe(v)]||0)+(gosto.tipo[tipoDe(v)]||0)
-              +(pastorDe(v)==="Pr. Osiel Gomes"?2.5:(pastorDe(v)==="Pr. Geziel Gomes"?1:0))
+            var afinidade=(gosto.pastor[pastorDe(v)]||0)+(gosto.tipo[tipoDe(v)]||0);
+            afinidade=Math.max(-3,Math.min(6,afinidade));
+            v._score=afinidade
+              +(pastorDe(v)==="Pr. Osiel Gomes"?0.6:0)
               -((gosto.vistos[v.id]||0)*4)
-              +Math.random()*3;
+              +Math.random()*6;
           });
           copia.sort(function(a,b){return b._score-a._score;});
-          return copia;
+          var fila=[];
+          while(copia.length){
+            var idx=0;
+            for(var i=0;i<copia.length;i++){
+              var pa=pastorDe(copia[i]);
+              var anterior=fila.length?pastorDe(fila[fila.length-1]):"";
+              if(pa===anterior)continue;
+              if(pa==="Pr. Osiel Gomes"&&fila.slice(-3).some(function(x){return pastorDe(x)==="Pr. Osiel Gomes";}))continue;
+              idx=i;break;
+            }
+            fila.push(copia.splice(idx,1)[0]);
+          }
+          return fila;
         }
         (function ordenarFila(){
           /* Cada entrada monta uma fila nova: quem já viu um vídeo
