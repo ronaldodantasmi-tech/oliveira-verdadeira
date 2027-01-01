@@ -3099,6 +3099,138 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
       .home2-foot-links button { font-size: 13px; font-weight: 600; color: #1D4ED8; padding: 10px 4px; display: inline-flex; align-items: center; gap: 6px; }
       .home2-sr-status { margin: 0; font-size: 13px; color: #475569; text-align: center; }
       .home2-sr-status:empty { display: none; }
+
+      /* ===== Juventude nova (prévia aprovada 31/12/2026) =====
+         Topo fixo + pílulas; barra de 5 SÓ dentro da aba Jovem. */
+      body.juventude-lock header.site { position: sticky; top: 0; z-index: 60; border-radius: 0; }
+      body.juventude-lock nav.bottom { display: none; }
+      #youthTabbar { display: none; }
+      body.juventude-lock #youthTabbar {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 65;
+        background: rgba(255,255,255,.98); border-top: 1px solid #e2e8f0;
+        box-shadow: 0 -8px 24px rgba(0,66,200,.14);
+        padding: .5rem .5rem calc(.75rem + env(safe-area-inset-bottom, 0px));
+        display: flex; justify-content: space-around; align-items: flex-end;
+      }
+      #youthTabbar button {
+        display: flex; flex-direction: column; align-items: center; gap: .125rem;
+        width: 4rem; color: #64748b; font-size: .75rem; font-weight: 600;
+        background: none; border: 0; cursor: pointer; padding: 0;
+      }
+      #youthTabbar .yj-ico { font-size: 1.375rem; line-height: 1; }
+      #youthTabbar button.is-active { color: #1d4ed8; font-weight: 800; }
+      #youthTabbar .yj-flame {
+        width: 3.5rem; height: 3.5rem; margin-top: -2rem; border-radius: 999px;
+        background: #1d4ed8; color: #fff; display: flex; align-items: center;
+        justify-content: center; font-size: 1.625rem; line-height: 1;
+        box-shadow: 0 10px 24px rgba(29,78,216,.4); border: 4px solid #fff;
+      }
+      #youthBellBtn {
+        margin-left: auto; position: relative; width: 2.75rem; height: 2.75rem;
+        border-radius: 999px; background: rgba(255,255,255,.15); border: 0;
+        color: #fff; display: flex; align-items: center; justify-content: center;
+        cursor: pointer; flex-shrink: 0;
+      }
+      #youthBellBtn::after {
+        content: ""; position: absolute; top: .375rem; right: .375rem;
+        width: .625rem; height: .625rem; border-radius: 999px; background: #fbbf24;
+      }
+      #youthSheet { position: fixed; inset: 0; z-index: 80; background: rgba(10,25,55,.5);
+        display: flex; align-items: flex-end; justify-content: center; }
+      #youthSheet[hidden] { display: none; }
+      #youthSheet .yj-sheet-card {
+        background: #fff; width: 100%; max-width: 42rem; border-radius: 1.75rem 1.75rem 0 0;
+        padding: 1.25rem 1rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
+        display: flex; flex-direction: column; gap: .625rem;
+      }
+      #youthSheet h3 { margin: 0 0 .25rem; font-size: 1.125rem; color: #102a4d; }
+      #youthSheet .yj-sheet-item {
+        display: flex; align-items: center; gap: .75rem; width: 100%; text-align: left;
+        padding: 1rem; border-radius: 1.25rem; border: 1px solid #e2e8f0;
+        background: #f8fafc; font-size: 1rem; font-weight: 700; color: #16283f; cursor: pointer;
+      }
+      #youthSheet .yj-sheet-close {
+        padding: .875rem; border-radius: 999px; border: 0; background: #1d4ed8;
+        color: #fff; font-weight: 800; font-size: 1rem; cursor: pointer;
+      }
+      .youth-page { gap: 1rem; }
+      .yj-sticky {
+        position: sticky; top: calc(4.5rem + env(safe-area-inset-top, 0px)); z-index: 55;
+        background: rgba(232,238,247,.96); backdrop-filter: blur(6px);
+        margin: -1.25rem -1rem 0; padding: .75rem 1rem .75rem;
+        border-bottom: 1px solid rgba(148,163,184,.4);
+      }
+      .yj-kicker { margin: 0; font-size: .75rem; font-weight: 800; letter-spacing: .18em;
+        text-transform: uppercase; color: #1d4ed8; }
+      .yj-title-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+      .yj-title { margin: 0; font-family: Georgia, Cambria, serif; font-weight: 700;
+        font-size: 2.125rem; line-height: 1.15; color: #102a4d; display: flex; align-items: center; }
+      .yj-title::before { content: ""; width: 5px; height: 34px; border-radius: 99px;
+        background: #1d4ed8; margin-right: 10px; }
+      .yj-streak { padding: .375rem .75rem; border-radius: 999px; background: #fef3c7;
+        border: 1px solid #fcd34d; color: #92400e; font-size: .875rem; font-weight: 800; white-space: nowrap; }
+      .yj-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin-top: .5rem; }
+      .yj-pill { padding: .75rem .25rem; border-radius: 999px; font-size: .9375rem; font-weight: 700;
+        background: #fff; color: #334155; border: 1px solid #e2e8f0; cursor: pointer; }
+      .yj-pill.is-active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+      .yj-panel { display: flex; flex-direction: column; gap: 1rem; }
+      .yj-panel[hidden] { display: none; }
+      .youth-page .countdown.yj-culto {
+        border-radius: 1.75rem; padding: 1.25rem;
+        background: linear-gradient(135deg, #0046b8, #0057ff, #1d8cf8);
+      }
+      .yj-culto .cd-kicker { display: inline-flex; background: #fbbf24; color: #0f172a;
+        padding: .25rem .75rem; border-radius: 999px; letter-spacing: .04em; }
+      .yj-culto h3 { font-family: Georgia, Cambria, serif; font-size: 1.75rem; line-height: 1.25; }
+      .yj-culto .cd-when { font-size: 1rem; line-height: 1.55; color: rgba(255,255,255,.95); }
+      .yj-culto .vou-btn { width: 100%; padding: .875rem; border-radius: 999px; border: 0;
+        background: #fbbf24; color: #0f172a; font-weight: 800; font-size: 1rem;
+        display: flex; align-items: center; justify-content: center; gap: .5rem; cursor: pointer; }
+      .yj-culto .vou-btn:disabled { opacity: .92; cursor: default; }
+      .yj-culto .vou-count { text-align: center; font-size: .875rem; color: rgba(255,255,255,.92); }
+      .yj-culto .vou-status { text-align: center; font-size: .875rem; font-weight: 700; }
+      .yj-card { border-radius: 1.75rem; padding: 1.25rem; box-shadow: 0 10px 28px rgba(16,42,77,.14); }
+      .yj-maratona-rapida { color: #fff; background: linear-gradient(135deg, #0b1d45, #1d3580, #3d2c8d); }
+      .yj-tag { display: inline-block; padding: .25rem .75rem; border-radius: 999px;
+        background: #fbbf24; color: #0f172a; font-size: .75rem; font-weight: 800;
+        text-transform: uppercase; letter-spacing: .04em; }
+      .yj-maratona-top { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+      .yj-link { background: none; border: 0; color: #fcd34d; font-weight: 800; font-size: .875rem; cursor: pointer; }
+      .yj-maratona-rapida p { font-size: 1rem; line-height: 1.55; color: #eff6ff; }
+      .yj-tempo-label { font-size: .75rem; font-weight: 800; letter-spacing: .14em;
+        text-transform: uppercase; color: #bfdbfe; margin-top: 1rem; }
+      .yj-tempos { display: flex; gap: .5rem; margin: .625rem 0; }
+      .yj-tempo { flex: 1; padding: .625rem; border-radius: 999px; font-weight: 800; font-size: .9375rem;
+        background: rgba(255,255,255,.1); color: #fde68a; border: 1px solid rgba(252,211,77,.4); cursor: pointer; }
+      .yj-tempo.sel { background: #fbbf24; color: #0f172a; border-color: #fbbf24; }
+      .yj-btn-amarelo { width: 100%; padding: .875rem; border-radius: 999px; border: 0;
+        background: #fbbf24; color: #0f172a; font-weight: 800; font-size: 1rem; cursor: pointer; }
+      .yj-voz { background: #fff; border: 1px solid #e2e8f0; display: flex; align-items: center; gap: .75rem; }
+      .yj-voz .yj-kicker { font-size: .75rem; }
+      .yj-voz p { margin: .25rem 0 0; font-weight: 800; font-size: 1.125rem; line-height: 1.35; color: #16283f; }
+      .yj-voz button { flex-shrink: 0; padding: .625rem 1rem; border-radius: 999px; border: 0;
+        background: #eff6ff; color: #1d4ed8; font-weight: 800; font-size: .9375rem; cursor: pointer; }
+      .yj-dots { display: grid; grid-template-columns: repeat(7, 1fr); gap: .25rem; margin: 1rem 0; text-align: center; }
+      .yj-dot { width: 2.25rem; height: 2.25rem; margin: 0 auto; border-radius: 999px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: .75rem; font-weight: 800; background: #e2e8f0; color: #64748b; }
+      .yj-dot.feito { background: #f97316; color: #fff; }
+      .yj-cumpri { width: 100%; padding: .875rem; border-radius: 999px; border: 0;
+        background: #f97316; color: #fff; font-weight: 800; font-size: 1rem; cursor: pointer; }
+      .yj-status-badge { display: inline-block; margin-left: .5rem; padding: .125rem .625rem;
+        border-radius: 999px; font-size: .75rem; font-weight: 800; background: #fef3c7; color: #92400e;
+        vertical-align: middle; }
+      .yj-status-badge.ok { background: #dcfce7; color: #166534; }
+      .yj-respostas { margin-top: 1rem; padding-top: .75rem; border-top: 1px solid #f1f5f9; }
+      .yj-respostas h4 { margin: 0 0 .5rem; font-size: 1rem; color: #102a4d; }
+      .yj-respostas p { margin: 0; font-size: .875rem; color: #64748b; }
+      .youth-page .diario-jovem { border-radius: 1.75rem; padding: 1.25rem;
+        background: linear-gradient(135deg, #4a148c, #9c1a6d, #e65100); }
+      .youth-page .diario-jovem h3 { font-family: Georgia, Cambria, serif; font-size: 2rem; }
+      .youth-page .diario-sub { font-size: 1rem; line-height: 1.55; }
+      .youth-page .maratona { border-radius: 1.75rem; }
+      .youth-page .band { border-radius: 1.75rem; }
+      body.juventude-lock main { padding-bottom: 7rem; }
       /* Barra inferior flutuante do Gemini (só na home) */
     </style>
   </head>
@@ -3168,6 +3300,16 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
 
     <nav class="bottom" aria-label="Navegação principal">
       <div class="grid" id="tabbar"></div>
+    </nav>
+
+    <!-- Barra de 5 itens: SÓ dentro da aba Jovem/Juventude (pedido de
+         Ronaldo: fora dela a barra normal continua, sem misturar). -->
+    <nav id="youthTabbar" aria-label="Navegação da Juventude">
+      <button type="button" data-youth-nav="inicio"><span class="yj-ico">🏠</span>Início</button>
+      <button type="button" data-youth-nav="biblia"><span class="yj-ico">📖</span>Bíblia</button>
+      <button type="button" data-youth-nav="juventude" class="is-active" aria-current="page"><span class="yj-flame">🔥</span>Jovens</button>
+      <button type="button" data-youth-nav="midia"><span class="yj-ico">📻</span>Mídia</button>
+      <button type="button" data-youth-nav="mais"><span class="yj-ico">☰</span>Mais</button>
     </nav>
 
     <script>
@@ -4016,6 +4158,71 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
           else b.removeAttribute("aria-current");
         });
       }
+
+      /* Barra de 5 da Juventude: só aparece dentro da aba Jovem.
+         Mídia/Mais abrem folha com rotas reais; sino = agenda/avisos
+         (mesmo destino do sino da home; OneSignal intocado). */
+      function youthSheetClose() {
+        var sh = document.getElementById("youthSheet");
+        if (sh) sh.hidden = true;
+      }
+      function youthSheetOpen(titulo, itens) {
+        var sh = document.getElementById("youthSheet");
+        if (!sh) {
+          sh = el("div"); sh.id = "youthSheet";
+          sh.addEventListener("click", function (e) { if (e.target === sh) youthSheetClose(); });
+          document.body.appendChild(sh);
+        }
+        sh.innerHTML = "";
+        var card = el("div", "yj-sheet-card");
+        card.appendChild(el("h3", null, titulo));
+        itens.forEach(function (item) {
+          var b = el("button", "yj-sheet-item"); b.type = "button";
+          b.appendChild(el("span", null, item[0]));
+          b.appendChild(el("span", null, item[1]));
+          b.addEventListener("click", function () { youthSheetClose(); go(item[2]); });
+          card.appendChild(b);
+        });
+        var fechar = el("button", "yj-sheet-close", "Fechar"); fechar.type = "button";
+        fechar.addEventListener("click", youthSheetClose);
+        card.appendChild(fechar);
+        sh.appendChild(card);
+        sh.hidden = false;
+      }
+      function paintYouthChrome() {
+        var dentro = currentTab === "juventude";
+        document.body.classList.toggle("juventude-lock", dentro);
+        if (!dentro) youthSheetClose();
+        var bar = document.getElementById("youthTabbar");
+        if (bar && !bar.dataset.wired) {
+          bar.dataset.wired = "1";
+          bar.querySelectorAll("[data-youth-nav]").forEach(function (b) {
+            b.addEventListener("click", function () {
+              var destino = b.dataset.youthNav;
+              if (destino === "midia") {
+                youthSheetOpen("Mídia", [["📻", "Rádio", "radio"], ["🎬", "Filmes", "filmes"], ["🎵", "Hinos", "hinos"]]);
+              } else if (destino === "mais") {
+                youthSheetOpen("Mais", [["❤️", "Doar", "doar"], ["🙏", "Oração", "oracoes"], ["📍", "Visitar", "visitar"], ["🔔", "Avisos", "agenda"]]);
+              } else if (destino === "juventude") {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              } else {
+                go(destino);
+              }
+            });
+          });
+        }
+        var inner = document.querySelector("header.site .header-inner");
+        var bell = document.getElementById("youthBellBtn");
+        if (dentro && inner && !bell) {
+          bell = el("button"); bell.type = "button"; bell.id = "youthBellBtn";
+          bell.setAttribute("aria-label", "Avisos: ver a programação e os avisos dos cultos");
+          bell.appendChild(icon("bell", 22));
+          bell.addEventListener("click", function () { go("agenda"); });
+          inner.appendChild(bell);
+        } else if (!dentro && bell) {
+          bell.remove();
+        }
+      }
       /* Histórico interno do app para a setinha de voltar: cada vez que
          a pessoa sai de uma página para outra, a página de onde ela saiu
          (com a posição da rolagem) entra na pilha. Tocar na setinha
@@ -4026,7 +4233,7 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
       var backRow = document.getElementById("backRow");
       var backFab = document.getElementById("backFab");
       function paintBackBtn() {
-        var show = currentTab !== "inicio" && currentTab !== "radio";
+        var show = currentTab !== "inicio" && currentTab !== "radio" && currentTab !== "juventude";
         backRow.hidden = !show;
         document.body.classList.toggle("has-back", show);
       }
@@ -4079,7 +4286,7 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         paintBackBtn();
         render();
       }
-      function render() { document.body.classList.toggle("radio-lock", currentTab==="radio"); document.body.classList.toggle("filmes-lock", currentTab==="filmes"); document.body.classList.toggle("home-lock", currentTab==="inicio");
+      function render() { paintYouthChrome(); document.body.classList.toggle("radio-lock", currentTab==="radio"); document.body.classList.toggle("filmes-lock", currentTab==="filmes"); document.body.classList.toggle("home-lock", currentTab==="inicio");
         stopCountdown();
         app.innerHTML = "";
         if (currentTab === "inicio") renderHome();
@@ -7347,9 +7554,9 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
             (idx !== hojeIdx ? '<button type="button" class="diario-hoje">Hoje</button>' : '') +
             '<button type="button" class="diario-amanha">Amanhã →</button></div>';
         }
-        sec.innerHTML = '<span class="diario-tag">📓 DEVOCIONAL JOVEM · 3-4 MIN</span>' +
+        sec.innerHTML = '<span class="diario-tag">📖 DEVOCIONAL JOVEM · 3–4 MIN</span>' +
           '<h3>Diário em Chamas</h3>' +
-          '<p class="diario-sub">Uma leitura curtinha por dia, sobre o que tu realmente vives: sentimentos, amizade, família, escolhas.</p>' +
+          '<p class="diario-sub">Uma leitura curtinha por dia, sobre o que tu realmente vives: sentimentos, amizade, família e escolhas.</p>' +
           '<div class="diario-temas"><span>💭 Sentimentos</span><span>❤️ Paixão</span><span>🏠 Briga em casa</span><span>🪞 Aceitação</span><span>🧭 Escolhas</span></div>' +
           '<button type="button" class="diario-abrir">Ler o de hoje →</button>' +
           '<div class="diario-pagina" style="display:none;margin-top:1rem"></div>';
@@ -7569,15 +7776,150 @@ function buildMaratona(root){
       }
 
 function renderJuventude() {
-        var root = el("div", "tab-panel gap-lg");
+        var root = el("div", "tab-panel youth-page");
 
-        var head = el("div");
-        head.appendChild(el("p", "gold-kicker", "Espaço da juventude"));
-        var title = sectionTitle("Juventude");
-        title.style.fontSize = "1.75rem";
-        title.style.marginTop = "0.25rem";
-        head.appendChild(title);
-        root.appendChild(head);
+        /* Nova aba Juventude (prévia aprovada por Ronaldo em
+           31/12/2026): topo fixo ao rolar + 4 pílulas. Os blocos
+           reais existentes foram reorganizados nos painéis, sem
+           apagar lógica: enquete, pergunta anônima, Diário,
+           Maratona, Quiz e confirmação de sábado continuam os
+           mesmos, ligados aos mesmos Workers. */
+        var sticky = el("div", "yj-sticky");
+        sticky.appendChild(el("p", "yj-kicker", "Espaço da Juventude"));
+        var titleRow = el("div", "yj-title-row");
+        titleRow.appendChild(el("h2", "yj-title", "Juventude"));
+        var streakBadge = el("span", "yj-streak", "🔥 0 dias");
+        titleRow.appendChild(streakBadge);
+        sticky.appendChild(titleRow);
+        var pillsBox = el("div", "yj-pills");
+        pillsBox.setAttribute("role", "tablist");
+        pillsBox.setAttribute("aria-label", "Seções da Juventude");
+        sticky.appendChild(pillsBox);
+        root.appendChild(sticky);
+
+        var hojePanel = el("div", "yj-panel");
+        var desafiosPanel = el("div", "yj-panel");
+        var participarPanel = el("div", "yj-panel");
+        var encontrosPanel = el("div", "yj-panel");
+        var youthPanels = { hoje: hojePanel, desafios: desafiosPanel,
+          participar: participarPanel, encontros: encontrosPanel };
+        var youthPills = {};
+        [["hoje", "Hoje"], ["desafios", "Desafios"],
+         ["participar", "Participar"], ["encontros", "Encontros"]].forEach(function (item) {
+          var b = el("button", "yj-pill", item[1]); b.type = "button";
+          b.setAttribute("role", "tab");
+          b.addEventListener("click", function () { abrirPill(item[0]); });
+          youthPills[item[0]] = b;
+          pillsBox.appendChild(b);
+        });
+        function abrirPill(nome) {
+          Object.keys(youthPanels).forEach(function (k) {
+            youthPanels[k].hidden = k !== nome;
+            youthPills[k].classList.toggle("is-active", k === nome);
+            youthPills[k].setAttribute("aria-selected", k === nome ? "true" : "false");
+          });
+          window.scrollTo({ top: 0 });
+        }
+        root.appendChild(hojePanel);
+        root.appendChild(desafiosPanel);
+        root.appendChild(participarPanel);
+        root.appendChild(encontrosPanel);
+        abrirPill("hoje");
+
+        /* Desafio da semana: dias cumpridos guardados no aparelho. */
+        var DESAFIO_KEY = "oliveira-juventude-desafio-dias";
+        function desafioHojeISO() {
+          var d = new Date();
+          return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") +
+            "-" + String(d.getDate()).padStart(2, "0");
+        }
+        function desafioDias() {
+          try { return JSON.parse(window.localStorage.getItem(DESAFIO_KEY) || "[]"); }
+          catch (e) { return []; }
+        }
+        function desafioStreak(dias) {
+          var set = {};
+          dias.forEach(function (d) { set[d] = true; });
+          var n = 0;
+          var d = new Date();
+          function iso(dt) {
+            return dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") +
+              "-" + String(dt.getDate()).padStart(2, "0");
+          }
+          if (!set[iso(d)]) d.setDate(d.getDate() - 1);
+          while (set[iso(d)]) { n++; d.setDate(d.getDate() - 1); }
+          return n;
+        }
+        function paintStreakBadge() {
+          var n = desafioStreak(desafioDias());
+          streakBadge.textContent = "🔥 " + n + (n === 1 ? " dia" : " dias");
+        }
+        paintStreakBadge();
+
+        /* Card rápido da Maratona (Hoje): escolhe o tempo e começa
+           na Maratona real, que fica inteira na pílula Desafios. */
+        function buildMaratonaRapida() {
+          var sec = el("section", "yj-card yj-maratona-rapida");
+          sec.setAttribute("aria-label", "Maratona da Bíblia");
+          var top = el("div", "yj-maratona-top");
+          top.appendChild(el("span", "yj-tag", "🔥 Maratona da Bíblia"));
+          var trilhasBtn = el("button", "yj-link", "Ver trilhas →"); trilhasBtn.type = "button";
+          trilhasBtn.addEventListener("click", function () {
+            abrirPill("desafios");
+            var alvo = desafiosPanel.querySelector(".maratona");
+            if (alvo) alvo.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+          top.appendChild(trilhasBtn);
+          sec.appendChild(top);
+          var intro = el("p");
+          intro.appendChild(document.createTextNode("Comece hoje, sem culpa. Primeiro capítulo: "));
+          intro.appendChild(el("strong", null, "João 1"));
+          intro.appendChild(document.createTextNode("."));
+          sec.appendChild(intro);
+          sec.appendChild(el("div", "yj-tempo-label", "Quanto tempo hoje?"));
+          var estado = maratonaEstado();
+          var mins = estado.mins || 5;
+          var tempos = el("div", "yj-tempos");
+          var startBtn = el("button", "yj-btn-amarelo", "▶ Começar — " + mins + " min");
+          startBtn.type = "button";
+          [5, 10, 25].forEach(function (m) {
+            var b = el("button", "yj-tempo" + (mins === m ? " sel" : ""), m + " min");
+            b.type = "button";
+            b.addEventListener("click", function () {
+              mins = m;
+              tempos.querySelectorAll(".yj-tempo").forEach(function (x, i) {
+                x.classList.toggle("sel", [5, 10, 25][i] === m);
+              });
+              startBtn.textContent = "▶ Começar — " + m + " min";
+              var e2 = maratonaEstado(); e2.mins = m; maratonaSalvar(e2);
+            });
+            tempos.appendChild(b);
+          });
+          sec.appendChild(tempos);
+          startBtn.addEventListener("click", function () {
+            var e2 = maratonaEstado(); e2.mins = mins; maratonaSalvar(e2);
+            abrirPill("desafios");
+            var maratona = desafiosPanel.querySelector(".maratona");
+            if (maratona && maratona._pintar) maratona._pintar();
+            var comecar = maratona ? maratona.querySelector(".comecar") : null;
+            if (comecar) comecar.click();
+          });
+          sec.appendChild(startBtn);
+          return sec;
+        }
+
+        /* Card "Sua voz conta" (Hoje) -> pílula Participar. */
+        function buildSuaVoz() {
+          var sec = el("section", "yj-card yj-voz");
+          var tx = el("div");
+          tx.appendChild(el("div", "yj-kicker", "Sua voz conta"));
+          tx.appendChild(el("p", null, "Vote no próximo devocional ou mande uma dúvida anônima"));
+          sec.appendChild(tx);
+          var b = el("button", null, "Participar →"); b.type = "button";
+          b.addEventListener("click", function () { abrirPill("participar"); });
+          sec.appendChild(b);
+          return sec;
+        }
 
         // Topo: proposta da mocidade 2027 — lema e identidade ainda em
         // proposta, apresentados como tema, não como decisão oficial
@@ -7602,9 +7944,7 @@ function renderJuventude() {
           "“Eu vos escrevi, jovens, porque sois fortes, e a palavra de Deus está em vós, e já vencestes o maligno.”");
         verse.appendChild(el("span", "ref", "1 João 2:14"));
         hero.appendChild(verse);
-        root.appendChild(hero);
-        buildMaratona(root);
-        buildDiarioJovem(root);
+        // hero (Proposta 2027) entra na pílula Encontros, mais abaixo.
 
         // Contagem regressiva pro Culto de Mocidade (sábado, 19h30 às
         // 21h) com o botão "Vou sábado": a confirmação é contada no
@@ -7630,7 +7970,7 @@ function renderJuventude() {
         var youthPending = !!(youthExc && youthExc.type === "a-confirmar");
         var youthCancelled = !!(youthExc && youthExc.type === "cancelado");
 
-        var cdSec = el("section", "countdown youth-countdown");
+        var cdSec = el("section", "countdown youth-countdown yj-culto");
         cdSec.setAttribute("aria-label", youthPending
           ? "Culto de Mocidade de sábado a confirmar"
           : youthCancelled
@@ -7682,7 +8022,7 @@ function renderJuventude() {
           vouBtn.appendChild(document.createTextNode(
             youthPending ? "Aguardando confirmação" :
             youthCancelled ? "Sem culto neste sábado" :
-            vouSending ? "Confirmando…" : (vouConfirmed ? "Você vai sábado" : "Vou sábado")));
+            vouSending ? "Confirmando…" : (vouConfirmed ? "Você vai sábado" : "Eu vou neste sábado!")));
           vouBtn.classList.toggle("is-confirmed", vouConfirmed && !youthPending && !youthCancelled);
           vouBtn.disabled = vouConfirmed || vouSending || youthPending || youthCancelled;
           vouBtn.setAttribute("aria-pressed", vouConfirmed ? "true" : "false");
@@ -7696,7 +8036,7 @@ function renderJuventude() {
           if (youthPending) {
             vouCountEl.textContent = vouConfirmed
               ? "Você já tinha confirmado — assim que o pastor confirmar o culto, tua presença continua valendo."
-              : "Assim que o pastor confirmar, a confirmação de presença abre aqui.";
+              : "Assim que o pastor confirmar, o botão \"Eu vou!\" abre aqui.";
           } else if (youthCancelled) {
             vouCountEl.textContent = "Te esperamos no próximo Culto de Mocidade.";
           } else if (vouCount === null) {
@@ -7750,7 +8090,10 @@ function renderJuventude() {
         cdSec.appendChild(vouBtn);
         cdSec.appendChild(vouCountEl);
         cdSec.appendChild(vouStatus);
-        root.appendChild(cdSec);
+        hojePanel.appendChild(cdSec);
+        buildDiarioJovem(hojePanel);
+        hojePanel.appendChild(buildMaratonaRapida());
+        hojePanel.appendChild(buildSuaVoz());
 
         // Busca o contador público ao abrir: quantos já confirmaram
         // aparece pra qualquer visitante, mesmo antes de confirmar.
@@ -7797,9 +8140,11 @@ function renderJuventude() {
           if (youthPending || youthCancelled) {
             var nextConfirmed = serviceState();
             cdKickerText.textContent = youthPending ? "A confirmar" : "Aviso";
+            var satParts = youthSatKey.split("-");
+            var satShort = Number(satParts[2]) + " de " + MONTHS[Number(satParts[1]) - 1];
             cdWhen.textContent = (youthPending
-              ? "Ainda estamos confirmando com o pastor se haverá Culto de Mocidade neste sábado (" +
-                exceptionDateLabel(youthSatKey) + "). Assim que confirmar, avisamos aqui."
+              ? "Ainda estamos confirmando com o pastor se haverá culto neste sábado (" +
+                satShort + ")."
               : "Neste sábado (" + exceptionDateLabel(youthSatKey) + ") não teremos Culto de Mocidade" +
                 (youthExc.reason ? " — " + youthExc.reason : "") + ".") +
               (nextConfirmed
@@ -7845,17 +8190,52 @@ function renderJuventude() {
         challengeHead.appendChild(challengeIcon);
         challengeHead.appendChild(el("p", "challenge-title", "Poucos, mas em chamas — na prática"));
         challengeCard.appendChild(challengeHead);
-        var weekIndex = Math.floor(Date.now() / (7 * 24 * 60 * 60 * 1000)) % WEEKLY_CHALLENGES.length;
-        challengeCard.appendChild(el("p", "text", WEEKLY_CHALLENGES[weekIndex]));
+        challengeCard.appendChild(el("p", "text",
+          "Troca 15 min de celular por 15 min de Bíblia e oração todo dia."));
+        var dotsBox = el("div", "yj-dots");
+        challengeCard.appendChild(dotsBox);
+        var cumpriBtn = el("button", "yj-cumpri", "🔥 Cumpri hoje!");
+        cumpriBtn.type = "button";
+        challengeCard.appendChild(cumpriBtn);
+        function paintDesafio() {
+          var dias = desafioDias();
+          var feitoHoje = dias.indexOf(desafioHojeISO()) >= 0;
+          paintStreakBadge();
+          var agora = new Date();
+          var segunda = new Date(agora);
+          segunda.setDate(agora.getDate() - ((agora.getDay() + 6) % 7));
+          dotsBox.innerHTML = "";
+          ["S", "T", "Q", "Q", "S", "S", "D"].forEach(function (letra, i) {
+            var d = new Date(segunda);
+            d.setDate(segunda.getDate() + i);
+            var iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") +
+              "-" + String(d.getDate()).padStart(2, "0");
+            var feito = dias.indexOf(iso) >= 0;
+            dotsBox.appendChild(el("span", "yj-dot" + (feito ? " feito" : ""), feito ? "✓" : letra));
+          });
+          cumpriBtn.textContent = feitoHoje ? "✅ Feito hoje!" : "🔥 Cumpri hoje!";
+          cumpriBtn.setAttribute("aria-pressed", feitoHoje ? "true" : "false");
+        }
+        cumpriBtn.addEventListener("click", function () {
+          var dias = desafioDias();
+          var hoje = desafioHojeISO();
+          if (dias.indexOf(hoje) >= 0) dias = dias.filter(function (d) { return d !== hoje; });
+          else dias.push(hoje);
+          try { window.localStorage.setItem(DESAFIO_KEY, JSON.stringify(dias)); } catch (e) {}
+          paintDesafio();
+        });
+        paintDesafio();
         challengeSec.appendChild(challengeCard);
-        root.appendChild(challengeSec);
+        desafiosPanel.appendChild(challengeSec);
 
         // Quiz bíblico em destaque, logo depois do desafio: 10
         // perguntas por categoria, com a referência de cada resposta.
         var quizSec = el("section", "band band-white quiz-jovem"); quizSec.setAttribute("aria-label", "Quiz bíblico");
         quizSec.appendChild(sectionTitle("Desafio pra você"));
         quizSec.appendChild(buildQuizCta());
-        root.appendChild(quizSec);
+        desafiosPanel.appendChild(quizSec);
+        // Maratona real inteira (trilhas, cronômetro, leitura) aqui.
+        buildMaratona(desafiosPanel);
 
         // Projeto "Um traz um": cada jovem ora por um nome e convida.
         var bringSec = el("section", "band band-soft"); bringSec.setAttribute("aria-label", "Projeto Um traz um");
@@ -7880,7 +8260,7 @@ function renderJuventude() {
         });
         bringCard.appendChild(bringSteps);
         bringSec.appendChild(bringCard);
-        root.appendChild(bringSec);
+        encontrosPanel.appendChild(bringSec);
 
         // Enquete do devocional — o tema mais votado vira o assunto do
         // devocional da próxima semana, com porcentagens reais.
@@ -8047,7 +8427,7 @@ function renderJuventude() {
           "Um voto por aparelho. As porcentagens ficam visíveis aqui pra todo visitante."));
         paintQuestion();
         qSec.appendChild(qCard);
-        root.appendChild(qSec);
+        participarPanel.appendChild(qSec);
 
         // Busca o resultado público ao abrir a página: as porcentagens
         // aparecem para qualquer visitante, mesmo antes de votar.
@@ -8070,11 +8450,12 @@ function renderJuventude() {
         // "pergunta-presbitero") e NÃO é listada aqui na página —
         // quem lê é só o presbítero.
         var askSec = el("section", "band band-white"); askSec.setAttribute("aria-label", "Pergunta ao presbítero");
-        askSec.appendChild(sectionTitle("Pergunta ao presbítero"));
+        askSec.appendChild(sectionTitle("Pergunta ao presbítero (anônima)"));
         var askCard = el("div", "card youth-ask");
         askCard.appendChild(el("p", "intro",
           "Tem uma dúvida de fé, da Bíblia ou da vida que você não tem coragem de perguntar em voz alta? " +
-          "Escreve aqui: é anônimo, sem nome, e a pergunta não aparece nesta página."));
+          "Escreve aqui: é anônimo, sem nome, e a pergunta não aparece nesta página. " +
+          "As respostas saem toda sexta aqui embaixo e no culto de sábado."));
         var askForm = el("form", "comment-form");
         var askLabel = el("label", "comment-label", "Sua pergunta (anônima)");
         var askInput = el("textarea", "comment-input comment-textarea");
@@ -8091,8 +8472,12 @@ function renderJuventude() {
         askStatus.setAttribute("aria-live", "polite");
         askForm.appendChild(askStatus);
         askCard.appendChild(askForm);
+        var respostasBox = el("div", "yj-respostas");
+        respostasBox.appendChild(el("h4", null, "Últimas respostas (anônimas)"));
+        respostasBox.appendChild(el("p", null, "As respostas aparecem aqui toda sexta."));
+        askCard.appendChild(respostasBox);
         askSec.appendChild(askCard);
-        root.appendChild(askSec);
+        participarPanel.appendChild(askSec);
 
         askForm.addEventListener("submit", function (e) {
           e.preventDefault();
@@ -8113,7 +8498,7 @@ function renderJuventude() {
             return res.json().catch(function () { return {}; });
           }).then(function () {
             askInput.value = "";
-            askStatus.textContent = "Pergunta enviada! Obrigado pela confiança — o presbítero vai ler. Se quiser, pode enviar outra.";
+            askStatus.textContent = "Pergunta recebida anonimamente. A resposta sai na sexta-feira aqui e no culto de sábado.";
           }).catch(function () {
             askStatus.textContent = "Não deu pra enviar agora. Confere a internet e tenta de novo — tua pergunta continua escrita aí.";
           }).then(function () {
@@ -8129,21 +8514,26 @@ function renderJuventude() {
         var whenIcon = el("span", "when-icon"); whenIcon.appendChild(icon("users", 22));
         when.appendChild(whenIcon);
         var whenText = el("div"); whenText.style.minWidth = "0";
-        whenText.appendChild(el("p", "when-title", "Sábado, às 19h30"));
+        var whenTitle = el("p", "when-title", "Sábado, às 19h30");
+        var encBadge = el("span", "yj-status-badge" + (!youthPending && !youthCancelled ? " ok" : ""),
+          youthPending ? "A confirmar" : youthCancelled ? "Sem culto" : "Confirmado");
+        whenTitle.appendChild(encBadge);
+        whenText.appendChild(whenTitle);
         whenText.appendChild(el("p", "when-sub", "Culto de Mocidade na Congregação Oliveira Verdadeira"));
         when.appendChild(whenText);
         meetCard.appendChild(when);
         meetCard.appendChild(el("p", "text",
-          CHURCH_STREET + ", " + CHURCH_CITY + ". Chega uns minutinhos antes pra se acomodar — e não precisa conhecer ninguém pra entrar."));
+          "Rua Rio Branco, esq. Rua 31 de Março, Centro — Amarante do Maranhão, MA. " +
+          "Chega uns minutinhos antes pra se acomodar — e não precisa conhecer ninguém pra entrar."));
         var directions = el("a", "directions-btn");
         directions.href = DIRECTIONS_URL; directions.target = "_blank"; directions.rel = "noreferrer";
         directions.appendChild(icon("navigation", 20));
         directions.appendChild(document.createTextNode("Como chegar"));
         meetCard.appendChild(directions);
         meetSec.appendChild(meetCard);
-        root.appendChild(meetSec);
+        encontrosPanel.appendChild(meetSec);
 
-        root.appendChild(hero);
+        encontrosPanel.appendChild(hero);
 
         // Compartilhar o convite da Juventude
         var youthShareBand = el("section", "band band-soft");
@@ -8152,30 +8542,12 @@ function renderJuventude() {
           "Manda o convite pelo WhatsApp ou compartilha no Instagram e em outros aplicativos do celular.",
           { url: YOUTH_SHARE_URL, title: YOUTH_SHARE_TITLE, text: YOUTH_SHARE_TEXT }
         ));
-        root.appendChild(youthShareBand);
+        encontrosPanel.appendChild(youthShareBand);
 
-        // Estrutura pronta para o que vem depois, sem datas nem temas
-        // inventados: cada item entra aqui quando estiver definido.
-        var soonSec = el("section", "band band-white"); soonSec.setAttribute("aria-label", "Em breve na Juventude");
-        soonSec.appendChild(sectionTitle("Vem mais por aí"));
-        var soonCard = el("div", "card tips-flat");
-        var soon = el("ul", "youth-soon");
-        [
-          ["flame", "Próximos temas", "Os temas dos próximos encontros vão aparecer aqui."],
-          ["listChecks", "Meus planos de leitura", "Evangelhos + Atos, Epístolas e outros planos com ranking, na aba Meus planos aqui embaixo."],
-          ["calendar", "Notícias da juventude", "Avisos e novidades da juventude, sem você precisar caçar."],
-        ].forEach(function (item) {
-          var li = el("li");
-          var ic = el("span", "soon-icon"); ic.appendChild(icon(item[0], 19));
-          li.appendChild(ic);
-          var tx = el("span");
-          tx.appendChild(el("span", "soon-title", item[1]));
-          tx.appendChild(el("span", "soon-text", item[2]));
-          li.appendChild(tx);
-          soon.appendChild(li);
-        });
-        soonCard.appendChild(soon);
-        soonSec.appendChild(soonCard);
+        // Bloco de promessas futuras removido (prévia aprovada): sem promessa
+        // vazia. Ficam os atalhos reais de oração e visita.
+        var soonSec = el("section", "band band-white");
+        soonSec.setAttribute("aria-label", "Pedir oração e visitar");
         var links = el("div", "visit-links mt");
         var prayerBtn = pillBtn("Pedir oração", "handHeart");
         prayerBtn.addEventListener("click", function () { go("oracoes"); });
@@ -8184,7 +8556,7 @@ function renderJuventude() {
         visitBtn.addEventListener("click", function () { go("visitar"); });
         links.appendChild(visitBtn);
         soonSec.appendChild(links);
-        root.appendChild(soonSec);
+        encontrosPanel.appendChild(soonSec);
 
         app.appendChild(root);
       }
