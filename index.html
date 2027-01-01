@@ -2884,6 +2884,18 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
       body.menu-escondido nav.bottom, body.menu-escondido #youthTabbar { transform: translateY(115%); }
       main#app { padding-bottom: 6.5rem; }
       body.shorts-lock main#app { padding-bottom: 0; }
+      /* Página Destaques (Ver tudo, 01/01/2027): grade com tudo do app */
+      .destaques-wrap{padding:1rem 1rem 2rem;max-width:42rem;margin:0 auto}
+      .destaques-wrap h2{margin:.2rem 0 .3rem;font-size:1.6rem;color:#0F172A}
+      .destaques-wrap p{margin:0 0 1.1rem;color:#475569}
+      .destaques-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+      .destaque-card{border:0;border-radius:18px;overflow:hidden;background:#0B2A6B;color:#fff;text-align:left;padding:0;cursor:pointer;box-shadow:0 8px 20px rgba(11,42,107,.18)}
+      .destaque-card img{width:100%;height:110px;object-fit:cover;display:block;background:#0B2A6B}
+      .destaque-card .dc-txt{display:block;padding:.7rem .8rem .85rem}
+      .destaque-card b{display:block;font-size:1rem;line-height:1.2}
+      .destaque-card small{display:block;opacity:.85;margin-top:.15rem;font-size:.82rem}
+      .destaque-card.dc-shorts{background:linear-gradient(150deg,#e62117,#7f1d1d)}
+      .destaque-card .dc-emoji{display:flex;height:110px;align-items:center;justify-content:center;font-size:3rem}
       nav.bottom .grid { margin: 0 auto; display: grid; width: 100%; max-width: 42rem; grid-template-columns: repeat(7, 1fr); }
       nav.bottom button {
         position: relative;
@@ -4260,7 +4272,7 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
           // plano de leitura (#leitura) é a aba "Meus planos" da barra.
           var active = b.dataset.tab === currentTab ||
             (currentTab === "estudo" && b.dataset.tab === "estudos") ||
-            ((currentTab === "visitar" || currentTab === "quiz" || currentTab === "instalar" || currentTab === "devocional" || currentTab === "criancas") && b.dataset.tab === "inicio");
+            ((currentTab === "visitar" || currentTab === "quiz" || currentTab === "instalar" || currentTab === "devocional" || currentTab === "criancas" || currentTab === "destaques") && b.dataset.tab === "inicio");
           if (active) b.setAttribute("aria-current", "page");
           else b.removeAttribute("aria-current");
         });
@@ -4432,10 +4444,49 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         else if (currentTab === "doar") renderDoar();
         else if (currentTab === "filmes") renderFilmes();
         else if (currentTab === "criancas") renderCriancas();
+        else if (currentTab === "destaques") renderDestaques();
       }
 
 
       
+      function renderDestaques(){
+        /* "Ver tudo" da fileira Em destaque: página com tudo que o app
+           tem de melhor, pra pessoa ver de uma vez e escolher
+           (correção pedida por Ronaldo, 01/01/2027 — antes caía no Play). */
+        var wrap=el("div","destaques-wrap");
+        wrap.appendChild(el("h2",null,"Em destaque"));
+        wrap.appendChild(el("p",null,"Tudo que tem no app, num lugar só. Toque e entre."));
+        var grid=el("div","destaques-grid");
+        [
+          {route:"filmes",img:"banner-filmes.jpg",ttl:"Oliveira Play",sub:"Filmes cristãos grátis"},
+          {route:"radio",img:"banner-radio.jpg",ttl:"Rádio Amarante Gospel",sub:"Louvor e avivamento"},
+          {route:"shorts",emoji:"🔥",ttl:"Shorts Gospel",sub:"Vídeos curtos de pregação",cls:"dc-shorts"},
+          {route:"juventude",img:"banner-juventude.jpg",ttl:"Juventude",sub:"Mocidade • sábado 19h30"},
+          {route:"devocional",img:"banner-devocional.jpg",ttl:"Café com a Palavra",sub:"Devocional de hoje, às 6h"},
+          {route:"estudos",img:"banner-joao-jonas.jpg",ttl:"Estudos",sub:"João Jonas e mais"},
+          {route:"leitura",img:"icone-planos.png",ttl:"Planos de leitura",sub:"Leia a Bíblia com ranking"},
+          {route:"biblia",img:"icone-biblia.png",ttl:"Bíblia",sub:"ACF, funciona offline"},
+          {route:"hinos",img:"icone-hinos.png",ttl:"Hinos",sub:"Harpa Cristã completa"},
+          {route:"criancas",img:"icone-kids.png",ttl:"Kids",sub:"Histórias para as crianças"},
+          {route:"quiz",img:"icone-quiz.png",ttl:"Quiz Bíblico",sub:"Teste seus conhecimentos"},
+          {route:"palavra",img:"icone-palavra.png",ttl:"Palavra",sub:"Mensagens para o coração"},
+          {route:"visitar",img:"banner-visitar.jpg",ttl:"Quero visitar",sub:"Venha como está"},
+          {route:"doar",img:"icone-doar.png",ttl:"Apoie o app",sub:"Ajude a manter no ar"}
+        ].forEach(function(d){
+          var card=el("button","destaque-card"+(d.cls?" "+d.cls:"")); card.type="button";
+          card.setAttribute("aria-label",d.ttl+" — "+d.sub);
+          if(d.img){var im=document.createElement("img");im.src=d.img;im.alt="";im.loading="lazy";card.appendChild(im);}
+          else card.appendChild(el("span","dc-emoji",d.emoji));
+          var txt=el("span","dc-txt");
+          txt.appendChild(el("b",null,d.ttl));
+          txt.appendChild(el("small",null,d.sub));
+          card.appendChild(txt);
+          card.addEventListener("click",function(){go(d.route);});
+          grid.appendChild(card);
+        });
+        wrap.appendChild(grid);
+        app.appendChild(wrap);
+      }
       function renderShorts(){
         var VIDEOS=[
  {id:"KTG_yD40vt8",t:"Eu falava difícil 😂",s:"Pr. Osiel Gomes"},
@@ -6263,7 +6314,7 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         /* 4) Destaques — carrossel espiando o próximo */
         var destSec = el("section", "home2-sec");
         destSec.setAttribute("aria-label", "Destaques");
-        destSec.appendChild(secHead("Em destaque", "Ver tudo ›", function () { go("filmes"); }));
+        destSec.appendChild(secHead("Em destaque", "Ver tudo ›", function () { go("destaques"); }));
         var rail = el("div", "home2-rail");
         var railTrack = el("div", "home2-rail-track");
         rail.appendChild(railTrack);
@@ -11076,7 +11127,7 @@ function renderJuventude() {
       // Links antigos do blog de notícias caem nos Estudos.
       if (startHash === "noticias") startHash = "estudos";
       if (startHash === "noticia") startHash = "estudo";
-      if (startHash === "visitar" || startHash === "juventude" || startHash === "quiz" || startHash === "instalar" || startHash === "devocional" || startHash === "criancas" || startHash === "estudo" || TABS.some(function (t) { return t.id === startHash; })) currentTab = startHash;
+      if (startHash === "visitar" || startHash === "juventude" || startHash === "quiz" || startHash === "instalar" || startHash === "devocional" || startHash === "criancas" || startHash === "destaques" || startHash === "estudo" || TABS.some(function (t) { return t.id === startHash; })) currentTab = startHash;
       paintTabbar();
       paintBackBtn();
       render();
