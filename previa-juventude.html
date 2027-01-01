@@ -14,128 +14,160 @@
     .grad-maratona { background: linear-gradient(135deg, #0b1d45, #1d3580, #3d2c8d); }
     .grad-quiz { background: linear-gradient(135deg, #312e81, #6d28d9, #b45309); }
     .grad-proposta { background: linear-gradient(145deg, #0a1f44, #17366f, #0f2547); }
-    .bar { display:inline-block; width:4px; height:18px; border-radius:99px; background:var(--royal); margin-right:8px; vertical-align:middle; }
+    .bar { display:inline-block; width:5px; height:34px; border-radius:99px; background:var(--royal); margin-right:10px; vertical-align:middle; }
+    .tab-btn { padding:12px 4px; border-radius:999px; font-size:15px; font-weight:700; }
+    .tab-ativa { background:#1d4ed8; color:#fff; }
+    .tab-inativa { background:#fff; color:#334155; border:1px solid #e2e8f0; }
   </style>
 </head>
-<body class="pb-24">
+<body class="pb-28">
   <!-- Faixa de prévia -->
   <div class="bg-amber-400 text-slate-900 text-center text-[11px] font-bold px-3 py-1.5">PRÉVIA para aprovação — ainda não está no app oficial</div>
 
-  <!-- Cabeçalho fixo com sino em português (não abre popup automático) -->
-  <header class="bg-[#1d4ed8] text-white px-4 py-3 flex items-center justify-between sticky top-0 z-20">
-    <div>
-      <div class="text-[10px] uppercase tracking-widest text-blue-100">Congregação</div>
-      <div class="serif font-bold text-base leading-tight">Oliveira Verdadeira</div>
-    </div>
-    <button id="bellBtn" class="px-3 py-1.5 rounded-full bg-white/15 text-xs font-semibold">🔔 Avisos</button>
-  </header>
+  <!-- TOPO FIXO: cabeçalho + título + pílulas ficam parados; só o conteúdo rola por baixo -->
+  <div class="sticky top-0 z-20 shadow-sm">
+    <header class="bg-[#1d4ed8] text-white px-4 py-3 flex items-center gap-3">
+      <img src="icon-192.png" alt="Logo da Congregação Oliveira Verdadeira" class="w-12 h-12 rounded-full border-2 border-white/40 object-cover shrink-0" />
+      <div class="flex-1 min-w-0">
+        <div class="text-[11px] uppercase tracking-[0.18em] text-blue-100">Congregação</div>
+        <div class="serif font-bold text-[22px] leading-tight">Oliveira Verdadeira</div>
+        <div class="text-[13px] text-blue-100">Amarante · Maranhão</div>
+      </div>
+      <button id="bellBtn" aria-label="Avisos" class="relative w-11 h-11 rounded-full bg-white/15 flex items-center justify-center text-xl shrink-0">
+        🔔<span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+      </button>
+    </header>
 
-  <!-- Título + 4 pílulas fixas -->
-  <div class="sticky top-[56px] z-10 bg-[#e8eef7]/95 backdrop-blur px-4 pt-3 pb-2.5 border-b border-slate-300/50">
-    <div class="flex items-center justify-between mb-2">
-      <h1 class="serif font-bold text-xl text-[#102a4d] flex items-center"><span class="bar"></span>Juventude</h1>
-      <span id="streakBadge" class="px-2.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold">🔥 0 dias</span>
-    </div>
-    <div class="grid grid-cols-4 gap-1.5">
-      <button data-tab="hoje" class="tab-btn py-2 rounded-full text-xs font-bold bg-blue-700 text-white">Hoje</button>
-      <button data-tab="desafios" class="tab-btn py-2 rounded-full text-xs font-bold bg-white text-slate-700 border">Desafios</button>
-      <button data-tab="participar" class="tab-btn py-2 rounded-full text-xs font-bold bg-white text-slate-700 border">Participar</button>
-      <button data-tab="encontros" class="tab-btn py-2 rounded-full text-xs font-bold bg-white text-slate-700 border">Encontros</button>
+    <div class="bg-[#e8eef7]/95 backdrop-blur px-4 pt-3 pb-3 border-b border-slate-300/50">
+      <div class="text-[12px] font-bold uppercase tracking-[0.18em] text-[#1d4ed8]">Espaço da Juventude</div>
+      <div class="flex items-center justify-between gap-2">
+        <h1 class="serif font-bold text-[34px] leading-tight text-[#102a4d] flex items-center"><span class="bar"></span>Juventude</h1>
+        <span id="streakBadge" class="px-3 py-1.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-sm font-bold shrink-0">🔥 0 dias</span>
+      </div>
+      <div class="grid grid-cols-4 gap-2 mt-2">
+        <button data-tab="hoje" class="tab-btn tab-ativa">Hoje</button>
+        <button data-tab="desafios" class="tab-btn tab-inativa">Desafios</button>
+        <button data-tab="participar" class="tab-btn tab-inativa">Participar</button>
+        <button data-tab="encontros" class="tab-btn tab-inativa">Encontros</button>
+      </div>
     </div>
   </div>
 
-  <main class="max-w-md mx-auto px-4 pt-4 space-y-3.5">
+  <main class="max-w-md mx-auto px-4 pt-4 space-y-4">
     <!-- HOJE -->
-    <section id="tab-hoje" class="tab-panel space-y-3.5">
-      <div class="grad-culto rounded-2xl p-4 text-white shadow">
-        <div class="flex justify-between items-center mb-1">
-          <span id="cultoTag" class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-900 text-[10px] font-bold uppercase">A confirmar</span>
-          <button id="toggleCulto" class="text-[11px] underline text-blue-100">Simular confirmado (só na prévia)</button>
+    <section id="tab-hoje" class="tab-panel space-y-4">
+      <div class="grad-culto rounded-[28px] p-5 text-white shadow">
+        <div class="flex justify-between items-center gap-2">
+          <span id="cultoTag" class="px-3 py-1 rounded-full bg-amber-400 text-slate-900 text-[12px] font-bold uppercase tracking-wide">A confirmar</span>
+          <button id="toggleCulto" class="text-[13px] underline text-blue-100">Simular confirmado</button>
         </div>
-        <h2 id="cultoTitle" class="serif font-bold text-lg">Sábado: Culto de Mocidade — a confirmar</h2>
-        <button id="cultoBtn" class="mt-3 w-full py-2.5 rounded-full bg-amber-400 text-slate-900 font-bold text-xs">🔥 Aguardando confirmação</button>
+        <h2 id="cultoTitle" class="serif font-bold text-[28px] leading-snug mt-3">Sábado: Culto de Mocidade — a confirmar</h2>
+        <p id="cultoTexto" class="text-[16px] leading-relaxed text-white/95 mt-2">Ainda estamos confirmando com o pastor se haverá culto neste sábado (2 de janeiro). Próximo encontro confirmado: Escola Bíblica Dominical, domingo, 3 de janeiro, às 8h.</p>
+        <button id="cultoBtn" class="mt-4 w-full py-3.5 rounded-full bg-amber-400 text-slate-900 font-bold text-[16px]">🔥 Aguardando confirmação</button>
+        <p id="cultoNota" class="text-center text-[14px] text-white/90 mt-3">Assim que o pastor confirmar, o botão "Eu vou!" abre aqui.</p>
       </div>
 
-      <div class="grad-diario rounded-2xl p-4 text-white shadow">
-        <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-900 text-[10px] font-bold uppercase">Devocional jovem · 3–4 min</span>
-        <h2 class="serif font-bold text-xl mt-1.5">Diário em Chamas</h2>
-        <p class="text-xs text-white/90 mt-1">Leitura curtinha sobre sentimentos, amizade, família e escolhas.</p>
-        <button class="mt-3 w-full py-2.5 rounded-full bg-white text-purple-900 font-bold text-xs">Ler o de hoje →</button>
+      <div class="grad-diario rounded-[28px] p-5 text-white shadow">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-400 text-slate-900 text-[12px] font-bold uppercase tracking-wide">📖 Devocional jovem · 3–4 min</span>
+        <h2 class="serif font-bold text-[32px] leading-tight mt-3">Diário em Chamas</h2>
+        <p class="text-[16px] leading-relaxed text-white/95 mt-2">Uma leitura curtinha por dia, sobre o que tu realmente vives: sentimentos, amizade, família e escolhas.</p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <span class="px-3 py-1.5 rounded-full bg-white/15 border border-white/30 text-[14px] font-semibold">💭 Sentimentos</span>
+          <span class="px-3 py-1.5 rounded-full bg-white/15 border border-white/30 text-[14px] font-semibold">❤️ Paixão</span>
+          <span class="px-3 py-1.5 rounded-full bg-white/15 border border-white/30 text-[14px] font-semibold">🏠 Briga em casa</span>
+          <span class="px-3 py-1.5 rounded-full bg-white/15 border border-white/30 text-[14px] font-semibold">🪞 Aceitação</span>
+          <span class="px-3 py-1.5 rounded-full bg-white/15 border border-white/30 text-[14px] font-semibold">🧭 Escolhas</span>
+        </div>
+        <button class="mt-4 w-full py-3.5 rounded-full bg-white text-purple-900 font-bold text-[16px]">Ler o de hoje →</button>
       </div>
 
-      <div class="grad-maratona rounded-2xl p-4 text-white shadow">
-        <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-900 text-[10px] font-bold uppercase">Maratona da Bíblia</span>
-        <p class="text-xs text-blue-100 mt-2">Primeiro capítulo: João 1. Quanto tempo hoje?</p>
+      <div class="grad-maratona rounded-[28px] p-5 text-white shadow">
+        <div class="flex justify-between items-center gap-2">
+          <span class="px-3 py-1 rounded-full bg-amber-400 text-slate-900 text-[12px] font-bold uppercase tracking-wide">🔥 Maratona da Bíblia</span>
+          <button id="verTrilhas" class="text-[14px] font-bold text-amber-300">Ver trilhas →</button>
+        </div>
+        <p class="text-[16px] leading-relaxed text-blue-50 mt-3">Comece hoje, sem culpa. Primeiro capítulo: <strong>João 1</strong>.</p>
+        <div class="text-[12px] font-bold uppercase tracking-[0.14em] text-blue-200 mt-4">Quanto tempo hoje?</div>
         <div class="flex gap-2 my-2.5">
-          <button data-min="5" class="min-btn flex-1 py-1.5 rounded-full bg-amber-400 text-slate-900 font-bold text-xs">5 min</button>
-          <button data-min="10" class="min-btn flex-1 py-1.5 rounded-full bg-white/10 text-amber-200 border border-amber-300/40 font-bold text-xs">10 min</button>
-          <button data-min="25" class="min-btn flex-1 py-1.5 rounded-full bg-white/10 text-amber-200 border border-amber-300/40 font-bold text-xs">25 min</button>
+          <button data-min="5" class="min-btn flex-1 py-2.5 rounded-full bg-amber-400 text-slate-900 font-bold text-[15px]">5 min</button>
+          <button data-min="10" class="min-btn flex-1 py-2.5 rounded-full bg-white/10 text-amber-200 border border-amber-300/40 font-bold text-[15px]">10 min</button>
+          <button data-min="25" class="min-btn flex-1 py-2.5 rounded-full bg-white/10 text-amber-200 border border-amber-300/40 font-bold text-[15px]">25 min</button>
         </div>
-        <button id="startMaratona" class="w-full py-2.5 rounded-full bg-amber-400 text-slate-900 font-bold text-xs">▶ Começar — 5 min</button>
+        <button id="startMaratona" class="w-full py-3.5 rounded-full bg-amber-400 text-slate-900 font-bold text-[16px]">▶ Começar — 5 min</button>
+      </div>
+
+      <div class="bg-white rounded-[28px] p-5 border border-slate-200 shadow-sm flex items-center gap-3">
+        <div class="flex-1">
+          <div class="text-[12px] font-bold uppercase tracking-[0.14em] text-[#1d4ed8]">Sua voz conta</div>
+          <p class="font-bold text-[18px] leading-snug mt-1">Vote no próximo devocional ou mande uma dúvida anônima</p>
+        </div>
+        <button id="irParticipar" class="shrink-0 px-4 py-2.5 rounded-full bg-blue-50 text-[#1d4ed8] font-bold text-[15px]">Participar →</button>
       </div>
     </section>
 
     <!-- DESAFIOS -->
-    <section id="tab-desafios" class="tab-panel hidden space-y-3.5">
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-        <h2 class="font-bold text-sm flex items-center"><span class="bar"></span>Desafio da semana</h2>
-        <p class="text-xs text-slate-600 mt-1.5">Troca 15 min de celular por 15 min de Bíblia e oração todo dia.</p>
-        <div id="weekDots" class="grid grid-cols-7 gap-1 my-3 text-center"></div>
-        <button id="checkBtn" class="w-full py-2.5 rounded-full bg-orange-500 text-white font-bold text-xs">🔥 Cumpri hoje!</button>
+    <section id="tab-desafios" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-[28px] p-5 border border-slate-200 shadow-sm">
+        <h2 class="font-bold text-[18px] flex items-center"><span class="bar" style="height:22px"></span>Desafio da semana</h2>
+        <p class="text-[15px] text-slate-600 mt-2">Troca 15 min de celular por 15 min de Bíblia e oração todo dia.</p>
+        <div id="weekDots" class="grid grid-cols-7 gap-1 my-4 text-center"></div>
+        <button id="checkBtn" class="w-full py-3.5 rounded-full bg-orange-500 text-white font-bold text-[16px]">🔥 Cumpri hoje!</button>
       </div>
-      <div class="grad-quiz rounded-2xl p-4 text-white shadow">
-        <div class="font-bold text-sm">Quiz bíblico</div>
-        <p class="text-xs text-white/85 mt-1">Abraão, Apocalipse, Arca de Noé, Rute e mais.</p>
-        <button class="mt-3 px-4 py-2 rounded-full bg-amber-400 text-slate-900 font-bold text-xs">Jogar agora</button>
+      <div class="grad-quiz rounded-[28px] p-5 text-white shadow">
+        <div class="font-bold text-[20px]">Quiz bíblico</div>
+        <p class="text-[15px] text-white/85 mt-1">Abraão, Apocalipse, Arca de Noé, Rute e mais.</p>
+        <button class="mt-3 px-5 py-2.5 rounded-full bg-amber-400 text-slate-900 font-bold text-[15px]">Jogar agora</button>
       </div>
     </section>
 
     <!-- PARTICIPAR -->
-    <section id="tab-participar" class="tab-panel hidden space-y-3.5">
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-        <h2 class="font-bold text-sm flex items-center"><span class="bar"></span>Tema do próximo devocional</h2>
+    <section id="tab-participar" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-[28px] p-5 border border-slate-200 shadow-sm">
+        <h2 class="font-bold text-[18px] flex items-center"><span class="bar" style="height:22px"></span>Tema do próximo devocional</h2>
         <div id="pollBox" class="space-y-2 mt-3"></div>
       </div>
 
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-        <h2 class="font-bold text-sm flex items-center"><span class="bar"></span>Pergunta ao presbítero (anônima)</h2>
-        <p class="text-xs text-slate-600 mt-1">As respostas saem <strong>toda sexta aqui embaixo e no culto de sábado</strong>.</p>
-        <form id="qForm" class="mt-2.5 space-y-2">
-          <textarea id="qInput" rows="3" placeholder="Escreve tua pergunta aqui..." class="w-full rounded-xl border border-slate-300 bg-slate-50 p-2.5 text-xs"></textarea>
-          <button type="submit" class="w-full py-2.5 rounded-full bg-blue-700 text-white font-bold text-xs">Enviar pergunta</button>
+      <div class="bg-white rounded-[28px] p-5 border border-slate-200 shadow-sm">
+        <h2 class="font-bold text-[18px] flex items-center"><span class="bar" style="height:22px"></span>Pergunta ao presbítero (anônima)</h2>
+        <p class="text-[15px] text-slate-600 mt-2">As respostas saem <strong>toda sexta aqui embaixo e no culto de sábado</strong>.</p>
+        <form id="qForm" class="mt-3 space-y-2">
+          <textarea id="qInput" rows="3" placeholder="Escreve tua pergunta aqui..." class="w-full rounded-2xl border border-slate-300 bg-slate-50 p-3 text-[15px]"></textarea>
+          <button type="submit" class="w-full py-3.5 rounded-full bg-blue-700 text-white font-bold text-[16px]">Enviar pergunta</button>
         </form>
-        <p id="qConfirm" class="hidden mt-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold p-2.5"></p>
+        <p id="qConfirm" class="hidden mt-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-[14px] font-semibold p-3"></p>
         <div id="ansList" class="mt-4 pt-3 border-t border-slate-100 space-y-2">
-          <p class="text-xs text-slate-500">As respostas aparecem aqui toda sexta.</p>
+          <p class="text-[14px] text-slate-500">As respostas aparecem aqui toda sexta.</p>
         </div>
       </div>
     </section>
 
     <!-- ENCONTROS -->
-    <section id="tab-encontros" class="tab-panel hidden space-y-3.5">
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-        <h2 class="font-bold text-sm flex items-center"><span class="bar"></span>Nosso encontro</h2>
-        <div class="flex items-center gap-2 mt-1">
-          <span class="font-bold text-sm text-blue-700">Sábado, às 19h30</span>
-          <span id="encStatus" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">A confirmar</span>
+    <section id="tab-encontros" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-[28px] p-5 border border-slate-200 shadow-sm">
+        <h2 class="font-bold text-[18px] flex items-center"><span class="bar" style="height:22px"></span>Nosso encontro</h2>
+        <div class="flex items-center gap-2 mt-2">
+          <span class="font-bold text-[17px] text-blue-700">Sábado, às 19h30</span>
+          <span id="encStatus" class="px-2.5 py-0.5 rounded-full text-[12px] font-bold bg-amber-100 text-amber-800">A confirmar</span>
         </div>
-        <p class="text-xs text-slate-600 mt-1">Rua Rio Branco, esq. Rua 31 de Março, Centro — Amarante do Maranhão, MA.</p>
+        <p class="text-[15px] text-slate-600 mt-2">Rua Rio Branco, esq. Rua 31 de Março, Centro — Amarante do Maranhão, MA.</p>
       </div>
-      <div class="grad-proposta rounded-2xl p-4 text-white shadow">
-        <div class="text-[10px] uppercase tracking-widest text-blue-200">Proposta 2027</div>
-        <h2 class="serif font-bold text-2xl">Poucos, mas <span class="text-amber-400">em chamas</span></h2>
-        <p class="text-xs text-blue-100 mt-1.5">Liderança: Gilciane Aquino · 1 João 2:14</p>
+      <div class="grad-proposta rounded-[28px] p-5 text-white shadow">
+        <div class="text-[11px] uppercase tracking-widest text-blue-200">Proposta 2027</div>
+        <h2 class="serif font-bold text-[30px] leading-tight mt-1">Poucos, mas <span class="text-amber-400">em chamas</span></h2>
+        <p class="text-[15px] text-blue-100 mt-2">Liderança: Gilciane Aquino · 1 João 2:14</p>
       </div>
     </section>
   </main>
 
-  <!-- Barra inferior enxuta: 5 ícones (antes eram 9) — só na prévia, para avaliar -->
-  <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 py-2 px-3 flex justify-around items-center text-[10px] font-semibold">
-    <button class="text-slate-500">Início</button>
-    <button class="text-slate-500">Bíblia</button>
-    <button class="text-blue-700 font-bold">🔥 Jovens</button>
-    <button class="text-slate-500">Mídia</button>
-    <button class="text-slate-500">Mais</button>
+  <!-- Barra inferior de 5 itens — SÓ na prévia / dentro da aba Jovem -->
+  <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 px-2 pt-2 pb-3 flex justify-around items-end text-[12px] font-semibold z-20">
+    <button class="flex flex-col items-center gap-0.5 text-slate-500 w-16"><span class="text-[22px] leading-none">🏠</span>Início</button>
+    <button class="flex flex-col items-center gap-0.5 text-slate-500 w-16"><span class="text-[22px] leading-none">📖</span>Bíblia</button>
+    <button class="flex flex-col items-center gap-0.5 text-[#1d4ed8] font-bold w-16">
+      <span class="w-14 h-14 -mt-8 rounded-full bg-[#1d4ed8] text-white flex items-center justify-center text-[26px] shadow-lg border-4 border-white">🔥</span>Jovens
+    </button>
+    <button class="flex flex-col items-center gap-0.5 text-slate-500 w-16"><span class="text-[22px] leading-none">📻</span>Mídia</button>
+    <button class="flex flex-col items-center gap-0.5 text-slate-500 w-16"><span class="text-[22px] leading-none">☰</span>Mais</button>
   </nav>
 
   <script>
@@ -169,19 +201,22 @@
       return n;
     }
 
-    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+    function abrirAba(nome) {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
+      document.getElementById('tab-' + nome).classList.remove('hidden');
       document.querySelectorAll('.tab-btn').forEach(b => {
-        b.className = b === btn ? 'tab-btn py-2 rounded-full text-xs font-bold bg-blue-700 text-white' : 'tab-btn py-2 rounded-full text-xs font-bold bg-white text-slate-700 border';
+        b.className = 'tab-btn ' + (b.dataset.tab === nome ? 'tab-ativa' : 'tab-inativa');
       });
       window.scrollTo({ top: 0 });
-    }));
+    }
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => abrirAba(btn.dataset.tab)));
+    document.getElementById('irParticipar').addEventListener('click', () => abrirAba('participar'));
+    document.getElementById('verTrilhas').addEventListener('click', () => abrirAba('desafios'));
 
     document.querySelectorAll('.min-btn').forEach(btn => btn.addEventListener('click', () => {
       document.getElementById('startMaratona').textContent = `▶ Começar — ${btn.dataset.min} min`;
       document.querySelectorAll('.min-btn').forEach(b => {
-        b.className = b === btn ? 'min-btn flex-1 py-1.5 rounded-full bg-amber-400 text-slate-900 font-bold text-xs' : 'min-btn flex-1 py-1.5 rounded-full bg-white/10 text-amber-200 border border-amber-300/40 font-bold text-xs';
+        b.className = b === btn ? 'min-btn flex-1 py-2.5 rounded-full bg-amber-400 text-slate-900 font-bold text-[15px]' : 'min-btn flex-1 py-2.5 rounded-full bg-white/10 text-amber-200 border border-amber-300/40 font-bold text-[15px]';
       });
     }));
 
@@ -191,6 +226,12 @@
       document.getElementById('encStatus').textContent = state.cultoConfirmado ? 'Confirmado' : 'A confirmar';
       document.getElementById('cultoTitle').textContent = state.cultoConfirmado ? 'Sábado, 19h30: Culto de Mocidade!' : 'Sábado: Culto de Mocidade — a confirmar';
       document.getElementById('cultoBtn').textContent = state.cultoConfirmado ? '✋ Eu vou neste sábado!' : '🔥 Aguardando confirmação';
+      document.getElementById('cultoTexto').textContent = state.cultoConfirmado
+        ? 'Culto confirmado para este sábado, às 19h30. Chama um amigo e vem!'
+        : 'Ainda estamos confirmando com o pastor se haverá culto neste sábado (2 de janeiro). Próximo encontro confirmado: Escola Bíblica Dominical, domingo, 3 de janeiro, às 8h.';
+      document.getElementById('cultoNota').textContent = state.cultoConfirmado
+        ? 'Toca em "Eu vou!" pra confirmar tua presença.'
+        : 'Assim que o pastor confirmar, o botão "Eu vou!" abre aqui.';
     });
 
     function renderDesafio() {
@@ -198,7 +239,6 @@
       const feitoHoje = dias.includes(hojeISO());
       const n = streak(dias);
       document.getElementById('streakBadge').textContent = `🔥 ${n} ${n === 1 ? 'dia' : 'dias'}`;
-      // Bolinhas da semana (segunda a domingo), marcando os dias cumpridos
       const agora = new Date();
       const segunda = new Date(agora);
       segunda.setDate(agora.getDate() - ((agora.getDay() + 6) % 7));
@@ -206,7 +246,7 @@
         const d = new Date(segunda); d.setDate(segunda.getDate() + i);
         const iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
         const feito = dias.includes(iso);
-        return `<div class="w-7 h-7 mx-auto rounded-full flex items-center justify-center text-[10px] font-bold ${feito ? 'bg-orange-500 text-white' : 'bg-slate-200 text-slate-500'}">${feito ? '✓' : letra}</div>`;
+        return `<div class="w-9 h-9 mx-auto rounded-full flex items-center justify-center text-[12px] font-bold ${feito ? 'bg-orange-500 text-white' : 'bg-slate-200 text-slate-500'}">${feito ? '✓' : letra}</div>`;
       }).join('');
       document.getElementById('checkBtn').textContent = feitoHoje ? '✅ Feito hoje!' : '🔥 Cumpri hoje!';
     }
@@ -222,7 +262,7 @@
       const total = Object.values(state.votos).reduce((a, b) => a + b, 0);
       document.getElementById('pollBox').innerHTML = Object.entries(state.votos).map(([nome, n]) => {
         const pct = total ? Math.round((n / total) * 100) : 0;
-        return `<button data-v="${nome}" class="w-full text-left rounded-xl border p-2.5 text-xs font-semibold flex justify-between bg-slate-50 hover:bg-blue-50">
+        return `<button data-v="${nome}" class="w-full text-left rounded-2xl border p-3 text-[15px] font-semibold flex justify-between bg-slate-50 hover:bg-blue-50">
           <span>${state.meuVoto === nome ? '✓ ' : ''}${nome}</span><span class="text-blue-700 font-bold">${pct}%</span>
         </button>`;
       }).join('');
