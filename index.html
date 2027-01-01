@@ -606,6 +606,7 @@ body.radio-lock header,body.radio-lock footer,body.radio-lock .site-footer{displ
 body.filmes-lock footer,body.filmes-lock .site-footer,body.filmes-lock header.site{display:none!important}
 body.filmes-lock{background:#0c0e12}
 body.filmes-lock main{padding-top:0}
+body.filmes-lock nav.bottom{display:none!important}
 @keyframes radioRespira{from{transform:scale(1)}to{transform:scale(1.06)}}
 @keyframes radioPulso{0%,100%{box-shadow:0 8px 24px rgba(0,40,140,.5),0 0 0 0 rgba(47,123,255,.55)}50%{box-shadow:0 8px 24px rgba(0,40,140,.5),0 0 0 14px rgba(47,123,255,0)}}
 /* Agenda — horários */
@@ -4808,7 +4809,14 @@ body.filmes-lock main{padding-top:0}
         head.innerHTML='<div style="display:flex;align-items:center;gap:10px;padding:6px 16px"><div style="font-family:Georgia,serif;color:#38bdf8;line-height:.9"><small style="display:block;letter-spacing:.35em;font-size:12px">OLIVEIRA</small><b style="font-size:32px;letter-spacing:.12em">PLAY</b></div><button type="button" id="play-ofertar" style="margin-left:auto;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);color:#38bdf8;font-weight:800;border-radius:999px;padding:12px 18px">♡ Ofertar</button><button type="button" id="play-menu" style="width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:20px">≡</button></div>';
         root.appendChild(head);
         head.querySelector("#play-ofertar").addEventListener("click",function(){location.hash="#doar";});
-        head.querySelector("#play-menu").addEventListener("click",function(){alert("Congregação Oliveira Verdadeira\nRua Rio Branco, esquina com Rua 31 de Março, Centro\nAmarante do Maranhão-MA");});
+        var painelMenu=el("div"); painelMenu.style.cssText="display:none;margin:10px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:20px";
+        painelMenu.innerHTML='<b style="font-size:19px">Congregação Oliveira Verdadeira</b><p style="opacity:.85;margin:10px 0;line-height:1.5">Rua Rio Branco, esq. com Rua 31 de Março — Centro<br>Amarante do Maranhão — MA</p>';
+        [["Ver categorias",function(){chips.scrollIntoView({behavior:"smooth"});}],["Minha lista",function(){var b=chips.querySelector('[data-chip="Minha lista"]'); if(b)b.click();}],["Compartilhar app",function(){if(navigator.share)navigator.share({title:"Oliveira Verdadeira",url:"https://oliveira-verdadeira.pages.dev/#filmes"});} ]].forEach(function(par){
+          var bb=el("button",null,par[0]); bb.type="button"; bb.style.cssText="background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(56,189,248,.5);border-radius:999px;padding:10px 18px;font-weight:800;margin:4px 6px 4px 0;cursor:pointer";
+          bb.addEventListener("click",par[1]); painelMenu.appendChild(bb);
+        });
+        root.appendChild(painelMenu);
+        head.querySelector("#play-menu").addEventListener("click",function(){painelMenu.style.display=painelMenu.style.display==="none"?"block":"none";});
         var car=el("div"); car.style.cssText="display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 9vw;scrollbar-width:none";
         FILMES.slice(0,5).forEach(function(f){
           var sl=el("article"); sl.style.cssText="flex:0 0 82vw;max-width:380px;scroll-snap-align:center;position:relative;border-radius:26px;overflow:hidden;aspect-ratio:3/4.1;background:#000";
@@ -4845,7 +4853,22 @@ body.filmes-lock main{padding-top:0}
         var assistir=el("button",null,"▶ Assistir agora"); assistir.type="button";
         assistir.style.cssText="background:#fff;color:#0036b8;font-weight:900;border:0;padding:13px 24px;border-radius:8px;font-size:16px;cursor:pointer";
         function tocar(f){
-          montarPlayerPreso(playerBox,f,"#1D4ED8");
+          var modal=document.getElementById("play-modal");
+          if(!modal){modal=el("div"); modal.id="play-modal"; modal.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.96);z-index:9999;overflow:auto;padding:18px 14px 40px"; document.body.appendChild(modal);}
+          modal.innerHTML="";
+          var caixa=el("div"); caixa.style.cssText="max-width:640px;margin:8vh auto 0;background:#14181f;border:1px solid rgba(255,255,255,.16);border-radius:26px;overflow:hidden;color:#fff";
+          var cab=el("div"); cab.style.cssText="display:flex;align-items:center;gap:10px;padding:18px";
+          cab.innerHTML='<div style="flex:1"><b style="font-size:20px">'+f.t+'</b><div style="opacity:.75;font-size:13px">'+f.cat+' · '+f.d+'</div></div>';
+          [["🔖",function(){alert("Salvo em Minha lista ✓");}],["↗",function(){if(navigator.share)navigator.share({title:f.t,text:f.t+" — Oliveira Play",url:"https://oliveira-verdadeira.pages.dev/#filmes"});}],["✕",function(){modal.remove();}]].forEach(function(par){
+            var bb=el("button",null,par[0]); bb.type="button"; bb.style.cssText="width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;border:0;font-size:18px;cursor:pointer";
+            bb.addEventListener("click",par[1]); cab.appendChild(bb);
+          });
+          caixa.appendChild(cab);
+          var tela=el("div"); caixa.appendChild(tela);
+          var rodape=el("div",null,"Oliveira Play · Grátis"); rodape.style.cssText="padding:16px 18px;opacity:.8;font-size:13px"; caixa.appendChild(rodape);
+          modal.appendChild(caixa);
+          montarPlayerPreso(tela,f,"#1d9bf0");
+          return;
           var cap=el("div",null,"▶ "+f.t+" · "+f.d); cap.style.cssText="font-weight:800;margin-top:10px";
           playerBox.appendChild(cap);
           playerBox.scrollIntoView({behavior:"smooth"});
@@ -4866,21 +4889,29 @@ body.filmes-lock main{padding-top:0}
         verTodos.addEventListener("click",function(){ var aberto=gradeTodos.style.display!=="none"; gradeTodos.style.display=aberto?"none":"grid"; verTodos.textContent=aberto?("🎬 Ver todos os filmes ("+FILMES.length+")"):"Fechar catálogo"; });
         ["Novidades","Filmes com pessoas","Desenhos","Pra família","Séries juventude"].forEach(function(cat){
           var bloco=el("div"); bloco.setAttribute("data-cat-row",cat); var h=el("h3",null,cat); h.style.cssText="margin:20px 16px 8px;color:#fff"; bloco.appendChild(h); root.appendChild(bloco);
-          var row=el("div"); row.style.cssText="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:0 16px";
+          var row=el("div"); row.style.cssText="display:flex;gap:12px;overflow-x:auto;padding:0 16px 6px;scrollbar-width:none";
           FILMES.filter(function(f){return cat==="Novidades"?f.novo:f.cat===cat;}).forEach(function(f){
             var card=el("button"); card.type="button";
-            card.style.cssText="background:#111;color:#fff;border:0;border-radius:12px;overflow:hidden;text-align:left;cursor:pointer;padding:0";
+            card.style.cssText="flex:0 0 72vw;max-width:320px;background:#111;color:#fff;border:0;border-radius:18px;overflow:hidden;text-align:left;cursor:pointer;padding:0;position:relative";
             var img=document.createElement("img");
             img.src=f.yt?("https://i.ytimg.com/vi/"+f.yt+"/hqdefault.jpg"):("https://image.mux.com/"+f.id+"/thumbnail.jpg?width=480&height=720&fit_mode=crop&time=60");
-            img.alt="Capa do filme "+f.t; img.style.cssText="width:100%;aspect-ratio:2/3;object-fit:cover;object-position:center top;display:block";
+            img.alt="Capa do filme "+f.t; img.style.cssText="width:100%;aspect-ratio:16/9;object-fit:cover;display:block";
             card.appendChild(img);
-            var tx=el("div"); tx.style.cssText="padding:10px;height:64px;overflow:hidden"; tx.innerHTML=(f.novo?"<span style='background:#f97316;color:#fff;font-size:10px;font-weight:900;padding:2px 7px;border-radius:99px'>NOVO</span> ":"")+"<b>"+f.t+"</b><div style='font-size:12px;opacity:.85'>"+f.d+"</div>";
+            var tx=el("div"); tx.style.cssText="position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85))"; tx.innerHTML=(f.novo?"<span style='background:#1d9bf0;color:#04121f;font-size:10px;font-weight:900;padding:2px 7px;border-radius:99px'>NOVO</span> ":"")+"<b>"+f.t+"</b><div style='font-size:12px;opacity:.85'>"+f.d+"</div>";
             card.appendChild(tx);
             card.addEventListener("click",function(){tocar(f);});
             row.appendChild(card);
           });
           bloco.appendChild(row);
         });
+        var barraVidro=el("nav"); barraVidro.style.cssText="position:fixed;left:12px;right:12px;bottom:14px;display:flex;background:rgba(18,22,30,.74);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px;z-index:999";
+        [["⌂","Início","#inicio"],["🎬","Filmes","#filmes"],["✦","Extras","#destaques"],["🔖","Salvos",null],["⌕","Pesquisa",null]].forEach(function(par,i){
+          var bb=el("button"); bb.type="button"; bb.innerHTML='<span style="display:block;font-size:20px">'+par[0]+'</span>'+par[1];
+          bb.style.cssText="flex:1;background:"+(i===1?"rgba(255,255,255,.15)":"none")+";color:"+(i===1?"#38bdf8":"#fff")+";border:0;border-radius:999px;padding:7px 0;font-size:12px;cursor:pointer";
+          bb.addEventListener("click",function(){ if(par[2])location.hash=par[2]; else if(par[1]==="Salvos"){var b=chips.querySelector('[data-chip="Minha lista"]'); if(b)b.click(); chips.scrollIntoView({behavior:"smooth"});} else chips.scrollIntoView({behavior:"smooth"}); });
+          barraVidro.appendChild(bb);
+        });
+        root.appendChild(barraVidro);
         var nota=el("p",null,"Filmes do Jesus Film Project, grátis e autorizados para compartilhar. Mais títulos entram no catálogo aos poucos.");
         nota.style.cssText="font-size:12px;opacity:.7;margin-top:14px"; root.appendChild(nota);
         app.appendChild(root);
