@@ -4801,14 +4801,30 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
          {t:"Atos dos Apóstolos",d:"Filme · Bíblia",cat:"Filmes com pessoas",id:"3ZCDGLQGwDw4uhQtqwcFHbx7MgQn00TDorZNnWEzw9H00"}
         ];
         var root=el("div","tab-panel filmes-panel");
-        root.style.cssText="background:#05070f;color:#fff;border-radius:18px;padding:64px 16px 140px;margin:8px";
-        var head=el("div"); head.innerHTML='<div style="font-size:20px;font-weight:900">🕊️ OLIVEIRA<span style="color:#00a8e8">PLAY</span></div><div style="opacity:.8;font-size:13px">Filmes Gospel · Grátis · Dublados</div>';
-        var fundo=document.createElement("video");
-        fundo.src="/filmes-fundo.mp4"; fundo.autoplay=true; fundo.muted=true; fundo.loop=true; fundo.playsInline=true;
-        fundo.setAttribute("playsinline",""); fundo.style.cssText="width:100%;height:180px;object-fit:cover;border-radius:14px;display:block;margin-bottom:12px;filter:brightness(.75)";
-        root.appendChild(fundo);
+        root.style.cssText="background:radial-gradient(120% 50% at 50% 0,#16283f 0,#10131a 45%,#0c0e12 100%);color:#fff;padding:14px 0 140px;margin:-18px -16px 0;min-height:100dvh";
+        var head=el("div");
+        head.innerHTML='<div style="display:flex;align-items:center;gap:10px;padding:6px 16px"><div style="font-family:Georgia,serif;color:#38bdf8;line-height:.9"><small style="display:block;letter-spacing:.35em;font-size:12px">OLIVEIRA</small><b style="font-size:32px;letter-spacing:.12em">PLAY</b></div><button type="button" id="play-ofertar" style="margin-left:auto;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);color:#38bdf8;font-weight:800;border-radius:999px;padding:12px 18px">♡ Ofertar</button><button type="button" id="play-menu" style="width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:20px">≡</button></div>';
         root.appendChild(head);
-        var chips=el("div"); chips.style.cssText="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap";
+        head.querySelector("#play-ofertar").addEventListener("click",function(){location.hash="#doar";});
+        head.querySelector("#play-menu").addEventListener("click",function(){alert("Congregação Oliveira Verdadeira\nRua Rio Branco, esquina com Rua 31 de Março, Centro\nAmarante do Maranhão-MA");});
+        var car=el("div"); car.style.cssText="display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 9vw;scrollbar-width:none";
+        FILMES.slice(0,5).forEach(function(f){
+          var sl=el("article"); sl.style.cssText="flex:0 0 82vw;max-width:380px;scroll-snap-align:center;position:relative;border-radius:26px;overflow:hidden;aspect-ratio:3/4.1;background:#000";
+          var im=document.createElement("img"); im.src=f.yt?("https://i.ytimg.com/vi/"+f.yt+"/hqdefault.jpg"):("https://image.mux.com/"+f.id+"/thumbnail.jpg?width=640&height=800&fit_mode=crop&time=60"); im.alt="Capa "+f.t; im.style.cssText="width:100%;height:100%;object-fit:cover;display:block";
+          sl.appendChild(im);
+          var g=el("div"); g.style.cssText="position:absolute;left:0;right:0;bottom:0;padding:60px 18px 22px;text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.9))";
+          g.innerHTML='<div style="letter-spacing:.3em;font-size:11px">FILME · DUBLADO PT-BR</div><h2 style="font-size:30px;line-height:1.12;margin:8px 0 14px;color:#fff">'+f.t+'</h2>';
+          var bt=el("button",null,"▶ Assistir agora"); bt.type="button"; bt.style.cssText="background:#1d9bf0;color:#04121f;border:0;border-radius:999px;padding:15px 30px;font-size:17px;font-weight:900;box-shadow:0 8px 30px rgba(29,155,240,.45);cursor:pointer";
+          bt.addEventListener("click",function(){tocar(f);});
+          g.appendChild(bt); sl.appendChild(g); car.appendChild(sl);
+        });
+        root.appendChild(car);
+        var dots=el("div"); dots.style.cssText="display:flex;gap:8px;justify-content:center;padding:12px";
+        for(var di=0;di<5;di++){var d=el("i"); d.style.cssText="width:"+(di==0?"15px;height:15px;background:#38bdf8;border:3px solid #fff":"9px;height:9px;background:#555")+";border-radius:50%;display:block"; dots.appendChild(d);}
+        root.appendChild(dots);
+        car.addEventListener("scroll",function(){var i=Math.round(car.scrollLeft/(car.children[0].offsetWidth+12)); for(var j=0;j<dots.children.length;j++){dots.children[j].style.cssText="border-radius:50%;display:block;"+(j==i?"width:15px;height:15px;background:#38bdf8;border:3px solid #fff":"width:9px;height:9px;background:#555");}});
+        var gostar=el("h3",null,"Você Também Pode Gostar"); gostar.style.cssText="padding:4px 16px;font-size:23px;color:#fff"; root.appendChild(gostar);
+        var chips=el("div"); chips.style.cssText="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;padding:0 16px";
         ["Todos","Filmes com pessoas","Desenhos","Pra família","Séries juventude","Minha lista"].forEach(function(c){
           var b=el("button",null,c); b.type="button";
           b.setAttribute("data-chip",c);
@@ -4822,7 +4838,7 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
           chips.appendChild(b);
         });
         root.appendChild(chips);
-        var playerBox=el("div"); playerBox.style.cssText="margin-top:14px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#0a0a12,#0036b8 85%,#00a8e8);padding:18px";
+        var playerBox=el("div"); playerBox.style.cssText="margin:14px 16px 0;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#0a0a12,#0036b8 85%,#00a8e8);padding:18px";
         playerBox.innerHTML='<div style="font-size:30px">🕊️</div><div style="font-size:44px;font-weight:900;letter-spacing:3px">JESUS</div><div style="height:6px;border-radius:99px;background:linear-gradient(90deg,#0036b8,#00a8e8,#9fdcff);margin:10px 0"></div><p style="opacity:.95">A vida, a morte e a ressurreição. Dublado em português.</p>';
         var assistir=el("button",null,"▶ Assistir agora"); assistir.type="button";
         assistir.style.cssText="background:#fff;color:#0036b8;font-weight:900;border:0;padding:13px 24px;border-radius:8px;font-size:16px;cursor:pointer";
@@ -4835,9 +4851,9 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         assistir.addEventListener("click",function(){tocar(FILMES.filter(function(f){return f.t==="JESUS";})[0]||FILMES[0]);});
         playerBox.appendChild(assistir); root.appendChild(playerBox);
         var verTodos=el("button",null,"🎬 Ver todos os filmes ("+FILMES.length+")"); verTodos.type="button";
-        verTodos.style.cssText="width:100%;margin-top:14px;background:#00a8e8;color:#fff;font-weight:900;border:0;padding:14px;border-radius:10px;font-size:16px;cursor:pointer";
+        verTodos.style.cssText="width:calc(100% - 32px);margin:14px 16px 0;background:#00a8e8;color:#fff;font-weight:900;border:0;padding:14px;border-radius:10px;font-size:16px;cursor:pointer";
         root.appendChild(verTodos);
-        var gradeTodos=el("div"); gradeTodos.style.cssText="display:none;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px";
+        var gradeTodos=el("div"); gradeTodos.style.cssText="display:none;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 16px 0";
         root.appendChild(gradeTodos);
         FILMES.forEach(function(f){
           var c=el("button"); c.type="button"; c.style.cssText="background:#111;color:#fff;border:0;border-radius:12px;overflow:hidden;text-align:left;cursor:pointer;padding:0";
@@ -4847,8 +4863,8 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         });
         verTodos.addEventListener("click",function(){ var aberto=gradeTodos.style.display!=="none"; gradeTodos.style.display=aberto?"none":"grid"; verTodos.textContent=aberto?("🎬 Ver todos os filmes ("+FILMES.length+")"):"Fechar catálogo"; });
         ["Novidades","Filmes com pessoas","Desenhos","Pra família","Séries juventude"].forEach(function(cat){
-          var bloco=el("div"); bloco.setAttribute("data-cat-row",cat); var h=el("h3",null,cat); h.style.cssText="margin:20px 0 8px"; bloco.appendChild(h); root.appendChild(bloco);
-          var row=el("div"); row.style.cssText="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px";
+          var bloco=el("div"); bloco.setAttribute("data-cat-row",cat); var h=el("h3",null,cat); h.style.cssText="margin:20px 16px 8px;color:#fff"; bloco.appendChild(h); root.appendChild(bloco);
+          var row=el("div"); row.style.cssText="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:0 16px";
           FILMES.filter(function(f){return cat==="Novidades"?f.novo:f.cat===cat;}).forEach(function(f){
             var card=el("button"); card.type="button";
             card.style.cssText="background:#111;color:#fff;border:0;border-radius:12px;overflow:hidden;text-align:left;cursor:pointer;padding:0";
