@@ -9,7 +9,7 @@
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #dbe7f7; color: #0F172A; }
   .phone { max-width: 430px; margin: 0 auto; background: #F8FAFC; min-height: 100dvh; box-shadow: 0 0 40px rgba(11,42,107,.25); }
   .aviso { background: #FEF3C7; color: #92400E; font-size: 13px; font-weight: 700; text-align: center; padding: 8px 12px; }
-  .top { background: linear-gradient(160deg, #2563EB 0%, #1D4ED8 55%, #1E40AF 100%); color: #fff; padding: calc(18px + env(safe-area-inset-top, 0px)) 16px 20px; border-radius: 0 0 32px 32px; }
+  .top { background: linear-gradient(160deg, #2563EB 0%, #1D4ED8 55%, #1E40AF 100%); color: #fff; padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 14px; border-radius: 0 0 32px 32px; }
   .top-row { display: flex; align-items: center; gap: 12px; }
   .logo { width: 46px; height: 46px; border-radius: 50%; border: 2px solid rgba(255,255,255,.45); background: rgba(255,255,255,.10); display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
   .logo img { width: 34px; height: 34px; object-fit: contain; }
@@ -18,8 +18,8 @@
   .greet h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(18px, 5.6vw, 23px); white-space: nowrap; font-weight: 700; line-height: 1.15; margin-top: 2px; }
   .bell { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; position: relative; flex-shrink: 0; }
   .bell .dot { position: absolute; top: 9px; right: 11px; width: 13px; height: 13px; border-radius: 50%; background: #FACC15; border: 2px solid #1D4ED8; }
-  .menu { display: grid; grid-template-columns: repeat(5, 57px); justify-content: space-between; margin-top: 16px; }
-  .menu button { position: relative; border: 0; cursor: pointer; background: rgba(255,255,255,.16); border-radius: 16px; padding: 10px 2px 9px; display: flex; flex-direction: column; align-items: center; gap: 7px; color: #fff; font: inherit; }
+  .menu { display: grid; grid-template-columns: repeat(5, 57px); justify-content: space-between; margin-top: 12px; }
+  .menu button { position: relative; border: 0; cursor: pointer; background: rgba(255,255,255,.16); border-radius: 16px; padding: 8px 2px 7px; display: flex; flex-direction: column; align-items: center; gap: 7px; color: #fff; font: inherit; }
   .menu button:active { background: rgba(255,255,255,.30); transform: scale(.97); }
   .menu .lbl { font-size: 11.5px; white-space: nowrap; font-weight: 700; }
   .badge { position: absolute; top: -9px; right: -2px; background: #E11D48; color: #fff; font-size: 9.5px; font-weight: 800; letter-spacing: .4px; padding: 3px 7px; border-radius: 99px; box-shadow: 0 3px 8px rgba(225,29,72,.5); animation: pulso 1.6s ease-in-out infinite; white-space: nowrap; }
