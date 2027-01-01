@@ -3102,7 +3102,8 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
 
       /* ===== Juventude nova (prévia aprovada 31/12/2026) =====
          Topo fixo + pílulas; barra de 5 SÓ dentro da aba Jovem. */
-      body.juventude-lock header.site { position: sticky; top: 0; z-index: 60; border-radius: 0; }
+      body:not(.radio-lock):not(.filmes-lock) header.site { position: sticky; top: 0; z-index: 60; border-radius: 0; }
+      .home2-top { position: sticky; top: 0; z-index: 60; }
       body.juventude-lock nav.bottom { display: none; }
       #youthTabbar { display: none; }
       body.juventude-lock #youthTabbar {
