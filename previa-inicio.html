@@ -106,7 +106,7 @@
     atual = (atual + 1) % total;
     track.scrollTo({ left: atual * (track.clientWidth + 12), behavior: 'smooth' });
     pintar();
-  }, 3000);
+  }, 5000);
   track.addEventListener('scroll', function () {
     var n = Math.round(track.scrollLeft / (track.clientWidth + 12));
     if (n !== atual && n >= 0 && n < total) { atual = n; pintar(); }
