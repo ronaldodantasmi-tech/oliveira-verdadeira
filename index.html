@@ -2877,6 +2877,13 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         box-shadow: 0 -8px 24px rgba(0, 66, 200, 0.16);
         padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
       }
+      /* Menu inferior inteligente (pedido de Ronaldo, 01/01/2027):
+         rolando pra baixo ele some e libera a tela pra leitura;
+         puxando pra cima ele volta. Vale pras abas em geral. */
+      nav.bottom, #youthTabbar { transition: transform .28s ease; will-change: transform; }
+      body.menu-escondido nav.bottom, body.menu-escondido #youthTabbar { transform: translateY(115%); }
+      main#app { padding-bottom: 6.5rem; }
+      body.shorts-lock main#app { padding-bottom: 0; }
       nav.bottom .grid { margin: 0 auto; display: grid; width: 100%; max-width: 42rem; grid-template-columns: repeat(7, 1fr); }
       nav.bottom button {
         position: relative;
@@ -4258,6 +4265,23 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
           else b.removeAttribute("aria-current");
         });
       }
+
+
+      /* Menu que some ao rolar pra baixo e volta ao puxar pra cima,
+         pra leitura (devocional, plano, Bíblia) ficar com a tela toda
+         e o botão de próximo não ficar debaixo do menu. */
+      (function menuInteligente(){
+        var ultimoY=window.scrollY||0, acumulado=0;
+        window.addEventListener("scroll",function(){
+          var y=window.scrollY||0, delta=y-ultimoY;
+          ultimoY=y;
+          if(document.body.classList.contains("shorts-lock")){document.body.classList.remove("menu-escondido");return;}
+          if(y<80){document.body.classList.remove("menu-escondido");acumulado=0;return;}
+          acumulado+=delta;
+          if(acumulado>60){document.body.classList.add("menu-escondido");acumulado=0;}
+          else if(acumulado<-40){document.body.classList.remove("menu-escondido");acumulado=0;}
+        },{passive:true});
+      })();
 
       /* Barra de 5 da Juventude: só aparece dentro da aba Jovem.
          Mídia/Mais abrem folha com rotas reais; sino = agenda/avisos
