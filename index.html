@@ -762,6 +762,16 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         overflow-wrap: anywhere;
       }
       .message-ref-btn:active { transform: scale(0.97); }
+      .message-toggle-row { display: flex; justify-content: center; }
+      .message-toggle-btn {
+        display: inline-flex; align-items: center; gap: 0.4375rem;
+        background: #5b1f2e; color: #ffffff; border: 0; border-radius: 9999px;
+        padding: 0.625rem 1.25rem; font-size: 0.9375rem; font-weight: 700;
+        min-height: 2.875rem; cursor: pointer; box-shadow: 0 4px 14px rgba(91, 31, 46, 0.3);
+      }
+      .message-toggle-btn:active { transform: scale(0.97); }
+      .message-expand[hidden] { display: none; }
+      body.sem-rodape footer.site-footer { display: none; }
       .message-full .message-ref { text-align: center; margin: 0 0 0.875rem; }
       .message-divider { display: flex; align-items: center; gap: 0.625rem; color: #c9a44a; margin: 0.25rem 0 0.875rem; }
       .message-divider::before, .message-divider::after { content: ""; flex: 1; height: 1px; background: #e7d6a4; }
@@ -4067,10 +4077,24 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         } else if (msg.ref) {
           card.appendChild(el("p", "message-ref", msg.ref));
         }
+        var toggleRow = el("div", "message-toggle-row");
+        var toggleBtn = el("button", "message-toggle-btn"); toggleBtn.type = "button";
+        toggleBtn.textContent = "Ler a mensagem \u25be";
+        toggleBtn.setAttribute("aria-expanded", "false");
+        toggleRow.appendChild(toggleBtn);
+        card.appendChild(toggleRow);
+        var expand = el("div", "message-expand");
+        expand.hidden = true;
+        toggleBtn.addEventListener("click", function () {
+          expand.hidden = !expand.hidden;
+          toggleBtn.textContent = expand.hidden ? "Ler a mensagem \u25be" : "Fechar a mensagem \u25b4";
+          toggleBtn.setAttribute("aria-expanded", expand.hidden ? "false" : "true");
+          if (expand.hidden) card.scrollIntoView({ block: "start" });
+        });
         var divider = el("div", "message-divider", "\u2726");
         divider.setAttribute("aria-hidden", "true");
-        card.appendChild(divider);
-        if (msg.verse) card.appendChild(el("p", "message-verse", "\u201c" + msg.verse + "\u201d"));
+        expand.appendChild(divider);
+        if (msg.verse) expand.appendChild(el("p", "message-verse", "\u201c" + msg.verse + "\u201d"));
         var paras = msg.body.split("\n\n");
         var finalIdx = paras.length - 1;
         var signatureIdx = -1;
@@ -4091,9 +4115,9 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
               p.appendChild(document.createTextNode(part));
             }
           });
-          card.appendChild(p);
+          expand.appendChild(p);
         });
-        if (!msg.author) card.appendChild(el("p", "message-date", msg.date));
+        if (!msg.author) expand.appendChild(el("p", "message-date", msg.date));
         var actions = el("div", "message-actions");
         actions.appendChild(buildListenControls(msg));
         var shareStatus = el("p", "message-share-status");
@@ -4114,8 +4138,9 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
           }
         });
         actions.appendChild(shareBtn);
-        card.appendChild(actions);
-        card.appendChild(shareStatus);
+        expand.appendChild(actions);
+        expand.appendChild(shareStatus);
+        card.appendChild(expand);
         return card;
       }
 
@@ -4288,7 +4313,7 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         paintBackBtn();
         render();
       }
-      function render() { paintYouthChrome(); document.body.classList.toggle("radio-lock", currentTab==="radio"); document.body.classList.toggle("filmes-lock", currentTab==="filmes"); document.body.classList.toggle("home-lock", currentTab==="inicio");
+      function render() { paintYouthChrome(); document.body.classList.toggle("radio-lock", currentTab==="radio"); document.body.classList.toggle("filmes-lock", currentTab==="filmes"); document.body.classList.toggle("home-lock", currentTab==="inicio"); document.body.classList.toggle("sem-rodape", ["estudos","estudo","hinos","leitura","biblia","palavra"].indexOf(currentTab) >= 0);
         stopCountdown();
         app.innerHTML = "";
         if (currentTab === "inicio") renderHome();
