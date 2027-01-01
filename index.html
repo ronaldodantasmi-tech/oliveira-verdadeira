@@ -2884,18 +2884,16 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
       body.menu-escondido nav.bottom, body.menu-escondido #youthTabbar { transform: translateY(115%); }
       main#app { padding-bottom: 6.5rem; }
       body.shorts-lock main#app { padding-bottom: 0; }
-      /* Página Destaques (Ver tudo, 01/01/2027): grade com tudo do app */
+      /* Página Destaques (Ver tudo): blocos de dois em dois com símbolo,
+         curtos e limpos (prévia aprovada por Ronaldo, 01/01/2027) */
       .destaques-wrap{padding:1rem 1rem 2rem;max-width:42rem;margin:0 auto}
       .destaques-wrap h2{margin:.2rem 0 .3rem;font-size:1.6rem;color:#0F172A}
-      .destaques-wrap p{margin:0 0 1.1rem;color:#475569}
-      .destaques-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
-      .destaque-card{border:0;border-radius:18px;overflow:hidden;background:#0B2A6B;color:#fff;text-align:left;padding:0;cursor:pointer;box-shadow:0 8px 20px rgba(11,42,107,.18)}
-      .destaque-card img{width:100%;height:110px;object-fit:cover;display:block;background:#0B2A6B}
-      .destaque-card .dc-txt{display:block;padding:.7rem .8rem .85rem}
-      .destaque-card b{display:block;font-size:1rem;line-height:1.2}
-      .destaque-card small{display:block;opacity:.85;margin-top:.15rem;font-size:.82rem}
-      .destaque-card.dc-shorts{background:linear-gradient(150deg,#e62117,#7f1d1d)}
-      .destaque-card .dc-emoji{display:flex;height:110px;align-items:center;justify-content:center;font-size:3rem}
+      .destaques-wrap p{margin:0 0 1rem;color:#475569}
+      .destaques-grid{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+      .destaque-card{display:flex;align-items:center;gap:.6rem;border:1px solid #e2e8f0;border-radius:16px;background:#fff;text-align:left;padding:.65rem;cursor:pointer;min-height:66px}
+      .destaque-card .dc-sym{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:21px;flex:0 0 42px}
+      .destaque-card b{display:block;color:#0F172A;font-size:.86rem;line-height:1.15}
+      .destaque-card small{display:block;color:#64748b;font-size:.72rem;line-height:1.2;margin-top:.12rem}
       nav.bottom .grid { margin: 0 auto; display: grid; width: 100%; max-width: 42rem; grid-template-columns: repeat(7, 1fr); }
       nav.bottom button {
         position: relative;
@@ -4458,26 +4456,27 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         wrap.appendChild(el("p",null,"Tudo que tem no app, num lugar só. Toque e entre."));
         var grid=el("div","destaques-grid");
         [
-          {route:"filmes",img:"banner-filmes.jpg",ttl:"Oliveira Play",sub:"Filmes cristãos grátis"},
-          {route:"radio",img:"banner-radio.jpg",ttl:"Rádio Amarante Gospel",sub:"Louvor e avivamento"},
-          {route:"shorts",emoji:"🔥",ttl:"Shorts Gospel",sub:"Vídeos curtos de pregação",cls:"dc-shorts"},
-          {route:"juventude",img:"banner-juventude.jpg",ttl:"Juventude",sub:"Mocidade • sábado 19h30"},
-          {route:"devocional",img:"banner-devocional.jpg",ttl:"Café com a Palavra",sub:"Devocional de hoje, às 6h"},
-          {route:"estudos",img:"banner-joao-jonas.jpg",ttl:"Estudos",sub:"João Jonas e mais"},
-          {route:"leitura",img:"icone-planos.png",ttl:"Planos de leitura",sub:"Leia a Bíblia com ranking"},
-          {route:"biblia",img:"icone-biblia.png",ttl:"Bíblia",sub:"ACF, funciona offline"},
-          {route:"hinos",img:"icone-hinos.png",ttl:"Hinos",sub:"Harpa Cristã completa"},
-          {route:"criancas",img:"icone-kids.png",ttl:"Kids",sub:"Histórias para as crianças"},
-          {route:"quiz",img:"icone-quiz.png",ttl:"Quiz Bíblico",sub:"Teste seus conhecimentos"},
-          {route:"palavra",img:"icone-palavra.png",ttl:"Palavra",sub:"Mensagens para o coração"},
-          {route:"visitar",img:"banner-visitar.jpg",ttl:"Quero visitar",sub:"Venha como está"},
-          {route:"doar",img:"icone-doar.png",ttl:"Apoie o app",sub:"Ajude a manter no ar"}
+          {route:"filmes",emoji:"🎬",cor:"#1d4ed8",ttl:"Oliveira Play",sub:"Filmes grátis"},
+          {route:"radio",emoji:"📻",cor:"#0369a1",ttl:"Rádio Gospel",sub:"Louvor ao vivo"},
+          {route:"shorts",emoji:"🔥",cor:"#dc2626",ttl:"Shorts Gospel",sub:"Pregação curta"},
+          {route:"juventude",emoji:"🙌",cor:"#7c3aed",ttl:"Juventude",sub:"Sábado 19h30"},
+          {route:"devocional",emoji:"☕",cor:"#b45309",ttl:"Café c/ Palavra",sub:"Devocional 6h"},
+          {route:"estudos",emoji:"📚",cor:"#065f46",ttl:"Estudos",sub:"João Jonas"},
+          {route:"leitura",emoji:"✅",cor:"#2563eb",ttl:"Planos",sub:"Leitura + ranking"},
+          {route:"biblia",emoji:"📖",cor:"#7c2d12",ttl:"Bíblia",sub:"ACF offline"},
+          {route:"hinos",emoji:"🎵",cor:"#db2777",ttl:"Hinos",sub:"Harpa Cristã"},
+          {route:"criancas",emoji:"🌈",cor:"#0284c7",ttl:"Kids",sub:"Para crianças"},
+          {route:"quiz",emoji:"🏆",cor:"#d97706",ttl:"Quiz Bíblico",sub:"Teste-se"},
+          {route:"palavra",emoji:"💬",cor:"#4f46e5",ttl:"Palavra",sub:"Mensagens"},
+          {route:"visitar",emoji:"⛪",cor:"#0f766e",ttl:"Quero visitar",sub:"Venha como está"},
+          {route:"doar",emoji:"❤️",cor:"#be123c",ttl:"Apoie o app",sub:"Mantenha no ar"}
         ].forEach(function(d){
-          var card=el("button","destaque-card"+(d.cls?" "+d.cls:"")); card.type="button";
+          var card=el("button","destaque-card"); card.type="button";
           card.setAttribute("aria-label",d.ttl+" — "+d.sub);
-          if(d.img){var im=document.createElement("img");im.src=d.img;im.alt="";im.loading="lazy";card.appendChild(im);}
-          else card.appendChild(el("span","dc-emoji",d.emoji));
-          var txt=el("span","dc-txt");
+          var sym=el("span","dc-sym",d.emoji);
+          sym.style.background=d.cor+"22";
+          card.appendChild(sym);
+          var txt=el("span");
           txt.appendChild(el("b",null,d.ttl));
           txt.appendChild(el("small",null,d.sub));
           card.appendChild(txt);
