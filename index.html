@@ -3009,16 +3009,21 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         @keyframes destLoop { from { transform: translateX(0); } to { transform: translateX(-576px); } }
       }
       .home2 { margin: -1.25rem -1rem -3rem; background: #F8FAFC; padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); overflow-x: clip; font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #0F172A; }
-      .home2-top { background: #1D4ED8; color: #ffffff; padding: calc(20px + env(safe-area-inset-top, 0px)) 16px 14px; border-radius: 0 0 32px 32px; }
-      .home2-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+      .home2-top { background: linear-gradient(160deg, #2563EB 0%, #1D4ED8 55%, #1E40AF 100%); color: #ffffff; padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 14px; border-radius: 0 0 32px 32px; }
+      .home2-top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
       .home2-user { display: flex; align-items: center; gap: 10px; min-width: 0; }
-      .home2-avatar { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
+      .home2-avatar { width: 46px; height: 46px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.10); padding: 5px; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
       .home2-avatar img { width: 100%; height: 100%; object-fit: cover; }
-      .home2-greet-tag { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.85; display: block; color: #ffffff; }
-      .home2-greet h2 { margin: 0; font-size: 18px; font-weight: 700; color: #ffffff; line-height: 1.25; }
+      .home2-greet-tag { font-size: clamp(9.5px, 2.9vw, 11.5px); font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.92; display: block; color: #ffffff; white-space: nowrap; }
+      .home2-greet h2 { margin: 2px 0 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(18px, 5.6vw, 23px); font-weight: 700; color: #ffffff; line-height: 1.15; white-space: nowrap; }
+      .home2-menu { display: grid; grid-template-columns: repeat(5, 57px); justify-content: space-between; margin-top: 12px; }
+      .home2-menu-btn { position: relative; border: 0; cursor: pointer; background: rgba(255,255,255,0.16); border-radius: 16px; padding: 8px 2px 7px; display: flex; flex-direction: column; align-items: center; gap: 6px; color: #ffffff; font: inherit; }
+      .home2-menu-btn:active { background: rgba(255,255,255,0.30); transform: scale(0.97); }
+      .home2-menu-lbl { font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+      .home2-menu-badge { position: absolute; top: -9px; right: -2px; background: #E11D48; color: #fff; font-size: 9.5px; font-weight: 800; letter-spacing: .4px; padding: 3px 7px; border-radius: 99px; box-shadow: 0 3px 8px rgba(225,29,72,.5); animation: doarPulso 1.6s ease-in-out infinite; white-space: nowrap; }
       .home2-top-actions { display: flex; gap: 8px; flex-shrink: 0; }
-      .home2-top-btn { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; color: #ffffff; text-decoration: none; }
-      .home2-hero { padding: 0 16px; margin-top: -8px; }
+      .home2-top-btn { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; color: #ffffff; text-decoration: none; }
+      .home2-hero { padding: 16px 16px 0; }
       .home2-hero-track { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
       .home2-hero-track::-webkit-scrollbar, .home2-cats::-webkit-scrollbar, .home2-rail::-webkit-scrollbar { display: none; }
       .home2-hero-card { position: relative; flex: 0 0 100%; scroll-snap-align: start; border-radius: 20px; overflow: hidden; height: 190px; padding: 0; box-shadow: 0 4px 15px rgba(0,0,0,0.08); background: linear-gradient(135deg,#FDECE1 0%,#E2C9B5 100%); }
@@ -5801,6 +5806,26 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         actions.appendChild(bellBtn);
         topRow.appendChild(actions);
         top.appendChild(topRow);
+        /* Menu de botõezinhos dentro do topo azul, acima do carrossel
+           (prévia aprovada por Ronaldo em 31/12/2026) */
+        var menuTopo = el("nav", "home2-menu");
+        menuTopo.setAttribute("aria-label", "Menu inicial");
+        [
+          { route: "radio", label: "Rádio", svg: '<circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/>' },
+          { route: "biblia", label: "Bíblia", svg: '<path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>' },
+          { route: "filmes", label: "Filmes", svg: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5"/>' },
+          { route: "palavra", label: "Palavra", svg: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h.01M12 9h.01M16 9h.01" stroke-width="3"/>' },
+          { route: "doar", label: "Doar", svg: '<path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 1 1 12 6.2a5 5 0 1 1 7.5 6.4z"/>' }
+        ].forEach(function (c) {
+          var b = el("button", "home2-menu-btn"); b.type = "button";
+          b.setAttribute("aria-label", c.route === "doar" ? "Doar: apoiar o aplicativo" : c.label);
+          if (c.route === "doar") b.appendChild(el("span", "home2-menu-badge", "❤ APOIE"));
+          b.appendChild(svgIcon(c.svg, 22));
+          b.appendChild(el("span", "home2-menu-lbl", c.label));
+          b.addEventListener("click", function () { go(c.route); });
+          menuTopo.appendChild(b);
+        });
+        top.appendChild(menuTopo);
         root.appendChild(top);
 
         var body = el("div", "home2-body");
@@ -5830,7 +5855,7 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         heroSec.appendChild(heroTrack);
         var heroDots = dotsFor(heroTrack, BANNERS.length);
         heroSec.appendChild(heroDots);
-        /* Gira sozinho a cada 3 segundos, como o carrossel antigo;
+        /* Gira sozinho a cada 5 segundos, como o carrossel antigo;
            pausa ao tocar/arrastar/passar o mouse e retoma depois. */
         (function () {
           var idx = 0, timer = null, paused = false;
@@ -5859,7 +5884,7 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
             timer = window.setInterval(function () {
               if (!document.contains(heroTrack)) { window.clearInterval(timer); timer = null; return; }
               show(idx + 1);
-            }, 3000);
+            }, 5000);
           }
           heroTrack.addEventListener("scroll", function () {
             var st = step(); if (!st) return;
@@ -5877,26 +5902,6 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
           paintDots(); restart();
         })();
         body.appendChild(heroSec);
-
-        /* 3) Categorias circulares com anel */
-        var cats = el("nav", "home2-cats");
-        cats.setAttribute("aria-label", "Categorias");
-        [
-          { route: "radio", label: "Rádio", img: "icone-radio.png" },
-          { route: "biblia", label: "Bíblia", img: "icone-biblia.png" },
-          { route: "filmes", label: "Filmes", img: "icone-filmes.png" },
-          { route: "palavra", label: "Palavra", img: "icone-palavra.png" },
-          { route: "doar", label: "Doar", img: "icone-doar.png" }
-        ].forEach(function (c) {
-          var b = el("button", "home2-cat" + (c.route === "doar" ? " is-doar" : "")); b.type = "button";
-          b.setAttribute("aria-label", c.route === "doar" ? "Doar: apoiar o aplicativo" : c.label);
-          if (c.route === "doar") b.appendChild(el("span", "home2-badge", "❤ APOIE"));
-          b.appendChild(ringCircle(null, null, c.img, ""));
-          b.appendChild(el("span", "home2-cat-label", c.label));
-          b.addEventListener("click", function () { go(c.route); });
-          cats.appendChild(b);
-        });
-        body.appendChild(cats);
 
         /* 4) Destaques — carrossel espiando o próximo */
         var destSec = el("section", "home2-sec");
