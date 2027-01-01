@@ -2868,7 +2868,7 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
       nav.bottom button[data-tab="juventude"] span { font-weight: 800; }
       nav.bottom button[data-tab="juventude"][aria-current="page"] svg { background: #6D28D9; }
       /* Logo clicável: volta ao Início de qualquer aba (pedido 31/12/2026) */
-      img.logo, .home2-avatar, .footer-brand img { cursor: pointer; }
+      img.logo, .home2-avatar, .footer-brand img, .radio2-top img { cursor: pointer; }
       @media (max-width: 380px) {
         nav.bottom button svg { padding: 0.1875rem 0.25rem; }
         nav.bottom button span { font-size: 9px; }
@@ -4194,7 +4194,7 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
       document.addEventListener("click", function (ev) {
         var t = ev.target;
         if (!t || !t.closest) return;
-        var logo = t.closest('img.logo, .home2-avatar, .footer-brand img, img[src$="icon-192.png"]');
+        var logo = t.closest('img.logo, .home2-avatar, .footer-brand img, .radio2-top img, img[src$="icon-192.png"]');
         if (logo) go("inicio");
       });
       function paintTabbar() {
