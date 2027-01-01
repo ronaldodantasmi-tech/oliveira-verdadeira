@@ -2857,13 +2857,20 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
       .shorts-leg{position:absolute;left:0;right:4.2rem;bottom:1.2rem;z-index:5;color:#fff;padding:0 1rem;text-shadow:0 2px 10px rgba(0,0,0,.85);pointer-events:none}
       .shorts-leg b{display:block;font-size:1.05rem;margin-bottom:.25rem}
       .shorts-acoes{position:absolute;right:.7rem;bottom:1.6rem;z-index:5;display:grid;gap:1rem;text-align:center;color:#fff;font-size:.75rem;font-weight:700}
-      .shorts-acoes span{display:flex;width:3rem;height:3rem;border-radius:50%;background:rgba(255,255,255,.2);align-items:center;justify-content:center;font-size:1.35rem;margin:0 auto .2rem}
+      .shorts-acoes button{background:none;border:0;color:#fff;font:inherit;font-weight:700;cursor:pointer;padding:0}.shorts-acoes span{display:flex;width:3rem;height:3rem;border-radius:50%;background:rgba(255,255,255,.2);align-items:center;justify-content:center;font-size:1.35rem;margin:0 auto .2rem}
       nav.bottom button[data-tab="shorts"]{color:#e62117 !important}
       nav.bottom button[data-tab="shorts"] span{color:#e62117 !important;font-weight:800}
       nav.bottom button[data-tab="shorts"] svg{background:#e62117 !important;color:#fff !important;border-radius:9999px}
-      .shorts-topo{position:sticky;top:0;z-index:6;background:#000;color:#fff;padding:.7rem 1rem;font-weight:900;font-size:1.1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+      .shorts-topo{position:absolute;top:0;left:0;right:0;z-index:6;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent);color:#fff;padding:calc(env(safe-area-inset-top,0px) + .7rem) 1rem .7rem;text-shadow:0 2px 10px rgba(0,0,0,.8);font-weight:900;font-size:1.1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
       .shorts-som{border:0;border-radius:999px;background:#e62117;color:#fff;font-weight:900;padding:.55rem .9rem;font-size:.95rem;box-shadow:0 4px 16px rgba(0,0,0,.45)}
       .shorts-som.ligado{background:#16a34a}
+      /* Shorts em tela cheia estilo TikTok: sem cabeçalho azul, sem
+         botão voltar e sem margens — o vídeo sobe até o topo do
+         celular e só a barra inferior continua. */
+      body.shorts-lock{background:#000}
+      body.shorts-lock header.site,body.shorts-lock #backRow,body.shorts-lock footer.site-footer{display:none!important}
+      body.shorts-lock main#app{padding:0;max-width:none;position:relative}
+      body.shorts-lock .shorts-feed,body.shorts-lock .shorts-item{height:calc(100dvh - 4.2rem)}
       nav.bottom {
         position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
         border-top: 1px solid #c9dcf7; background: rgba(255, 255, 255, 0.98);
@@ -4326,7 +4333,7 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
       var backRow = document.getElementById("backRow");
       var backFab = document.getElementById("backFab");
       function paintBackBtn() {
-        var show = currentTab !== "inicio" && currentTab !== "radio" && currentTab !== "juventude";
+        var show = currentTab !== "inicio" && currentTab !== "radio" && currentTab !== "juventude" && currentTab !== "shorts";
         backRow.hidden = !show;
         document.body.classList.toggle("has-back", show);
       }
@@ -4379,7 +4386,7 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         paintBackBtn();
         render();
       }
-      function render() { paintYouthChrome(); document.body.classList.toggle("radio-lock", currentTab==="radio"); document.body.classList.toggle("filmes-lock", currentTab==="filmes"); document.body.classList.toggle("home-lock", currentTab==="inicio"); document.body.classList.toggle("sem-rodape", ["estudos","estudo","hinos","leitura","biblia","palavra"].indexOf(currentTab) >= 0);
+      function render() { paintYouthChrome(); document.body.classList.toggle("radio-lock", currentTab==="radio"); document.body.classList.toggle("filmes-lock", currentTab==="filmes"); document.body.classList.toggle("home-lock", currentTab==="inicio"); document.body.classList.toggle("shorts-lock", currentTab==="shorts"); document.body.classList.toggle("sem-rodape", ["estudos","estudo","hinos","leitura","biblia","palavra"].indexOf(currentTab) >= 0);
         stopCountdown();
         app.innerHTML = "";
         if (currentTab === "inicio") renderHome();
@@ -4438,6 +4445,33 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
  {id:"TDuHOhs0QJM",t:"Filho pródigo ou seu irmão — quem é você?",s:"Confronto Bíblico 🎙️"},
  {id:"TtL5TrXK1X8",t:"Testemunho do Pr. Raphael Abdalla",s:"PodCrê 🎙️"}
 ];
+        /* Inteligência simples estilo TikTok, só no aparelho: aprende
+           com o tempo assistido, com pulo rápido e com o toque em
+           Amém/Oração, e monta a fila com mais do pastor/tema que a
+           pessoa gosta, misturando um pouco de novidade. */
+        var GOSTO_KEY="oliveira-shorts-gosto-v1";
+        var gosto={pastor:{},tipo:{},vistos:{}};
+        try{var salvo=JSON.parse(localStorage.getItem(GOSTO_KEY)||"null");if(salvo&&salvo.pastor)gosto=salvo;}catch(e){}
+        function salvarGosto(){try{localStorage.setItem(GOSTO_KEY,JSON.stringify(gosto));}catch(e){}}
+        function pastorDe(v){return (v.s||"").split("•")[0].trim();}
+        function tipoDe(v){return (v.s||"").indexOf("🎙️")>=0?"podcast":"pregacao";}
+        function pontuar(v,delta){
+          var pa=pastorDe(v),ti=tipoDe(v);
+          gosto.pastor[pa]=(gosto.pastor[pa]||0)+delta;
+          gosto.tipo[ti]=(gosto.tipo[ti]||0)+delta*0.6;
+          salvarGosto();
+        }
+        (function ordenarFila(){
+          var primeiro=VIDEOS[0], resto=VIDEOS.slice(1);
+          resto.forEach(function(v){
+            v._score=(gosto.pastor[pastorDe(v)]||0)+(gosto.tipo[tipoDe(v)]||0)
+              +(pastorDe(v)==="Pr. Geziel Gomes"?2:0)
+              -((gosto.vistos[v.id]||0)*1.5)
+              +Math.random()*1.5;
+          });
+          resto.sort(function(a,b){return b._score-a._score;});
+          VIDEOS=[primeiro].concat(resto);
+        })();
         var topo=el("div","shorts-topo");
         topo.innerHTML="<span>🔥 Shorts Gospel</span>";
         var btnSom=el("button","shorts-som","🔇 Ativar som");
@@ -4446,13 +4480,13 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         app.appendChild(topo);
         var feed=el("div","shorts-feed");
         VIDEOS.forEach(function(v,i){
-          var d=el("section","shorts-item");
+          var d=el("section","shorts-item"); d.dataset.vid=v.id;
           d.style.backgroundImage="url(https://i.ytimg.com/vi/"+v.id+"/hqdefault.jpg)";
           d.style.backgroundSize="cover";
           d.style.backgroundPosition="center";
           d.innerHTML="<iframe title='"+v.t.replace(/'/g,"")+"' allow='accelerometer; autoplay; encrypted-media; picture-in-picture' allowfullscreen></iframe>"+
           "<div class='shorts-leg'><b>"+v.t+"</b><span>"+v.s+"</span></div>"+
-          "<div class='shorts-acoes'><div><span>❤️</span>Amém</div><div><span>🙏</span>Oração</div></div>";
+           "<div class='shorts-acoes'><button type='button' class='shorts-amem'><span>❤️</span>Amém</button><button type='button' class='shorts-oracao'><span>🙏</span>Oração</button></div>";
           feed.appendChild(d);
         });
         app.appendChild(feed);
@@ -4462,20 +4496,58 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
            O som começa mudo por regra do celular; um toque em
            "Ativar som" libera e os próximos já entram com som. */
         var frames=feed.querySelectorAll("iframe");
-        var atual=-1, somLigado=false;
+        var atual=-1, somLigado=false, inicioAtual=0;
         function ytCmd(frame,func,args){try{frame.contentWindow.postMessage(JSON.stringify({event:"command",func:func,args:args||[]}),"*");}catch(e){}}
         function liberarSom(frame){
           [250,800,1600].forEach(function(ms){setTimeout(function(){
             ytCmd(frame,"unMute");ytCmd(frame,"setVolume",[100]);ytCmd(frame,"playVideo");
           },ms);});
         }
+        function aproximarMesmoPastor(depoisDe,pastor){
+          for(var j=depoisDe+2;j<VIDEOS.length;j++){
+            if(pastorDe(VIDEOS[j])===pastor){
+              var v=VIDEOS.splice(j,1)[0];
+              VIDEOS.splice(depoisDe+2,0,v);
+              var no=feed.children[j];
+              feed.insertBefore(no,feed.children[depoisDe+2]||null);
+              frames=feed.querySelectorAll("iframe");
+              return;
+            }
+          }
+        }
         function ativar(i){
           if(i===atual||!VIDEOS[i])return;
-          if(atual>=0&&frames[atual])frames[atual].removeAttribute("src");
+          if(atual>=0&&frames[atual]){
+            var assistiu=(Date.now()-inicioAtual)/1000;
+            var anterior=VIDEOS[atual];
+            if(assistiu<3)pontuar(anterior,-1);
+            else if(assistiu<10)pontuar(anterior,0.5);
+            else if(assistiu<25)pontuar(anterior,2);
+            else pontuar(anterior,3);
+            if(assistiu>=10)aproximarMesmoPastor(i,pastorDe(anterior));
+            frames[atual].removeAttribute("src");
+          }
           atual=i;
+          inicioAtual=Date.now();
+          gosto.vistos[VIDEOS[i].id]=(gosto.vistos[VIDEOS[i].id]||0)+1;
+          salvarGosto();
           frames[i].src="https://www.youtube-nocookie.com/embed/"+VIDEOS[i].id+"?rel=0&playsinline=1&enablejsapi=1&autoplay=1&mute=1";
           if(somLigado)liberarSom(frames[i]);
         }
+        feed.querySelectorAll(".shorts-item").forEach(function(item){
+          var video=VIDEOS.filter(function(v){return v.id===item.dataset.vid;})[0];
+          var amem=item.querySelector(".shorts-amem");
+          var oracao=item.querySelector(".shorts-oracao");
+          if(amem)amem.addEventListener("click",function(){
+            pontuar(video,3);
+            amem.querySelector("span").textContent="💖";
+            aproximarMesmoPastor(atual,pastorDe(video));
+          });
+          if(oracao)oracao.addEventListener("click",function(){
+            pontuar(video,2);
+            oracao.querySelector("span").textContent="✨";
+          });
+        });
         btnSom.addEventListener("click",function(){
           somLigado=true;
           btnSom.textContent="🔊 Som ligado";
