@@ -2110,6 +2110,24 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
       .rank-pct { flex-shrink: 0; font-size: 1rem; font-weight: 800; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
       .ranking-note { margin: 1rem 0 0; font-size: 0.8125rem; line-height: 1.55; color: var(--dim); text-align: center; }
       .ranking-actions { display: flex; justify-content: center; margin-top: 0.875rem; }
+      /* Planos reorganizada (31/12/2026): pílulas Hoje/Planos/Ranking,
+         chip do nome, modal e filtro do ranking */
+      .leitura-topo { display:flex; align-items:flex-start; justify-content:space-between; gap:.75rem; }
+      .leitura-chip { background:#fff; border:1px solid #d7e3f5; border-radius:999px; padding:.55rem .9rem; font-weight:700; font-size:.875rem; color:#16283f; cursor:pointer; white-space:nowrap; margin-top:1.1rem; box-shadow:0 2px 8px rgba(22,40,63,.08); font-family:inherit; }
+      .leitura-pills { display:flex; gap:.6rem; position:sticky; top:5.4rem; z-index:20; background:#e8eef7; padding:.5rem 0 .75rem; }
+      .leitura-pills button { flex:1; border:0; border-radius:999px; padding:.85rem .3rem; font-size:1rem; font-weight:800; background:#fff; color:#16283f; cursor:pointer; box-shadow:0 2px 8px rgba(22,40,63,.08); font-family:inherit; }
+      .leitura-pills button.on { background:#1d4ed8; color:#fff; }
+      .leitura-trocar { float:right; color:#1d4ed8; font-weight:700; font-size:.875rem; background:none; border:0; cursor:pointer; font-family:inherit; }
+      .leitura-atalho { display:block; width:100%; text-align:center; color:#1d4ed8; font-weight:800; background:none; border:0; padding:.4rem; cursor:pointer; font-size:1rem; font-family:inherit; }
+      .ranking-filtro { display:flex; background:#e8eef7; border-radius:999px; padding:4px; margin:.9rem 0 .4rem; }
+      .ranking-filtro button { flex:1; border:0; background:transparent; border-radius:999px; padding:.65rem .2rem; font-weight:800; font-size:.875rem; color:#5b6b82; cursor:pointer; font-family:inherit; }
+      .ranking-filtro button.on { background:#1d4ed8; color:#fff; }
+      .leitura-modal { position:fixed; inset:0; background:rgba(22,40,63,.55); z-index:80; display:flex; align-items:center; justify-content:center; padding:1.25rem; }
+      .leitura-modal[hidden] { display:none; }
+      .leitura-modal .box { background:#fff; border-radius:1.5rem; padding:1.5rem; width:100%; max-width:24rem; }
+      .leitura-modal h3 { margin:0 0 .4rem; font-size:1.25rem; }
+      .leitura-modal .dica { color:#5b6b82; margin:0 0 .9rem; line-height:1.5; font-size:.875rem; }
+      .leitura-modal .cancelar { width:100%; margin-top:.5rem; border:0; background:none; color:#5b6b82; padding:.6rem; font-weight:700; cursor:pointer; font-family:inherit; }
       /* Chamada do plano de leitura no Início: Bíblia aberta ao fundo
          sob véu azul (texto branco legível) e uma luz dourada/ciano
          percorrendo as bordas em loop para chamar atenção. */
@@ -9109,23 +9127,52 @@ function renderJuventude() {
         var rankingFailed = false;
         var syncing = false;
 
+        var rankingFiltro = "pct"; // "pct" = por % do plano; "dias" = por dias lidos
+        var topo = el("div", "leitura-topo");
+        var topoTxt = el("div");
+        topoTxt.appendChild(el("p", "kicker", "Plano de leitura bíblica"));
+        topoTxt.appendChild(sectionTitle("Planos"));
+        topo.appendChild(topoTxt);
+        var chipNome = el("button", "leitura-chip"); chipNome.type = "button";
+        topo.appendChild(chipNome);
+        root.appendChild(topo);
+        function paintChip() {
+          chipNome.textContent = state.name ? "✓ " + state.name + " · Editar" : "👤 Colocar nome";
+        }
+        paintChip();
+
+        var pills = el("div", "leitura-pills");
+        var paneHoje = el("div"), panePlanos = el("div"), paneRanking = el("div");
+        var panes = { hoje: paneHoje, planos: panePlanos, ranking: paneRanking };
+        function abrirAba(id) {
+          pills.querySelectorAll("button").forEach(function (b) {
+            b.classList.toggle("on", b.dataset.aba === id);
+          });
+          Object.keys(panes).forEach(function (k) { panes[k].hidden = k !== id; });
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        [["hoje", "Hoje"], ["planos", "Planos (6)"], ["ranking", "Ranking"]].forEach(function (par) {
+          var b = el("button", par[0] === "hoje" ? "on" : "", par[1]); b.type = "button";
+          b.dataset.aba = par[0];
+          b.addEventListener("click", function () { abrirAba(par[0]); });
+          pills.appendChild(b);
+        });
+        root.appendChild(pills);
+        root.appendChild(paneHoje); root.appendChild(panePlanos); root.appendChild(paneRanking);
+        panePlanos.hidden = true; paneRanking.hidden = true;
+
         var hero = el("section", "reading-hero");
-        hero.appendChild(el("p", "kicker", "Plano de leitura bíblica"));
-        hero.appendChild(el("h3", null, "Leia a Bíblia com a igreja, um dia de cada vez"));
-        hero.appendChild(el("p", "text",
-          "Tem plano pra todo ritmo: Evangelhos + Atos ou Epístolas em 30 dias, Novo Testamento em 30 ou 90 dias " +
-          "e Bíblia toda em 90 dias ou 1 ano. Escolha o seu, leia os capítulos do dia aqui mesmo no app e toque " +
-          "em “Marquei como lido” — seu nome entra no ranking e todo mundo vê quem está na frente."));
-        var heroVerse = el("p", "verse", "“Medita nele dia e noite, para que tenhas cuidado de fazer conforme tudo quanto nele está escrito.”");
+        hero.appendChild(el("h3", null, "Escolha seu ritmo de leitura"));
+        var heroVerse = el("p", "verse", "“Não se aparte da tua boca o livro desta lei; antes medita nele dia e noite.”");
         heroVerse.appendChild(el("span", "ref", "Josué 1:8"));
         hero.appendChild(heroVerse);
-        root.appendChild(hero);
+        panePlanos.appendChild(hero);
 
-        // Nome (fica guardado neste aparelho e aparece no ranking)
-        var nameSec = el("section", "band band-white"); nameSec.setAttribute("aria-label", "Seu nome");
-        var nameCard = el("div", "card reading-name-card");
+        // Nome em modal (chip no topo); fica guardado neste aparelho
+        var modal = el("div", "leitura-modal"); modal.hidden = true;
+        var nameCard = el("div", "box");
         nameCard.appendChild(el("h3", null, "Seu nome no ranking"));
-        nameCard.appendChild(el("p", null, "Digite seu nome do jeito que você quer aparecer na lista de quem está na frente. Fica guardado neste aparelho."));
+        nameCard.appendChild(el("p", "dica", "Use nome e sobrenome para evitar nomes repetidos no pódio. Fica guardado neste aparelho."));
         var nameForm = el("form", "reading-name-row");
         var nameInput = document.createElement("input");
         nameInput.className = "text-input"; nameInput.type = "text";
@@ -9136,10 +9183,16 @@ function renderJuventude() {
         var nameBtn = el("button", "reading-save-btn", "Salvar"); nameBtn.type = "submit";
         nameForm.appendChild(nameInput); nameForm.appendChild(nameBtn);
         nameCard.appendChild(nameForm);
+        var cancelarNome = el("button", "cancelar", "Agora não"); cancelarNome.type = "button";
+        cancelarNome.addEventListener("click", function () { modal.hidden = true; });
+        nameCard.appendChild(cancelarNome);
+        modal.appendChild(nameCard);
+        root.appendChild(modal);
         var nameStatus = el("p", "reading-status"); nameStatus.setAttribute("aria-live", "polite");
-        nameCard.appendChild(nameStatus);
-        nameSec.appendChild(nameCard);
-        root.appendChild(nameSec);
+        paneHoje.appendChild(nameStatus);
+        chipNome.addEventListener("click", function () {
+          nameInput.value = state.name; modal.hidden = false; nameInput.focus();
+        });
         nameForm.addEventListener("submit", function (ev) {
           ev.preventDefault();
           var name = nameInput.value.replace(/\s+/g, " ").trim().slice(0, 40);
@@ -9151,6 +9204,7 @@ function renderJuventude() {
           state.name = name;
           nameInput.value = name;
           saveReadingState(state);
+          paintChip(); modal.hidden = true;
           nameStatus.textContent = "Pronto, " + name.split(" ")[0] + "! Seu nome está guardado neste aparelho.";
           paintRanking();
           if ((state.progress[state.plan] || 0) > 0) syncProgress(true);
@@ -9161,19 +9215,23 @@ function renderJuventude() {
         planSec.appendChild(sectionTitle("Escolha seu plano"));
         var planGrid = el("div", "plan-grid");
         planSec.appendChild(planGrid);
-        root.appendChild(planSec);
+        panePlanos.appendChild(planSec);
 
         // Leitura de hoje
         var todaySec = el("section", "band band-white"); todaySec.setAttribute("aria-label", "Leitura de hoje");
         var todayCard = el("div", "card reading-today");
         todaySec.appendChild(todayCard);
-        root.appendChild(todaySec);
+        paneHoje.appendChild(todaySec);
+        var atalhoRanking = el("button", "leitura-atalho", "🏆 Ver o ranking dos leitores →");
+        atalhoRanking.type = "button";
+        atalhoRanking.addEventListener("click", function () { abrirAba("ranking"); });
+        paneHoje.appendChild(atalhoRanking);
 
         // Ranking
         var rankSec = el("section", "band band-soft"); rankSec.setAttribute("aria-label", "Ranking da leitura");
         var rankCard = el("div", "card ranking-card");
         rankSec.appendChild(rankCard);
-        root.appendChild(rankSec);
+        paneRanking.appendChild(rankSec);
 
         function plan() { return readingPlanById(state.plan); }
         function doneDays() { return state.progress[state.plan] || 0; }
@@ -9197,10 +9255,12 @@ function renderJuventude() {
                 "Dia " + (done + 1) + " de " + p.days + " · " + formatPercent(done / p.days * 100) + " concluído"));
             }
             b.addEventListener("click", function () {
-              if (state.plan === p.id) return;
-              state.plan = p.id;
-              saveReadingState(state);
-              paintPlans(); paintToday(); paintRanking();
+              if (state.plan !== p.id) {
+                state.plan = p.id;
+                saveReadingState(state);
+                paintPlans(); paintToday(); paintRanking();
+              }
+              abrirAba("hoje");
             });
             planGrid.appendChild(b);
           });
@@ -9212,6 +9272,9 @@ function renderJuventude() {
           var finished = done >= p.days;
           var todayIndex = Math.min(done, p.days - 1);
           todayCard.innerHTML = "";
+          var trocarBtn = el("button", "leitura-trocar", "Trocar plano"); trocarBtn.type = "button";
+          trocarBtn.addEventListener("click", function () { abrirAba("planos"); });
+          todayCard.appendChild(trocarBtn);
           todayCard.appendChild(el("p", "today-kicker",
             finished ? "Plano " + readingPlanLabel(p.id) + " concluído" : "Leitura de hoje · plano " + readingPlanLabel(p.id)));
           todayCard.appendChild(el("h3", null, finished
@@ -9263,8 +9326,8 @@ function renderJuventude() {
               saveReadingState(state);
               paintPlans(); paintToday(); paintRanking();
               if (!state.name) {
-                nameStatus.textContent = "Dia marcado neste aparelho! Digite seu nome aqui em cima para entrar no ranking.";
-                nameInput.scrollIntoView({ behavior: "smooth", block: "center" });
+                nameStatus.textContent = "Dia marcado neste aparelho! Coloque seu nome para entrar no ranking.";
+                modal.hidden = false; nameInput.focus();
                 return;
               }
               syncProgress(false);
@@ -9272,7 +9335,7 @@ function renderJuventude() {
             todayCard.appendChild(doneBtn);
           } else {
             todayCard.appendChild(el("p", "reading-hint",
-              "Parabéns pela perseverança! Você pode escolher outro plano aqui em cima ou recomeçar este do dia 1."));
+              "Parabéns pela perseverança! Você pode escolher outro plano em “Trocar plano” ou recomeçar este do dia 1."));
             var againBtn = el("button", "reading-done-btn"); againBtn.type = "button";
             againBtn.appendChild(icon("bookOpen", 20));
             againBtn.appendChild(document.createTextNode("Recomeçar este plano"));
@@ -9295,7 +9358,7 @@ function renderJuventude() {
             todayCard.appendChild(undo);
           }
           var allBox = el("details", "reading-all");
-          var summary = el("summary", null, "Ver o plano inteiro, dia a dia");
+          var summary = el("summary", null, "▸ Ver o plano inteiro, dia a dia");
           allBox.appendChild(summary);
           var allList = el("ol", "reading-all-list");
           allBox.appendChild(allList);
@@ -9346,6 +9409,13 @@ function renderJuventude() {
           headText.appendChild(el("p", null, "Quem está na frente, pela porcentagem do plano já concluída. Bora alcançar?"));
           head.appendChild(headText);
           rankCard.appendChild(head);
+          var filtro = el("div", "ranking-filtro");
+          [["pct", "Por % do plano"], ["dias", "Por dias lidos"]].forEach(function (par) {
+            var fb = el("button", rankingFiltro === par[0] ? "on" : "", par[1]); fb.type = "button";
+            fb.addEventListener("click", function () { rankingFiltro = par[0]; paintRanking(); });
+            filtro.appendChild(fb);
+          });
+          rankCard.appendChild(filtro);
 
           var done = doneDays();
           if (state.name && done > 0) {
@@ -9375,28 +9445,34 @@ function renderJuventude() {
             return;
           }
 
+          var ordenado = ranking.slice().sort(function (a, b) {
+            return rankingFiltro === "dias"
+              ? (b.day - a.day) || (b.percent - a.percent) || a.name.localeCompare(b.name, "pt-BR")
+              : (b.percent - a.percent) || (b.day - a.day) || a.name.localeCompare(b.name, "pt-BR");
+          });
           var myKey = state.name ? normalizeSearch(state.name) : "";
           function isYou(item) { return !!myKey && normalizeSearch(item.name) === myKey; }
 
           // Pódio dos três primeiros (2º, 1º, 3º, com o 1º mais alto)
           var podium = el("div", "podium");
           [1, 0, 2].forEach(function (idx) {
-            var item = ranking[idx];
+            var item = ordenado[idx];
             if (!item) return;
             var box = el("div", "podium-item pos-" + (idx + 1));
             box.appendChild(el("span", "podium-medal", String(idx + 1) + "º"));
             box.appendChild(el("span", "podium-name", item.name + (isYou(item) ? " (você)" : "")));
             box.appendChild(el("span", "podium-meta",
               readingPlanLabel(item.plan) + " · " + item.day + (item.day === 1 ? " dia" : " dias")));
-            box.appendChild(el("span", "podium-pct", formatPercent(item.percent)));
+            box.appendChild(el("span", "podium-pct",
+              rankingFiltro === "dias" ? item.day + (item.day === 1 ? " dia lido" : " dias lidos") : formatPercent(item.percent)));
             box.appendChild(el("div", "podium-base"));
             podium.appendChild(box);
           });
           rankCard.appendChild(podium);
 
-          if (ranking.length > 3) {
+          if (ordenado.length > 3) {
             var list = el("ol", "ranking-list");
-            ranking.slice(3).forEach(function (item, i) {
+            ordenado.slice(3).forEach(function (item, i) {
               var li = el("li", isYou(item) ? "is-you" : "");
               li.appendChild(el("span", "rank-pos", String(i + 4) + "º"));
               var main = el("span", "rank-main");
@@ -9412,7 +9488,8 @@ function renderJuventude() {
               bar.appendChild(fill);
               main.appendChild(bar);
               li.appendChild(main);
-              li.appendChild(el("span", "rank-pct", formatPercent(item.percent)));
+              li.appendChild(el("span", "rank-pct",
+                rankingFiltro === "dias" ? item.day + (item.day === 1 ? " dia" : " dias") : formatPercent(item.percent)));
               list.appendChild(li);
             });
             rankCard.appendChild(list);
@@ -9465,7 +9542,7 @@ function renderJuventude() {
             if (items) { ranking = items; rankingFailed = false; paintRanking(); }
             else loadRanking();
             if (!quiet) {
-              nameStatus.textContent = "Dia marcado! Seu progresso entrou no ranking aqui embaixo.";
+              nameStatus.textContent = "Dia marcado! Seu progresso entrou no ranking.";
             }
             paintToday();
           }).catch(function () {
