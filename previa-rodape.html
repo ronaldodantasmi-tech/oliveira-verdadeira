@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Prévia — Barra inferior sem Doar, Rádio e Bíblia</title>
+<title>Prévia — Barra inferior com Jovens no meio</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #dbe7f7; color: #0F172A; }
@@ -23,6 +23,8 @@
   nav.bottom button.ativo .ic { background: #1D4ED8; color: #fff; box-shadow: 0 4px 12px rgba(29,78,216,.4); }
   nav.bottom .lbl { font-size: 12px; font-weight: 600; white-space: nowrap; }
   nav.bottom button.ativo .lbl { font-weight: 800; }
+  nav.bottom button.jovens .ic { width: 50px; height: 50px; border-radius: 50%; background: #7C3AED; color: #fff; margin-top: -20px; box-shadow: 0 6px 16px rgba(124,58,237,.45); border: 3px solid #fff; }
+  nav.bottom button.jovens .lbl { color: #7C3AED; font-weight: 800; }
   .dot { position: absolute; top: 1px; right: 6px; width: 10px; height: 10px; border-radius: 50%; background: #38BDF8; border: 2px solid #fff; }
   .toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%) translateY(80px); background: #0B2A6B; color: #fff; font-size: 14px; font-weight: 600; padding: 12px 20px; border-radius: 99px; box-shadow: 0 8px 24px rgba(0,0,0,.3); transition: transform .3s; z-index: 9; white-space: nowrap; opacity: 0; }
   .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
@@ -33,20 +35,20 @@
   <div class="aviso">PRÉVIA — o app oficial não mudou</div>
   <main class="conteudo">
     <h1>Barra de baixo mais limpa</h1>
-    <p>Olha o rodapé aqui embaixo: saíram <b>Doar</b>, <b>Rádio</b> e <b>Bíblia</b> — esses três já estão nos botõezinhos do topo azul, então não precisam repetir embaixo.</p>
+    <p>Olha o rodapé aqui embaixo: saíram <b>Doar</b>, <b>Rádio</b>, <b>Bíblia</b> e <b>Filmes</b> — os quatro já estão nos botõezinhos do topo azul. No meio entrou o <b>Jovens</b>, com a chaminha roxa, que leva pra página da juventude.</p>
     <div class="faixa"><strong>Kids</strong><span>Canções e histórias para as crianças</span></div>
     <div class="antes">
       <b>Antes:</b> 9 ícones — Início, Palavra, Bíblia, Planos, Hinos, Estudos, Rádio, Filmes, Doar.<br>
-      <b>Nesta prévia:</b> 6 ícones — Início, Palavra, Planos, Hinos, Estudos, Filmes. Cada um ganha mais espaço e fica mais fácil de tocar.
+      <b>Nesta prévia:</b> 6 ícones — Início, Palavra, Planos, <b>Jovens</b> (chaminha roxa no meio), Hinos e Estudos. Cada um ganha mais espaço e fica mais fácil de tocar.
     </div>
   </main>
   <nav class="bottom" aria-label="Barra inferior (prévia)">
     <button type="button" class="ativo" data-nome="Início"><span class="ic"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span><span class="lbl">Início</span></button>
     <button type="button" data-nome="Palavra"><span class="ic"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></span><span class="lbl">Palavra</span></button>
     <button type="button" data-nome="Planos"><span class="ic"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 2 2 4-4"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8M13 12h8M13 18h8"/></svg></span><span class="lbl">Planos</span></button>
+    <button type="button" class="jovens" data-nome="Jovens"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4.4 0 7-2.8 7-6.5 0-3-2-5.5-3.5-7C14 6.8 13 5 13 2c-3 2-5 4.8-5 8-1-.7-1.7-1.6-2-3-1.2 1.4-2 3.2-2 5.5C4 18.2 7.6 22 12 22z"/></svg></span><span class="lbl">Jovens</span></button>
     <button type="button" data-nome="Hinos"><span class="ic"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><span class="lbl">Hinos</span></button>
     <button type="button" data-nome="Estudos"><span class="ic"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg><span class="dot"></span></span><span class="lbl">Estudos</span></button>
-    <button type="button" data-nome="Filmes"><span class="ic"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg></span><span class="lbl">Filmes</span></button>
   </nav>
 </div>
 <div class="toast" id="toast"></div>
