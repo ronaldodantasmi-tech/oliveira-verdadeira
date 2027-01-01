@@ -14,14 +14,14 @@
   .logo { width: 58px; height: 58px; border-radius: 50%; border: 2px solid rgba(255,255,255,.45); background: rgba(255,255,255,.10); display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
   .logo img { width: 44px; height: 44px; object-fit: contain; }
   .greet { flex: 1; min-width: 0; }
-  .greet .tag { font-size: 12px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; opacity: .92; line-height: 1.45; }
-  .greet h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(20px, 6.6vw, 27px); white-space: nowrap; font-weight: 700; line-height: 1.15; margin-top: 2px; }
+  .greet .tag { font-size: clamp(9.5px, 2.9vw, 11.5px); font-weight: 700; letter-spacing: .8px; white-space: nowrap; text-transform: uppercase; opacity: .92; line-height: 1.45; }
+  .greet h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(19px, 6vw, 25px); white-space: nowrap; font-weight: 700; line-height: 1.15; margin-top: 2px; }
   .bell { width: 52px; height: 52px; border-radius: 50%; background: rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; position: relative; flex-shrink: 0; }
   .bell .dot { position: absolute; top: 9px; right: 11px; width: 13px; height: 13px; border-radius: 50%; background: #FACC15; border: 2px solid #1D4ED8; }
   .menu { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 18px; }
   .menu button { position: relative; border: 0; cursor: pointer; background: rgba(255,255,255,.16); border-radius: 18px; padding: 13px 2px 11px; display: flex; flex-direction: column; align-items: center; gap: 7px; color: #fff; font: inherit; }
   .menu button:active { background: rgba(255,255,255,.30); transform: scale(.97); }
-  .menu .lbl { font-size: 13.5px; font-weight: 700; }
+  .menu .lbl { font-size: 12.5px; white-space: nowrap; font-weight: 700; }
   .badge { position: absolute; top: -9px; right: -2px; background: #E11D48; color: #fff; font-size: 9.5px; font-weight: 800; letter-spacing: .4px; padding: 3px 7px; border-radius: 99px; box-shadow: 0 3px 8px rgba(225,29,72,.5); animation: pulso 1.6s ease-in-out infinite; white-space: nowrap; }
   @keyframes pulso { 0%,100% { box-shadow: 0 0 0 0 rgba(225,29,72,.55); } 50% { box-shadow: 0 0 0 8px rgba(225,29,72,0); } }
   .hero { padding: 16px 16px 0; }
@@ -45,7 +45,7 @@
     <div class="top-row">
       <div class="logo"><img src="icon-192.png" alt="Logo da Congregação Oliveira Verdadeira"></div>
       <div class="greet">
-        <span class="tag">Oliveira Verdadeira •<br>Amarante-MA</span>
+        <span class="tag">Oliveira Verdadeira • Amarante-MA</span>
         <h1>A paz do Senhor</h1>
       </div>
       <div class="bell" aria-label="Notificações">
