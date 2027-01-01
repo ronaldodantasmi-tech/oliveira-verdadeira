@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prévia — Rádio Amarante Gospel</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#dbe7f7;color:#16283f}
+.wrap{max-width:45rem;margin:0 auto;background:#e8eef7;min-height:100vh;padding-bottom:5.2rem}
+.prev{background:#f59e0b;color:#451a03;text-align:center;font-weight:900;padding:.45rem;font-size:.9rem;letter-spacing:.04em}
+.top{background:#fff;display:flex;align-items:center;gap:.6rem;padding:.55rem .7rem}
+.top img{width:3rem;height:3rem;border-radius:50%;object-fit:cover;flex:none}
+.letreiro{flex:1;min-width:0;overflow:hidden;background:#eef4ff;border:1px solid #bfdbfe;border-radius:999px;padding:.5rem .75rem;color:#334155;font-weight:700;white-space:nowrap;font-size:.92rem}
+.play{flex:none;width:4rem;height:2.9rem;border-radius:999px;border:0;background:linear-gradient(180deg,#1d63f5,#0b4dd8);color:#fff;font-size:1.25rem;cursor:pointer;box-shadow:0 8px 20px rgba(11,77,216,.4)}
+.band{margin:.7rem;background:linear-gradient(180deg,#0ea5e9,#0284c7);border-radius:1.2rem;padding:.8rem}
+.band .row{display:flex;gap:.55rem}
+.band button{flex:1;border:0;border-radius:999px;padding:.65rem .3rem;font-weight:900;font-size:.95rem;cursor:pointer}
+.comp{background:#fff;color:#0b4dd8}.ora{background:linear-gradient(90deg,#c04df9,#9333ea);color:#fff}
+.palavra{margin:0 .7rem .7rem;background:#fff;border-radius:1.1rem;padding:.85rem 1rem;box-shadow:0 6px 18px rgba(7,44,130,.08)}
+.palavra h3{margin:0 0 .35rem;color:#9333ea;font-size:.92rem;letter-spacing:.05em}
+.palavra p{margin:0;color:#334155;line-height:1.5;font-size:.98rem}
+.menu{display:flex;gap:.4rem;padding:0 .7rem}
+.menu button{flex:1;border:0;border-radius:999px;background:#fff;color:#0b4dd8;font-weight:800;padding:.5rem .1rem;font-size:.82rem;cursor:pointer;box-shadow:0 4px 12px rgba(7,44,130,.10);white-space:nowrap}
+.caixas{padding:.7rem;display:grid;gap:.55rem}
+details{background:#fff;border-radius:1.1rem;box-shadow:0 6px 18px rgba(7,44,130,.08);overflow:hidden}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.6rem;padding:.85rem 1rem;font-weight:900;color:#072c82;font-size:1.02rem}
+summary::-webkit-details-marker{display:none}
+summary .seta{margin-left:auto;color:#0b4dd8;font-size:1.1rem;transition:transform .2s}
+details[open] summary .seta{transform:rotate(180deg)}
+summary small{display:block;font-weight:600;color:#64748b;font-size:.82rem;margin-top:.1rem}
+.corpo{padding:0 1rem 1rem;color:#475569;line-height:1.5}
+.corpo p{margin:.2rem 0 .6rem}
+.news a{display:block;padding:.65rem 0;border-top:1px solid #e2e8f0;color:#072c82;font-weight:700;text-decoration:none;line-height:1.4;font-size:.97rem}
+input,textarea,select{width:100%;border:1px solid #cbd5e1;border-radius:.8rem;padding:.7rem;margin:.3rem 0;font-size:1rem;font-family:inherit}
+.send{width:100%;border:0;border-radius:999px;background:linear-gradient(90deg,#0ea5e9,#0b4dd8);color:#fff;font-weight:900;padding:.8rem;margin-top:.45rem;cursor:pointer;font-size:1rem}
+.bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:45rem;background:#fff;border-top:1px solid #e2e8f0;display:grid;grid-template-columns:repeat(6,1fr);padding:.45rem 0 calc(.45rem + env(safe-area-inset-bottom));z-index:10}
+.bottom div{text-align:center;color:#0b4dd8;font-size:.78rem;font-weight:700}
+.bottom .ic{font-size:1.25rem;display:block}
+.bottom .jovens{color:#9333ea}
+.bottom .jovens .ic{width:3rem;height:3rem;margin:-1.5rem auto 0;background:#9333ea;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 6px 16px rgba(147,51,234,.45)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="prev">PRÉVIA — ainda não está no aplicativo</div>
+<div class="top">
+<img src="/logo-radio.png" alt="Rádio Amarante Gospel">
+<div class="letreiro" id="letreiro">♪ Rádio Amarante Gospel — Louvor, Palavra e avivamento</div>
+<button class="play" id="play" aria-label="Ouvir a rádio">▶</button>
+</div>
+<div class="band"><div class="row">
+<button class="comp" type="button">Compartilhar</button>
+<button class="ora" type="button" onclick="abrir('cx-oracao')">🙏 Pedir oração</button>
+</div></div>
+<div class="palavra"><h3>📖 PALAVRA DO DIA</h3>
+<p>“O Senhor é a minha força e o meu escudo; nele o meu coração confia, e dele recebo ajuda.”<br><b style="color:#7e22ce">Salmos 28:7</b></p></div>
+
+<nav class="menu">
+<button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">📻 Rádio</button>
+<button type="button" onclick="abrir('cx-brasil')">📰 Notícias</button>
+<button type="button" onclick="abrir('cx-louvor')">🎵 Pedir Som</button>
+<button type="button" onclick="abrir('cx-oracao')">🙏 Oração</button>
+</nav>
+
+<div class="caixas">
+<details id="cx-prog">
+<summary>🛠️<span>Programação<small>Horários dos programas</small></span><span class="seta">▾</span></summary>
+<div class="corpo"><p>Programação em andamento — em breve vai funcionar aqui, com os horários de cada programa da Rádio Amarante Gospel.</p></div>
+</details>
+
+<details id="cx-brasil">
+<summary>🇧🇷<span>Notícias do Brasil<small>Toque para ver as manchetes</small></span><span class="seta">▾</span></summary>
+<div class="corpo"><div class="news" id="news-brasil"><p>Carregando notícias…</p></div>
+<button class="send" type="button" onclick="carregar('brasil')">Atualizar</button></div>
+</details>
+
+<details id="cx-gospel">
+<summary>✝️<span>Notícias Gospel<small>Toque para ver as manchetes</small></span><span class="seta">▾</span></summary>
+<div class="corpo"><div class="news" id="news-gospel"><p>Carregando notícias…</p></div>
+<button class="send" type="button" onclick="carregar('gospel')">Atualizar</button></div>
+</details>
+
+<details id="cx-louvor">
+<summary>🎵<span>Peça seu Louvor<small>Nome, música e cidade</small></span><span class="seta">▾</span></summary>
+<div class="corpo">
+<p>Envie seu pedido para a programação sem sair do player.</p>
+<input placeholder="Seu nome *"><input placeholder="Música *"><input placeholder="Cidade *">
+<button class="send" type="button">Enviar Pedido</button>
+<button class="send" type="button">Enviar pelo WhatsApp — em breve</button>
+</div>
+</details>
+
+<details id="cx-oracao">
+<summary>🙏<span>Oração &amp; Mural<small>Pedido de oração ou recado</small></span><span class="seta">▾</span></summary>
+<div class="corpo">
+<p>Deixe um pedido de oração ou um recado para os ouvintes.</p>
+<select><option>🙏 Pedido de Oração</option><option>💬 Comentário</option></select>
+<input placeholder="Seu nome *"><textarea rows="3" placeholder="Mensagem *"></textarea>
+<button class="send" type="button">Publicar no Mural</button>
+</div>
+</details>
+</div>
+</div>
+
+<nav class="bottom">
+<div><span class="ic">⌂</span>Início</div>
+<div><span class="ic">📖</span>Palavra</div>
+<div><span class="ic">☑</span>Planos</div>
+<div class="jovens"><span class="ic">🔥</span>Jovens</div>
+<div><span class="ic">♪</span>Hinos</div>
+<div><span class="ic">🎓</span>Estudos</div>
+</nav>
+
+<script>
+var audio=new Audio();audio.preload="none";audio.src="https://stream.zeno.fm/emmn3mzxd48uv";
+var play=document.getElementById("play");
+play.onclick=function(){
+ if(audio.paused){audio.play().catch(function(){});play.textContent="⏸";}
+ else{audio.pause();audio.removeAttribute("src");audio.load();audio.src="https://stream.zeno.fm/emmn3mzxd48uv";play.textContent="▶";}
+};
+function abrir(id){var d=document.getElementById(id);if(!d)return;d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"});}
+var FEEDS={brasil:"https://g1.globo.com/rss/g1/",gospel:"https://www.gospelprime.com.br/feed/"};
+function carregar(k){
+ var box=document.getElementById("news-"+k);box.innerHTML="<p>Carregando notícias…</p>";
+ fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(FEEDS[k]))
+ .then(function(r){return r.json()}).then(function(d){
+  var items=(d&&d.items)||[];
+  if(!items.length){box.innerHTML="<p>Sem notícias agora. Toque em Atualizar.</p>";return;}
+  box.innerHTML="";
+  items.slice(0,8).forEach(function(it){
+   var a=document.createElement("a");a.textContent=it.title||"Notícia";a.href=it.link||"#";a.target="_blank";a.rel="noopener";box.appendChild(a);
+  });
+ }).catch(function(){box.innerHTML="<p>Não foi possível carregar agora. Toque em Atualizar.</p>";});
+}
+carregar("brasil");carregar("gospel");
+</script>
+</body>
+</html>
