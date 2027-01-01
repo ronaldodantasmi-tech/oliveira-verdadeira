@@ -4640,7 +4640,7 @@ body.filmes-lock nav.bottom{display:none!important}
           }
         })();
         var topo=el("div","shorts-topo");
-        topo.innerHTML="<span>🔥 Shorts Gospel</span>";
+        topo.innerHTML="<span style='font-family:Georgia,serif;color:#38bdf8;line-height:.95'><small style='display:block;letter-spacing:.35em;font-size:11px'>OLIVEIRA</small><b style='font-size:26px;letter-spacing:.08em'>SHORTS</b></span><span style='border:1.5px solid #38bdf8;color:#38bdf8;border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px'>↻ Loop: LIGADO</span>";
         var btnSom=el("button","shorts-som","🔇 Ativar som");
         btnSom.type="button";
         topo.appendChild(btnSom);
@@ -4700,7 +4700,7 @@ body.filmes-lock nav.bottom{display:none!important}
           inicioAtual=Date.now();
           gosto.vistos[VIDEOS[i].id]=(gosto.vistos[VIDEOS[i].id]||0)+1;
           salvarGosto();
-          frames[i].src="https://www.youtube-nocookie.com/embed/"+VIDEOS[i].id+"?rel=0&playsinline=1&enablejsapi=1&autoplay=1&mute=1";
+          frames[i].src="https://www.youtube-nocookie.com/embed/"+VIDEOS[i].id+"?rel=0&playsinline=1&enablejsapi=1&autoplay=1&mute=1&loop=1&playlist="+VIDEOS[i].id;
           if(somLigado)liberarSom(frames[i]);
         }
         function ligarAcoes(item){
