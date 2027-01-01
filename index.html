@@ -2858,6 +2858,8 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
       .shorts-leg b{display:block;font-size:1.05rem;margin-bottom:.25rem}
       .shorts-acoes{position:absolute;right:.7rem;bottom:1.6rem;z-index:5;display:grid;gap:1rem;text-align:center;color:#fff;font-size:.75rem;font-weight:700}
       .shorts-acoes span{display:flex;width:3rem;height:3rem;border-radius:50%;background:rgba(255,255,255,.2);align-items:center;justify-content:center;font-size:1.35rem;margin:0 auto .2rem}
+      nav.bottom button[data-tab="shorts"]{color:#e62117}
+      nav.bottom button[data-tab="shorts"] svg{background:#e62117;color:#fff;border-radius:9999px}
       .shorts-topo{position:sticky;top:0;z-index:6;background:#000;color:#fff;padding:.7rem 1rem;font-weight:900;font-size:1.1rem}
       nav.bottom {
         position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
@@ -4431,12 +4433,26 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
         var feed=el("div","shorts-feed");
         VIDEOS.forEach(function(v,i){
           var d=el("section","shorts-item");
-          d.innerHTML="<iframe loading='lazy' allow='accelerometer; autoplay; encrypted-media; picture-in-picture' allowfullscreen src='https://www.youtube-nocookie.com/embed/"+v.id+"?rel=0&playsinline=1'></iframe>"+
+          d.innerHTML="<iframe loading='lazy' allow='accelerometer; autoplay; encrypted-media; picture-in-picture' allowfullscreen src='https://www.youtube-nocookie.com/embed/"+v.id+"?rel=0&playsinline=1&enablejsapi=1&mute=1'></iframe>"+
           "<div class='shorts-leg'><b>"+v.t+"</b><span>"+v.s+"</span></div>"+
           "<div class='shorts-acoes'><div><span>❤️</span>Amém</div><div><span>🙏</span>Oração</div></div>";
           feed.appendChild(d);
         });
         app.appendChild(feed);
+        /* Autoplay estilo TikTok: o vídeo visível toca sozinho (começa
+           mudo por regra do navegador; tocar no vídeo libera o som) e
+           os outros pausam ao rolar. */
+        function ytCmd(frame,func){try{frame.contentWindow.postMessage(JSON.stringify({event:"command",func:func,args:[]}),"*");}catch(e){}}
+        var frames=feed.querySelectorAll("iframe");
+        var obs=new IntersectionObserver(function(entries){
+          entries.forEach(function(en){
+            var f=en.target.querySelector("iframe");
+            if(en.isIntersecting&&en.intersectionRatio>0.6){ytCmd(f,"playVideo");}
+            else{ytCmd(f,"pauseVideo");}
+          });
+        },{root:feed,threshold:[0.6]});
+        feed.querySelectorAll(".shorts-item").forEach(function(it){obs.observe(it);});
+        setTimeout(function(){if(frames[0])ytCmd(frames[0],"playVideo");},1200);
       }
       function renderFilmes(){
         var FILMES=[
