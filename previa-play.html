@@ -1,0 +1,113 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Oliveira Play — Prévia</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#fff;background:radial-gradient(120% 60% at 50% 0,#16283f 0,#10131a 45%,#0c0e12 100%);min-height:100dvh;padding-bottom:7rem}
+.topo{display:flex;align-items:center;gap:.7rem;padding:1rem 1.1rem .6rem}
+.logo{font-family:"Cormorant Garamond",serif;color:#38bdf8;line-height:.9}.logo small{display:block;font-size:1rem;letter-spacing:.35em}.logo b{font-size:2.1rem;letter-spacing:.12em}
+.pilula{margin-left:auto;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:#38bdf8;font-weight:700;border-radius:999px;padding:.65rem 1.1rem}
+.menu{width:3rem;height:3rem;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:#fff;font-size:1.2rem}
+.car{display:flex;gap:.7rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.6rem 9vw;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.slide{flex:0 0 82vw;max-width:24rem;scroll-snap-align:center;position:relative;border-radius:26px;overflow:hidden;aspect-ratio:3/4.1;background:#000}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide .grad{position:absolute;inset:auto 0 0;padding:4rem 1.2rem 1.4rem;text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.88))}
+.leg{letter-spacing:.3em;font-size:.72rem;text-transform:uppercase;opacity:.9}
+.slide h2{font-size:2rem;line-height:1.12;margin:.5rem 0 1rem}
+.assistir{background:#1d9bf0;color:#04121f;border:0;border-radius:999px;padding:.95rem 2rem;font-size:1.05rem;font-weight:800;box-shadow:0 8px 30px rgba(29,155,240,.45)}
+.dots{display:flex;gap:.5rem;justify-content:center;padding:.9rem}.dots i{width:.55rem;height:.55rem;border-radius:50%;background:#555}.dots i.on{width:.95rem;height:.95rem;background:#38bdf8;border:3px solid #fff;margin-top:-.2rem}
+.sec{padding:.4rem 1.1rem}.sec h3{font-size:1.45rem;display:flex;align-items:center;gap:.7rem}.sec h3 span{margin-left:auto;width:2.4rem;height:2.4rem;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center}
+.fileira{display:flex;gap:.8rem;overflow-x:auto;padding:.9rem 1.1rem;scrollbar-width:none}.fileira::-webkit-scrollbar{display:none}
+.card{flex:0 0 72vw;max-width:20rem}.card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;display:block}.card p{font-weight:700;margin-top:.45rem}.card small{opacity:.7}
+.barra{position:fixed;left:.8rem;right:.8rem;bottom:1rem;display:flex;background:rgba(18,22,30,.72);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:.45rem;z-index:9}
+.barra button{flex:1;background:none;border:0;color:#fff;font-size:.72rem;padding:.45rem 0;border-radius:999px}.barra button.on{background:rgba(255,255,255,.14);color:#38bdf8}.barra .ic{display:block;font-size:1.25rem}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:20;display:none;flex-direction:column}.modal.aberto{display:flex}
+.modal .cab{display:flex;align-items:center;gap:.8rem;padding:1rem}.modal .cab b{flex:1}
+.modal button{background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:999px;padding:.55rem .9rem;font-weight:700}
+.tela{aspect-ratio:16/9;background:#000}.tela iframe,.tela video{width:100%;height:100%;border:0}
+.ctrl{display:flex;gap:.6rem;justify-content:center;padding:1rem;flex-wrap:wrap}
+.aviso{position:fixed;top:.6rem;left:50%;transform:translateX(-50%);background:#f5b921;color:#111;font-weight:800;border-radius:999px;padding:.3rem .9rem;font-size:.75rem;z-index:30}
+</style></head><body>
+<div class="aviso">PRÉVIA — não é o app oficial</div>
+<header class="topo"><div class="logo"><small>OLIVEIRA</small><b>PLAY</b></div><button class="pilula">♡ Ofertar</button><button class="menu" onclick="alert('Congregação Oliveira Verdadeira\nRua Rio Branco, esquina com Rua 31 de Março, Centro\nAmarante do Maranhão-MA')">≡</button></header>
+<div class="car" id="car"></div><div class="dots" id="dots"></div>
+<section class="sec"><h3>Você Também Pode Gostar <span>›</span></h3></section>
+<div class="fileira" id="fileira"></div>
+<section class="sec"><h3>Pra Família <span>›</span></h3></section>
+<div class="fileira" id="familia"></div>
+<nav class="barra"><button class="on"><span class="ic">⌂</span>Início</button><button><span class="ic">🎬</span>Filmes</button><button><span class="ic">✦</span>Extras</button><button><span class="ic">🔖</span>Salvos</button><button><span class="ic">⌕</span>Pesquisa</button></nav>
+<div class="modal" id="modal"><div class="cab"><b id="mtitulo"></b><button onclick="salvar()">🔖 Salvar</button><button onclick="compartilhar()">↗ Compartilhar</button><button onclick="fechar()">✕</button></div>
+<div class="tela" id="tela"></div>
+<div class="ctrl"><button onclick="cmd('seek',-10)">⏪ 10s</button><button id="pp" onclick="cmd('toggle')">⏸ Pausar</button><button onclick="cmd('seek',10)">10s ⏩</button><button onclick="vel()">Velocidade</button><button onclick="telaCheia()">⛶ Tela cheia</button></div></div>
+<script>
+var FILMES=[
+         {t:"Virtudes da Graça",d:"NOVO · Juventude e fé · Graça Filmes",cat:"Pra família",yt:"8YeTKhM-JCE",novo:1},
+         {t:"Votos de Amor",d:"NOVO · Romance cristão · Graça Filmes",cat:"Pra família",yt:"9TSkC63L8NI",novo:1},
+         {t:"Fé e Esperança",d:"NOVO · Drama jovem · Swen",cat:"Pra família",yt:"MOTYYULt-Is",novo:1},
+         {t:"Confiança Traída",d:"NOVO · Jó nos dias de hoje · Swen",cat:"Filmes com pessoas",yt:"MC4Ns_plNhc",novo:1},
+         {t:"Sob a Escada de Jacó",d:"NOVO · Fatos reais · Perseguição",cat:"Filmes com pessoas",yt:"_xeiSPv7Ahc",novo:1},
+         {t:"O Evangelho: Quem É Jesus",d:"NOVO · Documentário · Legendado",cat:"Filmes com pessoas",yt:"ZKq0DiKphv4",novo:1},
+         {t:"JESUS",d:"Filme completo · 128 min · Dublado",cat:"Filmes com pessoas",id:"5Sv2Z4ef1ZdpPDLv9SJdQW02Neijvch0102r9E3oHryjjI"},
+         {t:"Magdalena",d:"Drama · Dublado",cat:"Filmes com pessoas",id:"EE4hgV2fQtUKRFXqcjN5zM9XH402OhXNkWmVUAJKlYdM"},
+         {t:"Meu Último Dia",d:"Anime · 9 min · Juventude",cat:"Desenhos",id:"02IEhgCvvwxTQQxSWUm8XlwyAb7X5KAckJqSrMY4Y4i00"},
+         {t:"História de Jesus para Crianças",d:"Família · Dublado",cat:"Pra família",id:"00oLpLyUlBYqT7UGy2raIapbuavhHL01BRppZe43YS00P8"},
+         {t:"Testemunha Escolhida",d:"Animação · Maria Madalena",cat:"Desenhos",id:"ShNfTDdIWL101DPGrxU01Znud5qI3DYR2sqxvcd3puZjE"},
+         {t:"No Tempo de Deus",d:"Drama gospel · Swen Filmes",cat:"Filmes com pessoas",yt:"Ee4vWWdfF-M"},
+         {t:"Getsêmani",d:"Filme oficial · 100Hz Studio",cat:"Filmes com pessoas",yt:"Lyiv2NvN9gk"},
+         {t:"Potencial Sem Limites",d:"Drama · Swen Filmes",cat:"Filmes com pessoas",yt:"isNHzCdyK1U"},
+         {t:"Doce Surpresa",d:"Família · Swen Filmes",cat:"Pra família",yt:"Pd5VT1rpAss"},
+         {t:"Coisas Descartadas",d:"Drama · Swen Filmes",cat:"Filmes com pessoas",yt:"a8-ZsR4v1ko"},
+         {t:"Os Jovens Crentes",d:"Juventude · Swen Filmes",cat:"Pra família",yt:"cF9WBENxlfo"},
+         {t:"Onde Está Deus?",d:"Drama · Swen Filmes",cat:"Filmes com pessoas",yt:"YWWK7U8GKhw"},
+         {t:"Os Dez Mandamentos",d:"Animação · Swen Filmes",cat:"Desenhos",yt:"H9tydKGjXRk"},
+         {t:"Salvo Pela Graça",d:"Família · Swen Filmes",cat:"Pra família",yt:"W5cf3JESNQ0"},
+         {t:"Ester — Por um Tempo",d:"Bíblico · Swen Filmes",cat:"Filmes com pessoas",yt:"FS_vDT7Xj0o"},
+         {t:"Uma Questão de Fé",d:"Drama · Swen Filmes",cat:"Filmes com pessoas",yt:"4lvXc1K_NSU"},
+         {t:"Últimos Dias no Deserto",d:"Bíblico · Swen Filmes",cat:"Filmes com pessoas",yt:"wKDNSELuP4c"},
+         {t:"O Presente Perfeito",d:"Família · Graça Filmes",cat:"Pra família",yt:"6k26eDnPiC4"},
+         {t:"O Caminho para a Eternidade 2",d:"Família · Graça Filmes",cat:"Pra família",yt:"oBjZgVW403M"},
+{t:"A História de Ester",d:"Bíblico · Graça Filmes",cat:"Filmes com pessoas",yt:"2eNHGSAWb24"},
+{t:"Victor",d:"Superação · Graça Filmes",cat:"Filmes com pessoas",yt:"I5PKs7SU5Po"},
+{t:"À Procura da Liberdade",d:"Histórico · Graça Filmes",cat:"Pra família",yt:"24ZqdI0Cvao"},
+{t:"A Luz da Liberdade",d:"Histórico · Swen",cat:"Pra família",yt:"keOMnDi54W4"},
+{t:"Um Toque de Felicidade",d:"Natal · Swen",cat:"Pra família",yt:"Vbr8jgiV6Ro"},
+{t:"Mr. Blue Sky",d:"Família · Swen",cat:"Pra família",yt:"sMQ31A2dKOE"},
+{t:"Conexões",d:"Perdão · Graça Filmes",cat:"Filmes com pessoas",yt:"raEcEUoMxtw"},
+{t:"Uma Lição Inesquecível",d:"Comédia família · Swen",cat:"Pra família",yt:"f299meE9cVA"},
+{t:"Uma Nova Chance para Amar",d:"Família · Swen",cat:"Pra família",yt:"WkgpNzMsGxc"},
+{t:"O Medalhão Perdido",d:"Aventura família · Swen",cat:"Pra família",yt:"B2BhVzH209M"},
+{t:"O Amor de uma Família",d:"Família · Swen",cat:"Pra família",yt:"2Ces2VmRRes"},
+{t:"O Recomeço da Fé",d:"Fé · Swen",cat:"Pra família",yt:"xjtJxcAd1cw"},
+{t:"Mensagem de Esperança",d:"Fé · Swen",cat:"Pra família",yt:"Q2Im1Mljhb8"},
+{t:"O Poder do Perdão",d:"Família · Swen",cat:"Pra família",yt:"_nF7BCRlpRs"},
+{t:"A Ilha do Impy",d:"Desenho · Swen",cat:"Desenhos",yt:"zznd3kFudls"},
+{t:"Turma da Luta",d:"Família · Swen",cat:"Pra família",yt:"TvhCdC6VTf8"},
+{t:"Rose — Ep. 1",d:"Série jovem · inglês",cat:"Séries juventude",yt:"UcQ9ufo4L8E"},
+{t:"Rose — Ep. 2",d:"Série jovem · inglês",cat:"Séries juventude",yt:"z8HlkHrpwOE"},
+{t:"Midinho — Jonas e o Grande Peixe",d:"Desenho bíblico infantil",cat:"Desenhos",yt:"c1aW_QpR3dA"},
+{t:"3 Palavrinhas — Filho Pródigo",d:"História bíblica infantil",cat:"Desenhos",yt:"RpnH4LwsePE"},
+{t:"Midinho — Compilado de Histórias",d:"Desenho bíblico infantil",cat:"Desenhos",yt:"ZIoduT0zJBM"},
+{t:"Legião",d:"Animação · Jesus liberta",cat:"Desenhos",id:"jqFfdEXcc84KMpN37wdbA7VrYkmMLUUI1Al0201sNEjZc"},
+         {t:"Atos dos Apóstolos",d:"Filme · Bíblia",cat:"Filmes com pessoas",id:"3ZCDGLQGwDw4uhQtqwcFHbx7MgQn00TDorZNnWEzw9H00"}
+        ];
+function capa(f){return f.yt?"https://i.ytimg.com/vi/"+f.yt+"/hqdefault.jpg":"https://image.mux.com/"+f.id+"/thumbnail.jpg?width=640&height=800&fit_mode=crop";}
+var destaque=FILMES.slice(0,5);
+car.innerHTML=destaque.map(function(f,i){return '<article class="slide"><img src="'+capa(f)+'"><div class="grad"><div class="leg">Filme · Dublado PT-BR</div><h2>'+f.t+'</h2><button class="assistir" onclick="abrir('+FILMES.indexOf(f)+')">▶ Assistir agora</button></div></article>';}).join("");
+dots.innerHTML=destaque.map(function(_,i){return '<i class="'+(i==0?'on':'')+'"></i>';}).join("");
+car.onscroll=function(){var i=Math.round(car.scrollLeft/(car.children[0].offsetWidth+12));[...dots.children].forEach(function(d,j){d.className=j==i?'on':'';});};
+function cards(el,lista){el.innerHTML=lista.map(function(f){return '<article class="card" onclick="abrir('+FILMES.indexOf(f)+')"><img loading="lazy" src="'+capa(f)+'"><p>'+f.t+'</p><small>'+f.d+'</small></article>';}).join("");}
+cards(fileira,FILMES.slice(5,17));
+cards(familia,FILMES.filter(function(f){return f.cat=="Pra família";}).slice(0,10));
+var atual=null,tocando=true,veloc=1;
+function abrir(i){atual=FILMES[i];mtitulo.textContent=atual.t;modal.classList.add("aberto");tocando=true;pp.textContent="⏸ Pausar";
+ tela.innerHTML=atual.yt?'<iframe id="vid" allow="autoplay; fullscreen" allowfullscreen src="https://www.youtube-nocookie.com/embed/'+atual.yt+'?autoplay=1&playsinline=1&enablejsapi=1&rel=0"></iframe>'
+ :'<video id="vid" controls autoplay playsinline src="https://stream.mux.com/'+atual.id+'.m3u8"></video>';}
+function fechar(){modal.classList.remove("aberto");tela.innerHTML="";}
+function yt(func,args){var v=document.getElementById("vid");if(v&&v.tagName=="IFRAME")v.contentWindow.postMessage(JSON.stringify({event:"command",func:func,args:args||[]}),"*");}
+function cmd(tipo,seg){var v=document.getElementById("vid");if(!v)return;
+ if(tipo=="toggle"){tocando=!tocando;pp.textContent=tocando?"⏸ Pausar":"▶ Assistir";if(v.tagName=="VIDEO"){tocando?v.play():v.pause();}else yt(tocando?"playVideo":"pauseVideo");}
+ if(tipo=="seek"){if(v.tagName=="VIDEO")v.currentTime+=seg;else yt("seekTo",[0,true]);}}
+function vel(){veloc=veloc>=2?0.5:veloc+0.5;var v=document.getElementById("vid");if(v&&v.tagName=="VIDEO")v.playbackRate=veloc;else yt("setPlaybackRate",[veloc]);alert("Velocidade: "+veloc+"x");}
+function telaCheia(){var v=document.getElementById("vid");if(v&&v.requestFullscreen)v.requestFullscreen();}
+function salvar(){alert("Salvo em Minha lista ✓");}
+function compartilhar(){if(navigator.share)navigator.share({title:atual.t,text:atual.t+" — Oliveira Play"});}
+</script></body></html>
