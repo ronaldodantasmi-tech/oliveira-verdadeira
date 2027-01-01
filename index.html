@@ -2861,7 +2861,9 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
       nav.bottom button[data-tab="shorts"]{color:#e62117 !important}
       nav.bottom button[data-tab="shorts"] span{color:#e62117 !important;font-weight:800}
       nav.bottom button[data-tab="shorts"] svg{background:#e62117 !important;color:#fff !important;border-radius:9999px}
-      .shorts-topo{position:sticky;top:0;z-index:6;background:#000;color:#fff;padding:.7rem 1rem;font-weight:900;font-size:1.1rem}
+      .shorts-topo{position:sticky;top:0;z-index:6;background:#000;color:#fff;padding:.7rem 1rem;font-weight:900;font-size:1.1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+      .shorts-som{border:0;border-radius:999px;background:#e62117;color:#fff;font-weight:900;padding:.55rem .9rem;font-size:.95rem;box-shadow:0 4px 16px rgba(0,0,0,.45)}
+      .shorts-som.ligado{background:#16a34a}
       nav.bottom {
         position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
         border-top: 1px solid #c9dcf7; background: rgba(255, 255, 255, 0.98);
@@ -4406,17 +4408,21 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
       function renderShorts(){
         var VIDEOS=[
  {id:"OkPg7LmzuiM",t:"A escada de Jacó não era elevador!",s:"Pr. Geziel Gomes"},
+ {id:"yfCyMDRIXac",t:"Tanque, piscina ou mar?",s:"Pr. Geziel Gomes"},
  {id:"YLOjfP3fmVU",t:"A quebra da unidade é derrota!",s:"Pr. Silas Malafaia"},
  {id:"md_3Bztb5h0",t:"Deus conhece teu trabalho",s:"Pr. Isaías de Oliveira • Salmos 139"},
  {id:"HJCRh0ZX9pg",t:"Não tenha medo: o grande Eu Sou está com você",s:"Pr. Hernandes Dias Lopes"},
+ {id:"1nX8jzE7cvg",t:"Pra Deus, quanto pior, melhor!",s:"Pr. Geziel Gomes"},
  {id:"AAOlpS4ATyI",t:"O diabo só respeita canela de fogo",s:"Pr. Marco Feliciano"},
  {id:"58HUgeFqehM",t:"Compra o que não precisa",s:"Pr. Cláudio Duarte"},
  {id:"1y5sZUegCK0",t:"Deus não vai perder você!",s:"Pr. Napoleão Falcão"},
  {id:"F7p9JgEMc-o",t:"O Rei que reconhecia precisar de um Pastor",s:"Pr. Gilmar Santos • Salmo 23"},
+ {id:"WzZFT-hkbuE",t:"Aprendendo com a fidelidade de Abraão",s:"Pr. Geziel Gomes"},
  {id:"Qxzg8xC1lk4",t:"A graça chegou",s:"Pr. Elson de Assis"},
  {id:"tq4TGtLCTao",t:"Deixe Deus escrever sua história!",s:"Deive Leonardo"},
  {id:"ym_-3D-P0LM",t:"Tão falando de você pelas costas. Ouça isso!",s:"Bispo Bruno Leonardo"},
  {id:"sJH5U1mIfho",t:"Ninguém arranca você de onde Deus te colocou",s:"Bispo Jadson Santos"},
+ {id:"SYoQ31cawHw",t:"Geziel representou o Brasil evangélico na Constituição de 1988",s:"Pr. Geziel Gomes"},
  {id:"3Y0AAgR7KhY",t:"Eu creio no que a Bíblia diz",s:"Elizete Malafaia • PodCrê 🎙️"},
  {id:"btdQ7UBpqDA",t:"A comparação é a mãe da frustração",s:"Pr. Mac Anderson • PodCrê 🎙️"},
  {id:"rrHy_lh88z0",t:"Sonda-me, Deus",s:"Pr. Isaías de Oliveira • Salmo 139"},
@@ -4432,31 +4438,67 @@ body.filmes-lock footer,body.filmes-lock .site-footer{display:none!important}
  {id:"TDuHOhs0QJM",t:"Filho pródigo ou seu irmão — quem é você?",s:"Confronto Bíblico 🎙️"},
  {id:"TtL5TrXK1X8",t:"Testemunho do Pr. Raphael Abdalla",s:"PodCrê 🎙️"}
 ];
-        var topo=el("div","shorts-topo","🔥 Shorts Gospel");
+        var topo=el("div","shorts-topo");
+        topo.innerHTML="<span>🔥 Shorts Gospel</span>";
+        var btnSom=el("button","shorts-som","🔇 Ativar som");
+        btnSom.type="button";
+        topo.appendChild(btnSom);
         app.appendChild(topo);
         var feed=el("div","shorts-feed");
         VIDEOS.forEach(function(v,i){
           var d=el("section","shorts-item");
-          d.innerHTML="<iframe loading='lazy' allow='accelerometer; autoplay; encrypted-media; picture-in-picture' allowfullscreen src='https://www.youtube-nocookie.com/embed/"+v.id+"?rel=0&playsinline=1&enablejsapi=1&mute=1'></iframe>"+
+          d.style.backgroundImage="url(https://i.ytimg.com/vi/"+v.id+"/hqdefault.jpg)";
+          d.style.backgroundSize="cover";
+          d.style.backgroundPosition="center";
+          d.innerHTML="<iframe title='"+v.t.replace(/'/g,"")+"' allow='accelerometer; autoplay; encrypted-media; picture-in-picture' allowfullscreen></iframe>"+
           "<div class='shorts-leg'><b>"+v.t+"</b><span>"+v.s+"</span></div>"+
           "<div class='shorts-acoes'><div><span>❤️</span>Amém</div><div><span>🙏</span>Oração</div></div>";
           feed.appendChild(d);
         });
         app.appendChild(feed);
-        /* Autoplay estilo TikTok: o vídeo visível toca sozinho (começa
-           mudo por regra do navegador; tocar no vídeo libera o som) e
-           os outros pausam ao rolar. */
-        function ytCmd(frame,func){try{frame.contentWindow.postMessage(JSON.stringify({event:"command",func:func,args:[]}),"*");}catch(e){}}
+        /* Autoplay estilo TikTok de verdade: só o vídeo da tela carrega,
+           já com autoplay=1; ao rolar, o anterior é descarregado e o
+           novo entra tocando sozinho, sem precisar apertar play.
+           O som começa mudo por regra do celular; um toque em
+           "Ativar som" libera e os próximos já entram com som. */
         var frames=feed.querySelectorAll("iframe");
+        var atual=-1, somLigado=false;
+        function ytCmd(frame,func,args){try{frame.contentWindow.postMessage(JSON.stringify({event:"command",func:func,args:args||[]}),"*");}catch(e){}}
+        function liberarSom(frame){
+          [250,800,1600].forEach(function(ms){setTimeout(function(){
+            ytCmd(frame,"unMute");ytCmd(frame,"setVolume",[100]);ytCmd(frame,"playVideo");
+          },ms);});
+        }
+        function ativar(i){
+          if(i===atual||!VIDEOS[i])return;
+          if(atual>=0&&frames[atual])frames[atual].removeAttribute("src");
+          atual=i;
+          frames[i].src="https://www.youtube-nocookie.com/embed/"+VIDEOS[i].id+"?rel=0&playsinline=1&enablejsapi=1&autoplay=1&mute=1";
+          if(somLigado)liberarSom(frames[i]);
+        }
+        btnSom.addEventListener("click",function(){
+          somLigado=true;
+          btnSom.textContent="🔊 Som ligado";
+          btnSom.classList.add("ligado");
+          if(atual>=0)liberarSom(frames[atual]);
+        });
         var obs=new IntersectionObserver(function(entries){
           entries.forEach(function(en){
-            var f=en.target.querySelector("iframe");
-            if(en.isIntersecting&&en.intersectionRatio>0.6){ytCmd(f,"playVideo");}
-            else{ytCmd(f,"pauseVideo");}
+            if(en.isIntersecting&&en.intersectionRatio>0.6){
+              ativar(Array.prototype.indexOf.call(feed.children,en.target));
+            }
           });
         },{root:feed,threshold:[0.6]});
         feed.querySelectorAll(".shorts-item").forEach(function(it){obs.observe(it);});
-        setTimeout(function(){if(frames[0])ytCmd(frames[0],"playVideo");},1200);
+        var rolando=null;
+        feed.addEventListener("scroll",function(){
+          clearTimeout(rolando);
+          rolando=setTimeout(function(){
+            var h=feed.clientHeight||1;
+            ativar(Math.max(0,Math.min(VIDEOS.length-1,Math.round(feed.scrollTop/h))));
+          },120);
+        },{passive:true});
+        ativar(0);
       }
       function renderFilmes(){
         var FILMES=[
