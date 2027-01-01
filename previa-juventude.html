@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prévia — Nova Aba Juventude | Oliveira Verdadeira</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root { --bg:#e8eef7; --ink:#16283f; --royal:#1d4ed8; }
+    body { font-family: system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--ink); }
+    .serif { font-family: Georgia, Cambria, serif; }
+    .grad-culto { background: linear-gradient(135deg, #0046b8, #0057ff, #1d8cf8); }
+    .grad-diario { background: linear-gradient(135deg, #4a148c, #9c1a6d, #e65100); }
+    .grad-maratona { background: linear-gradient(135deg, #0b1d45, #1d3580, #3d2c8d); }
+    .grad-quiz { background: linear-gradient(135deg, #312e81, #6d28d9, #b45309); }
+    .grad-proposta { background: linear-gradient(145deg, #0a1f44, #17366f, #0f2547); }
+    .bar { display:inline-block; width:4px; height:18px; border-radius:99px; background:var(--royal); margin-right:8px; vertical-align:middle; }
+  </style>
+</head>
+<body class="pb-24">
+  <!-- Faixa de prévia -->
+  <div class="bg-amber-400 text-slate-900 text-center text-[11px] font-bold px-3 py-1.5">PRÉVIA para aprovação — ainda não está no app oficial</div>
+
+  <!-- Cabeçalho fixo com sino em português (não abre popup automático) -->
+  <header class="bg-[#1d4ed8] text-white px-4 py-3 flex items-center justify-between sticky top-0 z-20">
+    <div>
+      <div class="text-[10px] uppercase tracking-widest text-blue-100">Congregação</div>
+      <div class="serif font-bold text-base leading-tight">Oliveira Verdadeira</div>
+    </div>
+    <button id="bellBtn" class="px-3 py-1.5 rounded-full bg-white/15 text-xs font-semibold">🔔 Avisos</button>
+  </header>
+
+  <!-- Título + 4 pílulas fixas -->
+  <div class="sticky top-[56px] z-10 bg-[#e8eef7]/95 backdrop-blur px-4 pt-3 pb-2.5 border-b border-slate-300/50">
+    <div class="flex items-center justify-between mb-2">
+      <h1 class="serif font-bold text-xl text-[#102a4d] flex items-center"><span class="bar"></span>Juventude</h1>
+      <span id="streakBadge" class="px-2.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold">🔥 0 dias</span>
+    </div>
+    <div class="grid grid-cols-4 gap-1.5">
+      <button data-tab="hoje" class="tab-btn py-2 rounded-full text-xs font-bold bg-blue-700 text-white">Hoje</button>
+      <button data-tab="desafios" class="tab-btn py-2 rounded-full text-xs font-bold bg-white text-slate-700 border">Desafios</button>
+      <button data-tab="participar" class="tab-btn py-2 rounded-full text-xs font-bold bg-white text-slate-700 border">Participar</button>
+      <button data-tab="encontros" class="tab-btn py-2 rounded-full text-xs font-bold bg-white text-slate-700 border">Encontros</button>
+    </div>
+  </div>
+
+  <main class="max-w-md mx-auto px-4 pt-4 space-y-3.5">
+    <!-- HOJE -->
+    <section id="tab-hoje" class="tab-panel space-y-3.5">
+      <div class="grad-culto rounded-2xl p-4 text-white shadow">
+        <div class="flex justify-between items-center mb-1">
+          <span id="cultoTag" class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-900 text-[10px] font-bold uppercase">A confirmar</span>
+          <button id="toggleCulto" class="text-[11px] underline text-blue-100">Simular confirmado (só na prévia)</button>
+        </div>
+        <h2 id="cultoTitle" class="serif font-bold text-lg">Sábado: Culto de Mocidade — a confirmar</h2>
+        <button id="cultoBtn" class="mt-3 w-full py-2.5 rounded-full bg-amber-400 text-slate-900 font-bold text-xs">🔥 Aguardando confirmação</button>
+      </div>
+
+      <div class="grad-diario rounded-2xl p-4 text-white shadow">
+        <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-900 text-[10px] font-bold uppercase">Devocional jovem · 3–4 min</span>
+        <h2 class="serif font-bold text-xl mt-1.5">Diário em Chamas</h2>
+        <p class="text-xs text-white/90 mt-1">Leitura curtinha sobre sentimentos, amizade, família e escolhas.</p>
+        <button class="mt-3 w-full py-2.5 rounded-full bg-white text-purple-900 font-bold text-xs">Ler o de hoje →</button>
+      </div>
+
+      <div class="grad-maratona rounded-2xl p-4 text-white shadow">
+        <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-900 text-[10px] font-bold uppercase">Maratona da Bíblia</span>
+        <p class="text-xs text-blue-100 mt-2">Primeiro capítulo: João 1. Quanto tempo hoje?</p>
+        <div class="flex gap-2 my-2.5">
+          <button data-min="5" class="min-btn flex-1 py-1.5 rounded-full bg-amber-400 text-slate-900 font-bold text-xs">5 min</button>
+          <button data-min="10" class="min-btn flex-1 py-1.5 rounded-full bg-white/10 text-amber-200 border border-amber-300/40 font-bold text-xs">10 min</button>
+          <button data-min="25" class="min-btn flex-1 py-1.5 rounded-full bg-white/10 text-amber-200 border border-amber-300/40 font-bold text-xs">25 min</button>
+        </div>
+        <button id="startMaratona" class="w-full py-2.5 rounded-full bg-amber-400 text-slate-900 font-bold text-xs">▶ Começar — 5 min</button>
+      </div>
+    </section>
+
+    <!-- DESAFIOS -->
+    <section id="tab-desafios" class="tab-panel hidden space-y-3.5">
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+        <h2 class="font-bold text-sm flex items-center"><span class="bar"></span>Desafio da semana</h2>
+        <p class="text-xs text-slate-600 mt-1.5">Troca 15 min de celular por 15 min de Bíblia e oração todo dia.</p>
+        <div id="weekDots" class="grid grid-cols-7 gap-1 my-3 text-center"></div>
+        <button id="checkBtn" class="w-full py-2.5 rounded-full bg-orange-500 text-white font-bold text-xs">🔥 Cumpri hoje!</button>
+      </div>
+      <div class="grad-quiz rounded-2xl p-4 text-white shadow">
+        <div class="font-bold text-sm">Quiz bíblico</div>
+        <p class="text-xs text-white/85 mt-1">Abraão, Apocalipse, Arca de Noé, Rute e mais.</p>
+        <button class="mt-3 px-4 py-2 rounded-full bg-amber-400 text-slate-900 font-bold text-xs">Jogar agora</button>
+      </div>
+    </section>
+
+    <!-- PARTICIPAR -->
+    <section id="tab-participar" class="tab-panel hidden space-y-3.5">
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+        <h2 class="font-bold text-sm flex items-center"><span class="bar"></span>Tema do próximo devocional</h2>
+        <div id="pollBox" class="space-y-2 mt-3"></div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+        <h2 class="font-bold text-sm flex items-center"><span class="bar"></span>Pergunta ao presbítero (anônima)</h2>
+        <p class="text-xs text-slate-600 mt-1">As respostas saem <strong>toda sexta aqui embaixo e no culto de sábado</strong>.</p>
+        <form id="qForm" class="mt-2.5 space-y-2">
+          <textarea id="qInput" rows="3" placeholder="Escreve tua pergunta aqui..." class="w-full rounded-xl border border-slate-300 bg-slate-50 p-2.5 text-xs"></textarea>
+          <button type="submit" class="w-full py-2.5 rounded-full bg-blue-700 text-white font-bold text-xs">Enviar pergunta</button>
+        </form>
+        <p id="qConfirm" class="hidden mt-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold p-2.5"></p>
+        <div id="ansList" class="mt-4 pt-3 border-t border-slate-100 space-y-2">
+          <p class="text-xs text-slate-500">As respostas aparecem aqui toda sexta.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENCONTROS -->
+    <section id="tab-encontros" class="tab-panel hidden space-y-3.5">
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+        <h2 class="font-bold text-sm flex items-center"><span class="bar"></span>Nosso encontro</h2>
+        <div class="flex items-center gap-2 mt-1">
+          <span class="font-bold text-sm text-blue-700">Sábado, às 19h30</span>
+          <span id="encStatus" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">A confirmar</span>
+        </div>
+        <p class="text-xs text-slate-600 mt-1">Rua Rio Branco, esq. Rua 31 de Março, Centro — Amarante do Maranhão, MA.</p>
+      </div>
+      <div class="grad-proposta rounded-2xl p-4 text-white shadow">
+        <div class="text-[10px] uppercase tracking-widest text-blue-200">Proposta 2027</div>
+        <h2 class="serif font-bold text-2xl">Poucos, mas <span class="text-amber-400">em chamas</span></h2>
+        <p class="text-xs text-blue-100 mt-1.5">Liderança: Gilciane Aquino · 1 João 2:14</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Barra inferior enxuta: 5 ícones (antes eram 9) — só na prévia, para avaliar -->
+  <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 py-2 px-3 flex justify-around items-center text-[10px] font-semibold">
+    <button class="text-slate-500">Início</button>
+    <button class="text-slate-500">Bíblia</button>
+    <button class="text-blue-700 font-bold">🔥 Jovens</button>
+    <button class="text-slate-500">Mídia</button>
+    <button class="text-slate-500">Mais</button>
+  </nav>
+
+  <script>
+    const state = {
+      cultoConfirmado: false,
+      votos: { Ansiedade: 0, Família: 0, 'Fé e dúvidas': 1, Oração: 1 }, meuVoto: null
+    };
+
+    // --- Desafio: contador salvo no aparelho ---
+    const CHAVE = 'previa-juventude-desafio-dias';
+    function hojeISO() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    function diasFeitos() {
+      try { return JSON.parse(localStorage.getItem(CHAVE) || '[]'); } catch (e) { return []; }
+    }
+    function salvarDias(dias) {
+      try { localStorage.setItem(CHAVE, JSON.stringify(dias)); } catch (e) {}
+    }
+    function streak(dias) {
+      const set = new Set(dias);
+      let n = 0;
+      const d = new Date();
+      if (!set.has(hojeISO())) d.setDate(d.getDate() - 1);
+      while (true) {
+        const iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        if (!set.has(iso)) break;
+        n++; d.setDate(d.getDate() - 1);
+      }
+      return n;
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.className = b === btn ? 'tab-btn py-2 rounded-full text-xs font-bold bg-blue-700 text-white' : 'tab-btn py-2 rounded-full text-xs font-bold bg-white text-slate-700 border';
+      });
+      window.scrollTo({ top: 0 });
+    }));
+
+    document.querySelectorAll('.min-btn').forEach(btn => btn.addEventListener('click', () => {
+      document.getElementById('startMaratona').textContent = `▶ Começar — ${btn.dataset.min} min`;
+      document.querySelectorAll('.min-btn').forEach(b => {
+        b.className = b === btn ? 'min-btn flex-1 py-1.5 rounded-full bg-amber-400 text-slate-900 font-bold text-xs' : 'min-btn flex-1 py-1.5 rounded-full bg-white/10 text-amber-200 border border-amber-300/40 font-bold text-xs';
+      });
+    }));
+
+    document.getElementById('toggleCulto').addEventListener('click', () => {
+      state.cultoConfirmado = !state.cultoConfirmado;
+      document.getElementById('cultoTag').textContent = state.cultoConfirmado ? 'Confirmado' : 'A confirmar';
+      document.getElementById('encStatus').textContent = state.cultoConfirmado ? 'Confirmado' : 'A confirmar';
+      document.getElementById('cultoTitle').textContent = state.cultoConfirmado ? 'Sábado, 19h30: Culto de Mocidade!' : 'Sábado: Culto de Mocidade — a confirmar';
+      document.getElementById('cultoBtn').textContent = state.cultoConfirmado ? '✋ Eu vou neste sábado!' : '🔥 Aguardando confirmação';
+    });
+
+    function renderDesafio() {
+      const dias = diasFeitos();
+      const feitoHoje = dias.includes(hojeISO());
+      const n = streak(dias);
+      document.getElementById('streakBadge').textContent = `🔥 ${n} ${n === 1 ? 'dia' : 'dias'}`;
+      // Bolinhas da semana (segunda a domingo), marcando os dias cumpridos
+      const agora = new Date();
+      const segunda = new Date(agora);
+      segunda.setDate(agora.getDate() - ((agora.getDay() + 6) % 7));
+      document.getElementById('weekDots').innerHTML = ['S','T','Q','Q','S','S','D'].map((letra, i) => {
+        const d = new Date(segunda); d.setDate(segunda.getDate() + i);
+        const iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        const feito = dias.includes(iso);
+        return `<div class="w-7 h-7 mx-auto rounded-full flex items-center justify-center text-[10px] font-bold ${feito ? 'bg-orange-500 text-white' : 'bg-slate-200 text-slate-500'}">${feito ? '✓' : letra}</div>`;
+      }).join('');
+      document.getElementById('checkBtn').textContent = feitoHoje ? '✅ Feito hoje!' : '🔥 Cumpri hoje!';
+    }
+    document.getElementById('checkBtn').addEventListener('click', () => {
+      let dias = diasFeitos();
+      if (dias.includes(hojeISO())) dias = dias.filter(d => d !== hojeISO());
+      else dias.push(hojeISO());
+      salvarDias(dias);
+      renderDesafio();
+    });
+
+    function renderPoll() {
+      const total = Object.values(state.votos).reduce((a, b) => a + b, 0);
+      document.getElementById('pollBox').innerHTML = Object.entries(state.votos).map(([nome, n]) => {
+        const pct = total ? Math.round((n / total) * 100) : 0;
+        return `<button data-v="${nome}" class="w-full text-left rounded-xl border p-2.5 text-xs font-semibold flex justify-between bg-slate-50 hover:bg-blue-50">
+          <span>${state.meuVoto === nome ? '✓ ' : ''}${nome}</span><span class="text-blue-700 font-bold">${pct}%</span>
+        </button>`;
+      }).join('');
+      document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => {
+        if (state.meuVoto) state.votos[state.meuVoto]--;
+        state.meuVoto = b.dataset.v;
+        state.votos[state.meuVoto]++;
+        renderPoll();
+      }));
+    }
+
+    // Pergunta anônima: NÃO aparece na página; só confirmação
+    document.getElementById('qForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const val = document.getElementById('qInput').value.trim();
+      if (!val) return;
+      document.getElementById('qInput').value = '';
+      const conf = document.getElementById('qConfirm');
+      conf.textContent = 'Pergunta recebida anonimamente. A resposta sai na sexta-feira aqui e no culto de sábado.';
+      conf.classList.remove('hidden');
+    });
+
+    document.getElementById('bellBtn').addEventListener('click', () => {
+      alert('Quer receber o Versículo do Dia e o aviso quando o Culto de Mocidade for confirmado? Toque em Ativar avisos para permitir as notificações.');
+    });
+
+    renderDesafio(); renderPoll();
+  </script>
+</body>
+</html>
