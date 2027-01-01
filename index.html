@@ -4847,7 +4847,7 @@ body.filmes-lock nav.bottom{display:none!important}
           });
           chips.appendChild(b);
         });
-        root.appendChild(chips);
+        chips.style.display="none"; root.appendChild(chips);
         var playerBox=el("div"); playerBox.style.cssText="margin:14px 16px 0;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#0a0a12,#0036b8 85%,#00a8e8);padding:18px";
         playerBox.innerHTML='<div style="font-size:30px">🕊️</div><div style="font-size:44px;font-weight:900;letter-spacing:3px">JESUS</div><div style="height:6px;border-radius:99px;background:linear-gradient(90deg,#0036b8,#00a8e8,#9fdcff);margin:10px 0"></div><p style="opacity:.95">A vida, a morte e a ressurreição. Dublado em português.</p>';
         var assistir=el("button",null,"▶ Assistir agora"); assistir.type="button";
@@ -4873,11 +4873,10 @@ body.filmes-lock nav.bottom{display:none!important}
           playerBox.appendChild(cap);
           playerBox.scrollIntoView({behavior:"smooth"});
         }
-        assistir.addEventListener("click",function(){tocar(FILMES.filter(function(f){return f.t==="JESUS";})[0]||FILMES[0]);});
-        playerBox.appendChild(assistir); root.appendChild(playerBox);
+        playerBox.style.display="none"; root.appendChild(playerBox);
         var verTodos=el("button",null,"🎬 Ver todos os filmes ("+FILMES.length+")"); verTodos.type="button";
         verTodos.style.cssText="width:calc(100% - 32px);margin:14px 16px 0;background:#00a8e8;color:#fff;font-weight:900;border:0;padding:14px;border-radius:10px;font-size:16px;cursor:pointer";
-        root.appendChild(verTodos);
+        verTodos.style.display="none"; root.appendChild(verTodos);
         var gradeTodos=el("div"); gradeTodos.style.cssText="display:none;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 16px 0";
         root.appendChild(gradeTodos);
         FILMES.forEach(function(f){
