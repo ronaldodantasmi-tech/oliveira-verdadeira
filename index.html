@@ -590,6 +590,14 @@
 .radio2-grade b{color:#0b4dd8;white-space:nowrap}
 .radio2-sec input,.radio2-sec textarea,.radio2-sec select{width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:.9rem;padding:.8rem;margin:.35rem 0;font-size:1rem}
 .radio2-send{width:100%;border:0;border-radius:999px;background:linear-gradient(90deg,#0ea5e9,#0b4dd8);color:#fff;font-weight:900;padding:.9rem;margin-top:.5rem;cursor:pointer}
+.radio2-caixas{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;padding:.1rem .7rem .7rem}
+.radio2-caixas details.radio2-sec{margin:0}
+.radio2-caixas details[open]{grid-column:1/-1}
+.radio2-caixas summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.45rem;font-weight:900;color:#072c82;font-size:.98rem;min-height:3.4rem}
+.radio2-caixas summary::-webkit-details-marker{display:none}
+.radio2-caixas summary small{display:block;font-weight:600;color:#64748b;font-size:.8rem;margin-top:.1rem}
+.radio2-caixas summary .seta{margin-left:auto;color:#0b4dd8;transition:transform .2s}
+.radio2-caixas details[open] summary .seta{transform:rotate(180deg)}
 .radio2-news a{display:block;padding:.75rem 0;border-bottom:1px solid #e2e8f0;color:#072c82;font-weight:700;text-decoration:none;line-height:1.4}
 .radio2-item{background:#f1f5f9;border-radius:1rem;padding:.8rem;margin:.5rem 0;color:#334155;line-height:1.45}
 
@@ -8678,39 +8686,40 @@ function renderJuventude() {
         palavra.appendChild(el("h3",null,"📖 PALAVRA DO DIA"));
         var pp = el("p"); pp.innerHTML="“O Senhor é a minha força e o meu escudo; nele o meu coração confia, e dele recebo ajuda.”<br><b>Salmos 28:7</b>";
         palavra.appendChild(pp); page.appendChild(palavra);
-        var menu = el("div","radio2-menu");
-        [["📻 Rádio","radio-sec-topo"],["📰 Notícias","radio-sec-noticias"],["🎵 Pedir Som","radio-sec-musica"],["🙏 Oração","radio-sec-mural"]].forEach(function(m){
-          var b=el("button",null,m[0]); b.type="button";
-          b.addEventListener("click",function(){ var t=document.getElementById(m[1]); if(t)t.scrollIntoView({behavior:"smooth"}); });
-          menu.appendChild(b);
-        });
-        page.appendChild(menu);
-        var prog = el("div","radio2-sec");
-        prog.innerHTML="<h3>Programação</h3><p>🛠️ Programação em andamento — em breve vai funcionar aqui, com os horários de cada programa da Rádio Amarante Gospel.</p>";
-        page.appendChild(prog);
-        var noticias = el("div","radio2-sec"); noticias.id="radio-sec-noticias";
-        noticias.innerHTML="<h3>Notícias do Brasil e do Mundo</h3><p>Resumo diário de notícias direto na página.</p><div class='radio2-news' id='radio-news'><p>Carregando notícias…</p></div>";
-        var btnNews=el("button","radio2-send","Atualizar feed"); btnNews.type="button"; noticias.appendChild(btnNews);
-        page.appendChild(noticias);
-        function carregarNoticias(){
-          var box=document.getElementById("radio-news"); if(!box)return;
-          box.innerHTML="<p>Carregando notícias…</p>";
-          fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent("https://g1.globo.com/rss/g1/"))
-          .then(function(r){return r.json()}).then(function(d){
-            var items=(d&&d.items)||[]; if(!items.length){box.innerHTML="<p>Sem notícias agora. Toque em Atualizar feed.</p>";return;}
-            box.innerHTML=""; items.slice(0,12).forEach(function(it){
-              var a=el("a",null,it.title||"Notícia"); a.href=it.link||"#"; a.target="_blank"; a.rel="noopener"; box.appendChild(a);
-            });
-          }).catch(function(){ box.innerHTML="<p>Não foi possível carregar agora. Toque em Atualizar feed.</p>"; });
+        var caixas = el("div","radio2-caixas"); page.appendChild(caixas);
+        function caixa(icone,titulo,sub){
+          var d=document.createElement("details"); d.className="radio2-sec";
+          var sm=document.createElement("summary");
+          sm.innerHTML=icone+"<span>"+titulo+"<small>"+sub+"</small></span><span class='seta'>▾</span>";
+          d.appendChild(sm); caixas.appendChild(d); return d;
         }
-        btnNews.addEventListener("click",carregarNoticias);
-        var musica = el("div","radio2-sec"); musica.id="radio-sec-musica";
-        musica.innerHTML="<h3>Peça seu Louvor</h3><p>Envie seu pedido para a programação sem sair do player.</p>"+
+        var prog = caixa("🛠️","Programação","Horários dos programas");
+        prog.innerHTML+="<p>Programação em andamento — em breve vai funcionar aqui, com os horários de cada programa da Rádio Amarante Gospel.</p>";
+        function caixaNoticias(icone,titulo,feed,id){
+          var d=caixa(icone,titulo,"Toque para ver as manchetes");
+          var box=el("div","radio2-news"); box.id=id; box.innerHTML="<p>Carregando notícias…</p>"; d.appendChild(box);
+          var btn=el("button","radio2-send","Atualizar"); btn.type="button"; d.appendChild(btn);
+          function carregar(){
+            box.innerHTML="<p>Carregando notícias…</p>";
+            fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(feed))
+            .then(function(r){return r.json()}).then(function(dd){
+              var items=(dd&&dd.items)||[]; if(!items.length){box.innerHTML="<p>Sem notícias agora. Toque em Atualizar.</p>";return;}
+              box.innerHTML=""; items.slice(0,8).forEach(function(it){
+                var a=el("a",null,it.title||"Notícia"); a.href=it.link||"#"; a.target="_blank"; a.rel="noopener"; box.appendChild(a);
+              });
+            }).catch(function(){ box.innerHTML="<p>Não foi possível carregar agora. Toque em Atualizar.</p>"; });
+          }
+          btn.addEventListener("click",carregar); carregar();
+          return d;
+        }
+        caixaNoticias("🇧🇷","Notícias do Brasil","https://g1.globo.com/rss/g1/","radio-news-brasil");
+        caixaNoticias("✝️","Notícias Gospel","https://www.gospelprime.com.br/feed/","radio-news-gospel");
+        var musica = caixa("🎵","Peça seu Louvor","Nome, música e cidade"); musica.id="radio-sec-musica";
+        musica.innerHTML+="<p>Envie seu pedido para a programação sem sair do player.</p>"+
         "<input id='mr-name' placeholder='Seu nome *'><input id='mr-song' placeholder='Música *'><input id='mr-city' placeholder='Cidade *'>"+
         "<div id='mr-list'></div>";
         var btnMus=el("button","radio2-send","Enviar Pedido"); btnMus.type="button"; musica.appendChild(btnMus);
         var btnWhats=el("button","radio2-send","Enviar pelo WhatsApp — em breve"); btnWhats.type="button"; musica.appendChild(btnWhats);
-        page.appendChild(musica);
         function listaPedidos(){
           var box=document.getElementById("mr-list"); if(!box)return; box.innerHTML="";
           var arr=[]; try{arr=JSON.parse(localStorage.getItem("radio-pedidos")||"[]")}catch(e){}
@@ -8725,13 +8734,12 @@ function renderJuventude() {
           btnMus.textContent="Pedido enviado ✓"; setTimeout(function(){btnMus.textContent="Enviar Pedido"},2600); listaPedidos();
         });
         btnWhats.addEventListener("click",function(){ btnWhats.textContent="WhatsApp em breve"; setTimeout(function(){btnWhats.textContent="Enviar pelo WhatsApp — em breve"},2600); });
-        var mural = el("div","radio2-sec"); mural.id="radio-sec-mural";
-        mural.innerHTML="<h3>🙏 Oração &amp; Mural</h3><p>Deixe um pedido de oração ou um recado para os ouvintes.</p>"+
+        var mural = caixa("🙏","Oração &amp; Mural","Pedido de oração ou recado"); mural.id="radio-sec-mural";
+        mural.innerHTML+="<p>Deixe um pedido de oração ou um recado para os ouvintes.</p>"+
         "<select id='mu-type'><option>🙏 Pedido de Oração</option><option>💬 Comentário</option></select>"+
         "<input id='mu-name' placeholder='Seu nome *'><textarea id='mu-text' rows='3' placeholder='Mensagem *'></textarea>"+
         "<div id='mu-list'></div>";
         var btnMural=el("button","radio2-send","Publicar no Mural"); btnMural.type="button"; mural.appendChild(btnMural);
-        page.appendChild(mural);
         function listaMural(){
           var box=document.getElementById("mu-list"); if(!box)return; box.innerHTML="";
           var arr=[]; try{arr=JSON.parse(localStorage.getItem("radio-mural")||"[]")}catch(e){}
@@ -8747,7 +8755,7 @@ function renderJuventude() {
         });
         page.id="radio-sec-topo";
         app.appendChild(root);
-        carregarNoticias(); listaPedidos(); listaMural();
+        listaPedidos(); listaMural();
         function atualizarLetreiro(){
           fetch("https://api.zeno.fm/mounts/metadata/subscribe/emmn3mzxd48uv").then(function(r){return r.text()}).then(function(t){
             var titulo=""; try{ var d=JSON.parse(t); titulo=(d.streamTitle||"").trim(); }catch(e){}
