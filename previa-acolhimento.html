@@ -1,0 +1,50 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Prévia — Acolhimento de Visitante</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#dbeafe;color:#0f172a}
+.wrap{max-width:430px;margin:0 auto;min-height:100vh;background:#f8fafc;box-shadow:0 0 30px #0002}
+.top{background:linear-gradient(135deg,#1d4ed8,#0284c7);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 18px) 20px 22px;border-radius:0 0 26px 26px}
+.selo{display:inline-block;background:#facc15;color:#713f12;font-weight:800;font-size:12px;padding:5px 10px;border-radius:999px}
+h1{margin:12px 0 4px;font-size:30px;line-height:1.1}.sub{opacity:.92;font-size:15px;line-height:1.45}
+.tabs{display:flex;gap:8px;padding:16px 16px 0}.tab{flex:1;border:0;border-radius:14px;padding:13px;font-size:16px;font-weight:800;background:#e2e8f0;color:#334155}.tab.on{background:#1d4ed8;color:#fff}
+main{padding:16px}.card{background:#fff;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 4px 18px #0f172a12}
+h2{margin:0 0 8px;font-size:21px}.p{color:#475569;line-height:1.5;margin:0 0 14px}
+label{display:block;font-weight:750;margin:14px 0 6px}input,select,textarea{width:100%;border:1.5px solid #cbd5e1;border-radius:13px;padding:14px;font-size:16px;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1.5px solid #bfdbfe;background:#eff6ff;color:#1e40af;border-radius:999px;padding:9px 13px;font-weight:750}.chip.on{background:#1d4ed8;color:#fff}
+.btn{width:100%;border:0;border-radius:15px;padding:16px;font-size:17px;font-weight:850;background:#16a34a;color:#fff;margin-top:18px}.btn.blue{background:#1d4ed8}.btn.light{background:#e0f2fe;color:#075985}
+.ok{display:none;text-align:center}.ok .big{font-size:54px}.steps{display:grid;gap:10px}.step{display:flex;gap:12px;align-items:flex-start;background:#eff6ff;border-radius:15px;padding:13px}.num{flex:0 0 30px;height:30px;border-radius:50%;background:#1d4ed8;color:#fff;display:grid;place-items:center;font-weight:850}.step b{display:block}.step span{color:#475569;font-size:14px;line-height:1.4}
+.visitor{border:1px solid #e2e8f0;border-radius:16px;padding:14px;margin-bottom:10px}.vtop{display:flex;justify-content:space-between;gap:10px;align-items:center}.name{font-weight:850;font-size:17px}.meta{color:#64748b;font-size:14px;margin-top:3px;line-height:1.4}
+.status{font-size:12px;font-weight:850;padding:5px 9px;border-radius:999px;background:#fef3c7;color:#92400e;white-space:nowrap}.status.green{background:#dcfce7;color:#166534}.status.blue{background:#dbeafe;color:#1e40af}
+.actions{display:flex;gap:8px;margin-top:12px}.actions button{flex:1;border:0;border-radius:11px;padding:11px 6px;font-weight:800;background:#e2e8f0}.actions .wa{background:#22c55e;color:#fff}
+.msg{background:#dcfce7;border-radius:4px 16px 16px 16px;padding:14px;line-height:1.5;color:#14532d}
+.note{font-size:13px;color:#64748b;text-align:center;line-height:1.5;padding:4px 18px 28px}.hidden{display:none}
+</style></head><body><div class="wrap">
+<header class="top"><span class="selo">PRÉVIA — NÃO É O APP OFICIAL</span><h1>🤝 Acolhimento de Visitante</h1><div class="sub">Quem visita a Oliveira Verdadeira não passa despercebido: a gente registra, conversa no WhatsApp e acompanha até a pessoa se sentir em casa.</div></header>
+<div class="tabs"><button class="tab on" id="tVis" onclick="show('vis')">Sou visitante</button><button class="tab" id="tEq" onclick="show('eq')">Visão da equipe</button></div>
+<main>
+<section id="vis">
+<div class="card" id="formCard"><h2>Que bom ter você aqui! 🙏</h2><p class="p">Deixa teu nome e WhatsApp que a nossa equipe te manda uma mensagem de boas-vindas. Sem compromisso.</p>
+<label>Teu nome</label><input id="nome" placeholder="Ex.: Maria Silva">
+<label>Teu WhatsApp</label><input id="zap" inputmode="tel" placeholder="(99) 99999-9999">
+<label>Como tu conheceu a igreja?</label><div class="chips" id="origem"><button class="chip on">Um amigo convidou</button><button class="chip">Instagram</button><button class="chip">Passei na frente</button><button class="chip">Família</button></div>
+<label>Quer deixar um pedido de oração? (opcional)</label><textarea id="pedido" rows="3" placeholder="Escreve aqui…"></textarea>
+<button class="btn" onclick="enviar()">Quero ser acolhido(a) ❤️</button></div>
+<div class="card ok" id="okCard"><div class="big">🙌</div><h2>Recebido, <span id="okNome">amigo(a)</span>!</h2><p class="p">A equipe de acolhimento vai te chamar no WhatsApp. Enquanto isso, conhece o app: tem devocional todo dia às 6h, rádio gospel e os horários dos cultos.</p><button class="btn blue" onclick="location.href='https://oliveira-verdadeira.pages.dev/#visitar'">Ver horários dos cultos</button></div>
+<div class="card"><h2>Como funciona</h2><div class="steps">
+<div class="step"><div class="num">1</div><div><b>Visitante se registra</b><span>No app ou por um QR code na porta da igreja.</span></div></div>
+<div class="step"><div class="num">2</div><div><b>Equipe recebe o aviso</b><span>Nome, WhatsApp e como conheceu a igreja, na hora.</span></div></div>
+<div class="step"><div class="num">3</div><div><b>Mensagem no WhatsApp</b><span>Boas-vindas prontas, é só tocar e enviar.</span></div></div>
+<div class="step"><div class="num">4</div><div><b>Acompanhamento</b><span>Marca quem conversou, quem voltou e quem entrou numa equipe.</span></div></div>
+</div></div></section>
+<section id="eq" class="hidden">
+<div class="card"><h2>Visitantes da semana</h2><p class="p">Exemplo de como a equipe enxerga. Na versão de verdade, só quem tem a senha vê esta lista.</p>
+<div class="visitor"><div class="vtop"><div><div class="name">Maria Silva</div><div class="meta">Domingo à noite · um amigo convidou<br>Pedido: saúde da mãe</div></div><span class="status">NOVO</span></div><div class="actions"><button class="wa" onclick="alert('Na versão de verdade, abre o WhatsApp dela com a mensagem pronta.')">💬 WhatsApp</button><button onclick="marcar(this)">Já conversei</button></div></div>
+<div class="visitor"><div class="vtop"><div><div class="name">João Pedro</div><div class="meta">Quinta · Círculo de Oração · Instagram</div></div><span class="status blue">CONVERSOU</span></div><div class="actions"><button class="wa" onclick="alert('Na versão de verdade, abre o WhatsApp dele com a mensagem pronta.')">💬 WhatsApp</button><button onclick="marcar(this)">Voltou ao culto</button></div></div>
+<div class="visitor"><div class="vtop"><div><div class="name">Ana Clara</div><div class="meta">Sábado · Mocidade · família</div></div><span class="status green">VOLTOU ✓</span></div><div class="actions"><button class="wa" onclick="alert('Na versão de verdade, abre o WhatsApp dela com a mensagem pronta.')">💬 WhatsApp</button><button onclick="marcar(this)">Entrou numa equipe</button></div></div></div>
+<div class="card"><h2>Mensagem pronta pro WhatsApp</h2><div class="msg">A paz do Senhor, Maria! 🙏 Aqui é da Congregação Oliveira Verdadeira. Que bom ter você com a gente no domingo! Como foi tua visita? Domingo que vem tem EBD às 8h e culto à noite às 19h — te esperamos! ❤️</div><button class="btn light" onclick="alert('Na prévia não copia de verdade. No app oficial, copia com um toque.')">Copiar mensagem</button></div>
+</section></main>
+<div class="note">Prévia pra aprovação do Ronaldo. Nada aqui salva dados de verdade nem manda mensagem pra ninguém.</div>
+</div><script>
+function show(x){document.getElementById('vis').classList.toggle('hidden',x!=='vis');document.getElementById('eq').classList.toggle('hidden',x!=='eq');document.getElementById('tVis').classList.toggle('on',x==='vis');document.getElementById('tEq').classList.toggle('on',x==='eq');window.scrollTo(0,0)}
+document.querySelectorAll('#origem .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#origem .chip').forEach(o=>o.classList.remove('on'));c.classList.add('on')});
+function enviar(){var n=document.getElementById('nome').value.trim().split(' ')[0];if(n)document.getElementById('okNome').textContent=n;document.getElementById('formCard').style.display='none';document.getElementById('okCard').style.display='block';window.scrollTo(0,0)}
+function marcar(b){b.textContent='✓ Marcado';b.disabled=true;b.style.background='#dcfce7';b.style.color='#166534'}
+</script></body></html>
