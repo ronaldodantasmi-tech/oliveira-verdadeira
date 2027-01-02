@@ -9411,44 +9411,56 @@ function renderJuventude() {
       // claro que nao e dizimo nem oferta da congregacao.
       function renderDoar() {
         var root = el("div", "tab-panel");
-        var box = el("div", "donate-app");
-        box.appendChild(el("div", "donate-app-heart", "❤️"));
-        box.appendChild(el("h2", null, "Apoie este aplicativo"));
-        box.appendChild(el("p", "donate-app-sub", "Doações para manter o aplicativo no ar"));
-        var card = el("div", "donate-pix-card");
-        card.appendChild(el("div", "donate-pix-label", "CHAVE PIX · MERCADO PAGO"));
-        card.appendChild(el("div", "donate-pix-key", "designer0233@gmail.com"));
-        var btn = el("button", "donate-copy", "Copiar chave Pix");
-        btn.type = "button";
-        btn.addEventListener("click", function () {
-          var chave = "designer0233@gmail.com";
-          function done() {
-            btn.textContent = "Chave copiada ✓";
-            setTimeout(function () { btn.textContent = "Copiar chave Pix"; }, 2500);
-          }
-          function fallback() {
-            var ta = document.createElement("textarea");
-            ta.value = chave;
-            ta.setAttribute("readonly", "");
-            ta.style.position = "fixed";
-            ta.style.opacity = "0";
-            document.body.appendChild(ta);
-            ta.select();
-            try { document.execCommand("copy"); done(); }
-            catch (e) { btn.textContent = chave; }
-            document.body.removeChild(ta);
-          }
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(chave).then(done, fallback);
-          } else { fallback(); }
+        var PIX_KEY="designer0233@gmail.com";
+        var valor=20, mensal=false;
+        var box=el("div"); box.style.cssText="max-width:480px;margin:0 auto;background:radial-gradient(circle at 50% 0,#1e3a5f,#101827 55%,#0d1524);border:1px solid rgba(255,255,255,.1);border-radius:28px;padding:22px;color:#f8fafc";
+        box.innerHTML='<h2 style="text-align:center;font-size:36px;margin:6px 0 8px">Apoie a Obra</h2><p style="text-align:center;color:#cbd5e1;line-height:1.5">Congregação Oliveira Verdadeira — Amarante do Maranhão, MA.<br>Escolha um valor para gerar o Pix Copia e Cola.</p>';
+        var seg=el("div"); seg.style.cssText="display:flex;background:#0a0f1a;border-radius:999px;padding:5px;margin:22px 0";
+        ["Oferta única","Mensal"].forEach(function(txt,i){
+          var b=el("button",null,txt); b.type="button";
+          b.style.cssText="flex:1;border:0;border-radius:999px;padding:14px;font-weight:800;cursor:pointer;background:"+(i===0?"#1d9bf0":"transparent")+";color:"+(i===0?"#04121f":"#fff");
+          b.addEventListener("click",function(){mensal=i===1;seg.querySelectorAll("button").forEach(function(x,j){x.style.background=j===i?"#1d9bf0":"transparent";x.style.color=j===i?"#04121f":"#fff";});});
+          seg.appendChild(b);
         });
-        card.appendChild(btn);
-        box.appendChild(card);
-        var note = el("p", "donate-app-note");
-        note.appendChild(document.createTextNode("Sua doação ajuda nas despesas do aplicativo e da rádio."));
-        note.appendChild(document.createElement("br"));
-        note.appendChild(document.createTextNode("Não é dízimo nem oferta da congregação."));
-        box.appendChild(note);
+        box.appendChild(seg);
+        box.appendChild(el("div",null,"ESCOLHA O VALOR")).style.cssText="letter-spacing:.12em;color:#94a3b8;font-size:13px;font-weight:800";
+        var grade=el("div"); grade.style.cssText="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0";
+        var cta=el("button",null,""); cta.type="button";
+        cta.style.cssText="width:100%;margin-top:18px;border:0;border-radius:999px;background:#1d9bf0;color:#04121f;padding:18px;font-size:17px;font-weight:900;cursor:pointer";
+        function atualizar(){cta.textContent="▦ Gerar Pix — "+valor.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});}
+        [10,20,30,100].forEach(function(v){
+          var b=el("button"); b.type="button";
+          b.innerHTML='<small style="display:block;color:'+(v===20?"#38bdf8":"#94a3b8")+'">R$</small><b style="font-size:34px">'+v+'</b>';
+          b.style.cssText="background:"+(v===20?"#0c2d4d":"#162033")+";border:"+(v===20?"2px":"1px")+" solid "+(v===20?"#1d9bf0":"rgba(255,255,255,.14)")+";border-radius:18px;padding:20px;color:#fff;cursor:pointer";
+          b.addEventListener("click",function(){valor=v;custom.value="";grade.querySelectorAll("button").forEach(function(x){x.style.background="#162033";x.style.border="1px solid rgba(255,255,255,.14)";});b.style.background="#0c2d4d";b.style.border="2px solid #1d9bf0";atualizar();});
+          grade.appendChild(b);
+        });
+        box.appendChild(grade);
+        var outro=el("div"); outro.style.cssText="background:#101827;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px;color:#94a3b8";
+        outro.innerHTML='Ou digite outro valor (R$)<br><span style="color:#38bdf8;font-size:28px;font-weight:800">R$</span> ';
+        var custom=document.createElement("input"); custom.inputMode="decimal"; custom.placeholder="Ex.: 50";
+        custom.style.cssText="width:70%;background:transparent;border:0;color:#fff;font-size:28px;font-weight:800;outline:0";
+        custom.addEventListener("input",function(){valor=parseFloat(custom.value.replace(",","."))||0;atualizar();});
+        outro.appendChild(custom); box.appendChild(outro);
+        atualizar(); box.appendChild(cta);
+        var painel=el("div"); painel.style.cssText="display:none;margin-top:16px;background:#0a0f1a;border-radius:18px;padding:16px;word-break:break-all";
+        box.appendChild(painel);
+        function campo(id,v){return id+String(v.length).padStart(2,"0")+v;}
+        function crc16(str){var crc=0xFFFF;for(var i=0;i<str.length;i++){crc^=str.charCodeAt(i)<<8;for(var j=0;j<8;j++){crc=(crc&0x8000)?((crc<<1)^0x1021):(crc<<1);crc&=0xFFFF;}}return crc.toString(16).toUpperCase().padStart(4,"0");}
+        cta.addEventListener("click",function(){
+          if(!valor||valor<=0){alert("Escolha um valor.");return;}
+          var mai=campo("00","br.gov.bcb.pix")+campo("01",PIX_KEY);
+          var payload=campo("00","01")+campo("26",mai)+campo("52","0000")+campo("53","986")+campo("54",valor.toFixed(2))+campo("58","BR")+campo("59","RONALDO DANTAS")+campo("60","AMARANTE DO MARANHAO")+campo("62",campo("05","***"))+"6304";
+          payload+=crc16(payload);
+          painel.style.display="block";
+          painel.innerHTML="<b>Pix Copia e Cola — "+valor.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})+(mensal?" (mensal)":"")+"</b><p>"+payload+"</p>";
+          var copiar=el("button",null,"Copiar código"); copiar.type="button";
+          copiar.style.cssText="width:100%;border:0;border-radius:999px;padding:14px;background:#fff;font-weight:900;cursor:pointer";
+          copiar.addEventListener("click",function(){if(navigator.clipboard)navigator.clipboard.writeText(payload);copiar.textContent="Copiado!";});
+          painel.appendChild(copiar);
+          var nota=el("p",null,"Abra o app do seu banco, escolha Pix Copia e Cola e cole o código. Sua doação ajuda nas despesas do aplicativo e da rádio. Não é dízimo nem oferta da congregação.");
+          nota.style.cssText="color:#94a3b8;line-height:1.5"; painel.appendChild(nota);
+        });
         root.appendChild(box);
         app.appendChild(root);
       }
