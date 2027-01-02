@@ -11386,17 +11386,18 @@ var enviando=false;
 function enviar(dia,contagens,aoTerminar){
  fetch(URL_LOTE,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({dia:dia,contagens:contagens}),keepalive:true})
  .then(function(r){if(!r.ok)throw new Error("lote");return r.json();}).then(function(j){if(!j||typeof j.registrado!=="number")throw new Error("lote");})
- .then(function(){var o=ler();if(o[dia]){for(var k in contagens){if(o[dia][k]){o[dia][k]-=contagens[k];if(o[dia][k]<=0)delete o[dia][k];}}if(!Object.keys(o[dia]).length)delete o[dia];gravar(o);}aoTerminar&&aoTerminar();})
- .catch(function(){aoTerminar&&aoTerminar();});
+ .then(function(){var o=ler();if(o[dia]){for(var k in contagens){if(o[dia][k]){o[dia][k]-=contagens[k];if(o[dia][k]<=0)delete o[dia][k];}}if(!Object.keys(o[dia]).length)delete o[dia];gravar(o);}aoTerminar&&aoTerminar(true);})
+ .catch(function(){aoTerminar&&aoTerminar(false);});
 }
 function tentarEnviar(){
  if(enviando||!navigator.onLine)return;
+ try{var ult=Number(localStorage.getItem("oliveira-presenca-ultima-tentativa")||0);if(ult&&Date.now()-ult<6*3600000)return;}catch(e){}
  var o=ler(),hoje=diaLocal(),agora=new Date(),dias=Object.keys(o).sort();
  for(var i=0;i<dias.length;i++){
   var dia=dias[i];
   if(dia<hoje||(dia===hoje&&agora.getHours()>=21)){
    if(!Object.keys(o[dia]||{}).length){delete o[dia];gravar(o);continue;}
-   enviando=true;enviar(dia,Object.assign({},o[dia]),function(){enviando=false;tentarEnviar();});return;
+   enviando=true;enviar(dia,Object.assign({},o[dia]),function(ok){enviando=false;if(ok){tentarEnviar();}else{try{localStorage.setItem("oliveira-presenca-ultima-tentativa",String(Date.now()));}catch(e){}}});return;
   }
  }
 }
