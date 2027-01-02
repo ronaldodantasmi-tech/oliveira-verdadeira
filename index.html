@@ -4838,6 +4838,8 @@ body.filmes-lock nav.bottom{display:none!important}
         for(var di=0;di<5;di++){var d=el("i"); d.style.cssText="width:"+(di==0?"15px;height:15px;background:#38bdf8;border:3px solid #fff":"9px;height:9px;background:#555")+";border-radius:50%;display:block"; dots.appendChild(d);}
         root.appendChild(dots);
         car.addEventListener("scroll",function(){var i=Math.round(car.scrollLeft/(car.children[0].offsetWidth+12)); for(var j=0;j<dots.children.length;j++){dots.children[j].style.cssText="border-radius:50%;display:block;"+(j==i?"width:15px;height:15px;background:#38bdf8;border:3px solid #fff":"width:9px;height:9px;background:#555");}});
+        var carIdx=0, carTimer=setInterval(function(){ if(!document.body.contains(car)){clearInterval(carTimer);return;} carIdx=(carIdx+1)%5; car.scrollTo({left:carIdx*(car.children[0].offsetWidth+12),behavior:"smooth"}); },5000);
+        car.addEventListener("touchstart",function(){clearInterval(carTimer);},{passive:true});
         var gostar=el("h3",null,"Você Também Pode Gostar"); gostar.style.cssText="padding:4px 16px;font-size:23px;color:#fff"; root.appendChild(gostar);
         var chips=el("div"); chips.style.cssText="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;padding:0 16px";
         ["Todos","Filmes com pessoas","Desenhos","Pra família","Séries juventude","Minha lista"].forEach(function(c){
