@@ -9455,7 +9455,7 @@ function renderJuventude() {
           painel.style.display="block";
           painel.innerHTML="<b>Pix Copia e Cola — "+valor.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})+(mensal?" (mensal)":"")+"</b><p>"+payload+"</p>";
           var copiar=el("button",null,"Copiar código"); copiar.type="button";
-          copiar.style.cssText="width:100%;border:0;border-radius:999px;padding:14px;background:#fff;font-weight:900;cursor:pointer";
+          copiar.style.cssText="width:100%;border:0;border-radius:999px;padding:14px;background:#fff;color:#04121f;font-weight:900;cursor:pointer";
           copiar.addEventListener("click",function(){if(navigator.clipboard)navigator.clipboard.writeText(payload);copiar.textContent="Copiado!";});
           painel.appendChild(copiar);
           var nota=el("p",null,"Abra o app do seu banco, escolha Pix Copia e Cola e cole o código. Sua doação ajuda nas despesas do aplicativo e da rádio. Não é dízimo nem oferta da congregação.");
